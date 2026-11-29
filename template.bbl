@@ -42,6 +42,12 @@ Hjelt, M.~M.
 \newblock Proyecto Fin de Carrera, Physics Master Thesis, Instituto Balseiro,
   2023.
 
+\bibitem{akaike1974}
+Akaike, H.
+\newblock A new look at the statistical model identification.
+\newblock \emph{IEEE Transactions on Automatic Control}, \textbf{19}~(6),
+  716--723, 1974.
+
 \bibitem{wensveen2015}
 Wensveen, P.~J., Thomas, L., Miller, P. J.~O.
 \newblock A path reconstruction method integrating dead-reckoning and position

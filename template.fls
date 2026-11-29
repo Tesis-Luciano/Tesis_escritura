@@ -357,12 +357,6 @@ INPUT .\figs\GPS_error_drift.png
 INPUT .\figs\GPS_error_drift.png
 INPUT .\figs\GPS_error_drift.png
 INPUT .\figs\GPS_error_drift.png
-INPUT .\figs\Resultados_Modelo_Error.png
-INPUT .\figs\Resultados_Modelo_Error.png
-INPUT .\figs\Resultados_Modelo_Error.png
-INPUT .\figs\Resultados_Modelo_Error.png
-INPUT .\figs\Resultados_Modelo_Error.png
-INPUT .\figs\Resultados_Modelo_Error.png
 INPUT .\figs\Modelo_err_aw_emp.png
 INPUT .\figs\Modelo_err_aw_emp.png
 INPUT .\figs\Modelo_err_aw_emp.png
@@ -649,6 +643,8 @@ INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx10.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx10.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx12.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx12.pfb
+INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx8.pfb
+INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmbx8.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmbxti10.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmbxti10.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmex10.pfb

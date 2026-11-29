@@ -9,17 +9,16 @@ especies, entendiendo cómo interactúan con otros individuos, cómo utilizan su
 En el caso de la tortuga terrestre argentina, \textit{Chelonoidis chilensis}, estos aportes cobran relevancia, dado su estado de vulnerabilidad 
 y el escaso conocimiento cuantitativo sobre la misma.
 
-Nuestro objetivo general en esta tesis es estudiar y replicar el comportamiento de estas tortugas en su hábitat natural, entendiendo mejor su estrategia
+El objetivo general de esta tesis es estudiar y replicar, mediante simulaciones computacionales, el comportamiento de estas tortugas en su hábitat natural, entendiendo mejor su estrategia
 de movimiento y su interacción con el entorno que las rodea. Para ello, disponemos de un conjunto de datos obtenidos mediante rastreadores de GPS,
-que permiten registrar la posición de los animales a lo largo del tiempo. Adicionalmente, tomamos como principal inspiración el trabajo realizado
-por C. Callenbach et al.~\cite{callenbach2025}, quienes aplicaron técnicas de aprendizaje automático para clasificar los patrones de movimiento de 
-tortugas en cautiverio y en su hábitat natural.
+que permiten registrar la posición de los animales a lo largo del tiempo. Además, disponemos de la clasificación de los patrones de movimiento de
+tortugas en cautiverio y en su hábitat natural~\cite{callenbach2025}.
 
-\section{Tortuga terrestre argentina: \textit{Chelonoidis chilensis}}\label{I:tortuga}
+\section{La tortuga terrestre argentina: \textit{Chelonoidis chilensis}}\label{I:tortuga}
 
 El objeto de estudio de esta tesis es la tortuga terrestre argentina, \textit{Chelonoidis chilensis}, una especie clasificada como ``En Peligro''
 en la lista roja de la \textit{International Union for Conservation of Nature} (IUCN)~\cite{kubisch2023chelonoidis}. Esta clasificación se ve impulsada especialmente 
-por la expansión ganadera, que se encarga de segmentar y deteriorar su hábitat, y por la captura y venta ilegal de los individuos. En adición, la 
+por la expansión ganadera, que segmenta y deteriora su hábitat, y por el tráfico ilegal de los individuos. Además, la 
 introducción de nuevos depredadores como el jabalí (\textit{Sus scrofa})~\cite{kubisch2014} pone en tensión la ya de por sí delicada población de tortugas. 
 Estos reptiles son nativos de Sudamérica, abarcando gran parte de Argentina, el sur de Bolivia y el norte de Paraguay, como se observa en la Figura~\ref{fig:mapa}. 
 
@@ -30,32 +29,30 @@ Estos reptiles son nativos de Sudamérica, abarcando gran parte de Argentina, el
     \label{fig:mapa}
 \end{figure}
 
-La especie estudiada se caracteriza por su larga esperanza de vida y su dieta herbívora. Adicionalmente, al igual que cualquier reptil, es ectoterma, 
-por lo que no posee un mecanismo interno para regular su temperatura corporal, dependiendo de la temperatura ambiental para mantener su metabolismo activo. 
-Esta necesidad de depender del entorno para regular la temperatura hace que los individuos deban refugiarse en sombras provistas por la vegetación 
-y reducir su actividad en condiciones de baja temperatura, dadas durante el invierno, en el que entran en brumación. Al entrar en brumación, los individuos 
-se resguardan en refugios excavados en el suelo.
+La especie estudiada se caracteriza por su larga esperanza de vida y su dieta principalmente herbívora. Adicionalmente, al igual que cualquier reptil, es ectoterma,
+dependiendo de la temperatura ambiental para mantener su metabolismo activo. 
+Esta necesidad de depender del entorno para regular la temperatura hace que los individuos deban refugiarse en sombras provistas por la vegetación
+cuando la temperatura es alta y reducir su actividad en condiciones de baja temperatura. Estas temperaturas se dan entre abril y octubre,
+período en el que entran en brumación, resguardándose en refugios excavados en el suelo.
 
-El trabajo de esta tesis depende de los datos obtenidos sobre una de las poblaciones más australes de la especie, ubicada a unos 20 km al norte 
+Parte de esta tesis se basa en datos obtenidos sobre una de las poblaciones más australes de la especie, ubicada a unos 20 km al norte 
 de la ciudad de San Antonio Oeste, Río Negro, Argentina. Debido a la ubicación latitudinal, la variación de horas con luz solar fluctúa considerablemente
 con el paso de las estaciones.
 
-Esta especie de tortugas se encuentra dentro de la lista de animales caracterizados por un claro dimorfismo sexual, en donde las hembras son más grandes que su
-contraparte masculina. Las hembras, por su parte, tienen un caparazón ventral o plastrón plano, mientras que en los machos es más cóncavo. La edad a partir de 
+Esta especie de tortugas se encuentra dentro de la lista de animales caracterizados por un claro dimorfismo sexual, en donde las hembras son más grandes que los machos. Las hembras, por su parte, tienen un caparazón ventral o plastrón plano, mientras que en los machos es más cóncavo. La edad a partir de 
 la cual los individuos se vuelven activos sexualmente se da entre los 10 y los 13 años. La reproducción comienza con la copulación entre individuos, para
 que posteriormente la hembra seleccione el lugar donde depositará entre 2 y 4 huevos por puesta, principalmente durante los meses de enero y febrero. 
 Dichos huevos suelen colocarse en un pozo de aproximadamente 10 cm y posteriormente son recubiertos por tierra. El tiempo que pueden tardar estos huevos en 
-eclosionar depende de las condiciones ambientales y puede extenderse de 125 días a un año.
+eclosionar depende de las condiciones ambientales y puede extenderse de 125 días hasta un año a estas latitudes.
 
 
 \section{Clasificación de comportamiento}\label{I:Charly}
 
-Previamente mencionamos que una parte considerable de esta tesis se basa en el trabajo realizado por C. Callenbach \cite{callenbach2025} durante su tesis de licenciatura en 
-el año 2025. En dicho trabajo se trabajó utilizando un dispositivo de navegación construido por el equipo de investigación del Centro Atómico Bariloche, 
-el cual permitía tomar mediciones de aceleración y velocidad angular, a partir de la utilización de un acelerómetro y de un giróscopo, las cuales eran 
-almacenadas en una tarjeta de memoria SD. Para evitar que el dispositivo adherido a los animales afecte su comportamiento, se suele tomar como regla 
-que el mismo no debe pesar más que un $5\%$ del peso total del individuo. El dispositivo, el cual se muestra en la Figura~\ref{fig:dispositivo_navegacion},
-poseía un tamaño de $5 \times 8 \times 1$ cm y un peso de 44.9 g, el cual, al compararlo con el peso promedio de las tortugas de 1.5 kg, representa un $3\%$ de la masa \cite{oliva2023}.
+Una parte considerable de esta tesis se basa en el trabajo realizado por C. Callenbach \cite{callenbach2025} durante su tesis de licenciatura en 
+el año 2025. En dicho trabajo se utilizó un dispositivo de navegación construido por el equipo de investigación del Centro Atómico Bariloche, 
+el cual permitía tomar mediciones de aceleración y velocidad angular, que eran
+almacenadas en una tarjeta de memoria SD. Para evitar que el dispositivo adherido a los animales afecte su comportamiento, el mismo no debe pesar más que un $5\%$ del peso total del individuo. El dispositivo, el cual se muestra en la Figura~\ref{fig:dispositivo_navegacion},
+poseía un tamaño de $5 \times 8 \times 1$ cm y un peso de 44.9 g, que equivale a un $3\%$ del peso promedio de una tortuga de 1.5 kg \cite{oliva2023}.
 
 \begin{figure}[ht]
     \centering
@@ -67,9 +64,9 @@ poseía un tamaño de $5 \times 8 \times 1$ cm y un peso de 44.9 g, el cual, al 
 Todos los códigos utilizados para el procesamiento de datos, entrenamiento de modelos y generación de figuras de la tesis de C. Callenbach 
 están disponibles públicamente en un repositorio GitHub \cite{callenbach2025codes}.
 
-En su trabajo logró, a partir de la utilización de herramientas de aprendizaje profundo y de mediciones de campo, clasificar el comportamiento 
+En su trabajo logró, a partir de la utilización de herramientas de aprendizaje automático y de mediciones de campo, clasificar el comportamiento 
 de las tortugas en dos grupos (movimiento y quietud). Una vez clasificados los movimientos tiempo a tiempo, encontró que el tiempo que pasaba 
-en cada uno de los estados de forma ininterrumpida seguía una distribución de ley de potencia, $f(t) \propto t^{-\alpha}$, con exponentes $\alpha$ entre 1 y 2. 
+en cada uno de los estados de forma ininterrumpida seguía una distribución de tipo ley de potencia, $f(t) \propto t^{-\alpha}$, con exponentes $\alpha$ entre 1 y 2. 
 Salvo contadas excepciones para un mismo individuo, la distribución de tiempos de caminata caía de forma más abrupta que la de los tiempos de espera.
 Un ejemplo de estas distribuciones se muestra en la Figura~\ref{fig:distribuciones}.
 
@@ -84,19 +81,13 @@ Un ejemplo de estas distribuciones se muestra en la Figura~\ref{fig:distribucion
 
 \section{Datos espaciotemporales a partir de dispositivos de GPS}\label{I:GPS}
 
-Para este trabajo utilizamos datos recolectados entre enero de 2022 y febrero de 2023. Durante estas campañas de campo se marcaba el caparazón de las tortugas para 
-poder reconocerlas. Una vez identificados los individuos, se decide, teniendo en consideración la cantidad de tortugas monitoreadas y la cantidad de 
-rastreadores disponibles, si se le agrega o no un dispositivo para registrar su trayectoria. Si se toma la decisión de rastrear al individuo, se le adhiere
-al caparazón un dispositivo capaz de registrar las coordenadas espaciotemporales y un radiotransmisor para, al finalizar la medición, recuperar los dispositivos.
 En el trabajo de tesis de M. Madile \cite{madile2023} se halla en detalle el trabajo de campaña realizado para la adquisición de datos. A continuación solo 
 explicaremos el dispositivo utilizado, que sirve para el trabajo desarrollado en la presente tesis.
 
-\subsection{Unidad de navegación}\label{I:unidad_navegacion}
-
-La unidad de navegación utilizada durante la campaña para la obtención de registros espaciotemporales de la ubicación de los individuos fue el dispositivo 
-comercial i-gotU GT120, mostrado en la Figura~\ref{fig:igotU}. Este dispositivo posee un receptor de GPS, cuya frecuencia es ajustable mediante el 
-software del fabricante. La batería del dispositivo tiene una autonomía de 7 días y su peso es de $21\,\mathrm{g}$. Dicho peso representa un $1.5 \%$ del peso promedio 
-de las tortugas, lo cual se encuentra dentro del margen del $5 \%$ para evitar perturbar el comportamiento. La unidad de memoria almacena posición y hora 
+Para la obtención de los registros espaciotemporales de la ubicación de los individuos se utilizó el dispositivo
+comercial i-gotU GT120, mostrado en la Figura~\ref{fig:igotU}. Este dispositivo posee un receptor de GPS, cuya frecuencia de muestreo es ajustable mediante el 
+software del fabricante. La batería del dispositivo tiene una autonomía de hasta 2 meses y su peso es de $21\,\mathrm{g}$, que representa un $1.5 \%$ del peso promedio 
+de las tortugas, lo cual se encuentra dentro del margen del $5 \%$ para evitar perturbar su comportamiento. La unidad de memoria almacena posición y hora 
 para cada dato adquirido, siendo accesible mediante conexión USB. 
 
 \begin{figure}[ht]
@@ -106,24 +97,23 @@ para cada dato adquirido, siendo accesible mediante conexión USB.
     \label{fig:igotU}
 \end{figure}
 
-Durante esta campaña se disponía de 12 unidades de estos dispositivos, los cuales se utilizaron para medir a 6 individuos distintos, intercambiando 
-los i-gotU a cada uno después de 7 días de adquisición. De esta manera se mantuvo una adquisición continua de cada una de las tortugas dado que mientras 
-un dispositivo medía, su reemplazo se encontraba recargando la batería. Se programaron los dispositivos con una frecuencia de adquisición de un dato cada
-15 minutos entre las 6 de la mañana y las 9 de la noche. Se evitó adquirir datos durante la noche para favorecer el ahorro de batería. Sin embargo, esta 
-decisión se revirtió, tomando datos adicionales de 1am a 2am, con el objetivo de poder determinar la posición de los refugios nocturnos. La base de datos
+Durante esta campaña se disponía de 12 dispositivos, los cuales se utilizaron para medir a 6 individuos distintos, intercambiando 
+los i-gotU a cada uno después de 7 días de adquisición. De esta manera se mantuvo una adquisición continua de cada una de las tortugas. Se programaron los dispositivos con una frecuencia de adquisición de un dato cada
+15 minutos entre las 6 y las 21 h y de 1 a 2 h, con el objetivo de determinar la posición de los refugios
+nocturnos y de cuantificar el error del GPS. La base de datos
 final contó con aproximadamente 3300 horas de rastreo por tortuga.
 
-\subsection{Filtrado de datos}\label{I:filtrado}
+Para este trabajo utilizamos datos recolectados entre enero de 2022 y febrero de 2023. Durante estas campañas se marcaba el
+caparazón de las tortugas para poder reconocerlas.
 
-Como mencionamos en la Sección~\ref{I:GPS}, los datos de GPS corresponden a la experiencia de campo realizada durante la tesis de maestría de
-M. Madile~\cite{madile2023} en 2022--2023. A estos datos se les tuvo que aplicar un filtrado para eliminar saltos entre mediciones consecutivas que
-serían imposibles de realizar para tortugas terrestres, cuyo desplazamiento es lento.
+\subsection{Filtrado de datos de GPS}\label{I:filtrado}
 
-La principal técnica para descartar mediciones inconsistentes fue poner una cota máxima ($v_{\max}$) a la velocidad promedio entre mediciones. Para
+Tal como se explica en la tesis de M. Madile~\cite{madile2023}, los datos fueron filtrados utilizando dos criterios.
+El primer criterio consistió en poner una cota máxima ($v_{\max}$) a la velocidad promedio entre mediciones. Para
 cada par de mediciones consecutivas, separadas un tiempo $\delta t$ y una distancia $\delta x$, si $\delta x/\delta t \geq v_{\max}$ descartamos la
 segunda; como el proceso se hace en orden cronológico, la primera ya fue validada. Fijamos este umbral en $v_{\max}=0.1\,\mathrm{m/s}$, lo que
-equivale a un desplazamiento máximo de aproximadamente $90\,\mathrm{m}$ entre mediciones separadas por 15 minutos. La segunda técnica consistió en
-descartar las mediciones por fuera del rango de latitudes de la zona de estudio, de $-40.60^\circ$ a $-40.55^\circ$. Entre ambas técnicas se
+equivale a un desplazamiento máximo de aproximadamente $90\,\mathrm{m}$ entre mediciones separadas por 15 minutos. El segundo criterio consistió en
+descartar las mediciones por fuera del rango de latitudes de la zona de estudio, de $-40.60^\circ$ a $-40.55^\circ$. Entre ambos criterios se
 descarta en torno al $8.6\%$ de los datos (Tabla~\ref{tab:filtrado}).
 \begin{table}[ht]
     \centering
@@ -145,7 +135,7 @@ descarta en torno al $8.6\%$ de los datos (Tabla~\ref{tab:filtrado}).
 \end{table}
 
 La proporción de mediciones descartadas varía considerablemente entre individuos (Tabla~\ref{tab:filtrado}): mientras que en T30 y T79 casi no se
-descartan mediciones ($<0.6\%$), en T10 se descarta casi el $20\%$. Esta disparidad sugiere que el ruido depende principalmente del dispositivo y
+descartan mediciones ($<0.6\%$), en T10 se descarta casi el $20\%$. Esta disparidad sugiere que el error depende principalmente del dispositivo y
 no de la conducta del animal, lo cual permite descartar estas mediciones sin riesgo de eliminar movimientos reales.
 
 Además, encontramos registros duplicados entre dispositivos: en tres períodos hubo rastreadores con posiciones idénticas a las de otras tortugas
@@ -161,11 +151,10 @@ la mediana de las cinco posiciones que las rodean.
 
 \subsection{Errores de GPS}\label{I:ruido_noche}
 
-Como en cualquier trabajo experimental, lo primero es caracterizar el dispositivo de medición. En este caso,
-estudiamos el error de posición del GPS, para lo cual se requería tener mediciones en donde se supiera la posición real del dispositivo. Para ello,
+Para caracterizar el dispositivo de medición, estudiamos el error de posición del GPS, para lo cual se requería tener mediciones en donde se supiera la posición real del dispositivo. Para ello,
 se usaron los pocos datos que se tenían de las mediciones nocturnas, dado que las tortugas no suelen moverse en dicho período, como fue verificado por el equipo
 de campo \cite{madile2023}. Trabajamos con las posiciones sin filtrar entre las 22 y las 6 h, ya que el filtro de velocidad elimina justamente los errores grandes que queremos 
-caracterizar, y descartamos los pares con $d\geq90\,\mathrm{m}$, que es lo máximo que dejaría pasar dicho filtro. Excluimos además a T6, cuyo dispositivo presenta un 17\% de pares 
+caracterizar, y descartamos solo los pares con $d\geq90\,\mathrm{m}$, por ser biológicamente imposibles. Excluimos además a T6, cuyo dispositivo presenta un 17\% de pares 
 nocturnos por encima de los $10\,\mathrm{m}$, contra un 0.6 a 3.9\% en el resto, por lo que no permite separar el movimiento del error. En la Figura~\ref{fig:distribucion_error} se muestra la distribución 
 de las diferencias entre dos mediciones consecutivas del eje $x$ y el eje $y$.
 
@@ -181,7 +170,7 @@ Se puede ver de la figura de la izquierda que no basta con un ajuste gaussiano p
 colas más pesadas de las que puede replicar la función. Por ello se ajustaron otras distribuciones, como la de Cauchy, la t de Student y una mezcla de 
 dos gaussianas, que se muestran como opciones relativamente factibles viendo dicho gráfico. Sin embargo, la figura de la derecha, que muestra la 
 probabilidad de un desplazamiento $d$ en 15 minutos, permite ver que la distribución t de Student, con $\nu=2.07$ y $s=1.06\,\mathrm{m}$, es la que 
-mejor ajusta a los datos. Esto se confirma con el criterio de información de Akaike: tomando como referencia a la t de Student, 
+mejor ajusta a los datos. Esto se confirma con el criterio de información de Akaike~\cite{akaike1974}: tomando como referencia a la t de Student, 
 la mezcla de dos gaussianas, la Cauchy y la gaussiana tienen una diferencia de $205$, $301$ y $2391$, respectivamente.
 
 Esta distribución tiene una justificación natural en el contexto de un GPS. La calidad de cada medición no es siempre la misma, 
@@ -205,7 +194,7 @@ distribución t de Student con $\nu$ grados de libertad \cite{lange1989}. Explí
 
 es decir, una gaussiana de varianza $\sigma_w^2=\nu s^2/w$ cuando se fija $w$, donde $\nu$ y $s$ describen la diferencia 
 y $d=|\boldsymbol{\epsilon}|$ es su módulo. Cabe aclarar que la forma $\chi^2_\nu$ es un supuesto de modelado y no algo que 
-medimos directamente: no conocemos la distribución real de la escala de cada par, y lo que respalda el supuesto es que la t 
+medimos directamente, dado que no conocemos la distribución real de la escala de cada par, y lo que respalda el supuesto es que la t 
 de Student con $\nu\approx2$ describe los datos. Se supone además que $x$ e $y$ comparten el mismo $w$, dado que una medición 
 mala lo es en ambas coordenadas; de hecho, los tamaños de $|\Delta x|$ y $|\Delta y|$ están correlacionados 
 (coeficiente de correlación de $0.47$), cosa que no ocurriría con dos t independientes. Bajo este supuesto, la distribución de 
@@ -227,7 +216,7 @@ si los errores fueran independientes, la diferencia entre dos posiciones tendrí
 mientras que, si están correlacionados, dos posiciones cercanas en el tiempo se desplazan juntas y el error se cancela parcialmente al restarlas.
 
 Para estudiarlo necesitamos situaciones en las que la tortuga esté quieta, de modo que toda diferencia de posición sea error. Utilizamos dos subconjuntos de datos: 
-las noches (22 a 6 h), cuando la tortuga está en el refugio, y la brumación profunda (de mayo a agosto, entre las 11 y las 15:45 h), cuando está enterrada. 
+las noches (22 a 6 h), cuando la tortuga está en el refugio, y la brumación profunda (de mayo a agosto, entre las 11 y las 15:45 h), cuando está en su refugio bajo tierra. 
 En estos meses el dispositivo registró principalmente cada 30 minutos, por lo que en este caso solo se usan separaciones que sean múltiplos de 30 minutos. 
 Trabajamos con las posiciones sin filtrar y excluimos a T6 y a T10 durante junio de 2022, cuando falló su GPS, cuya justificación se encuentra en el Apéndice~\ref{A:Problemas_T10}.
 
@@ -254,7 +243,7 @@ Esta conclusión no depende de ninguna referencia externa ni de suponer nada sob
 La memoria de esta parte es de unos 30 minutos.
 
 La segunda es una escala lenta: después de la primera hora la diferencia sube a un segundo nivel, de unos $2.7\,\mathrm{m}$, que se mantiene hasta las 5 horas. 
-En la brumación este segundo nivel se alcanza ya a los 60 minutos. Como la mayoría de las noches tiene registros solo entre la 1 y las 2 h (Sección~\ref{I:unidad_navegacion}), las separaciones de 60 minutos o más 
+En la brumación este segundo nivel se alcanza ya a los 60 minutos. Como la mayoría de las noches tiene registros solo entre la 1 y las 2 h (Sección~\ref{I:GPS}), las separaciones de 60 minutos o más 
 provienen de pocas noches con un registro más extenso, lo que explica que sus intervalos de confianza sean más anchos. Si este aumento se debe a una componente adicional, independiente de la rápida, 
 equivale a sumar un error lento de unos $1.3\,\mathrm{m}$ por eje, aproximadamente. La evidencia más firme es la comparación dentro de las mismas noches o días, que no depende de qué noches entran 
 en cada punto: en ambos conjuntos, la diferencia es mayor entre 90 y 240 minutos que entre 30 y 60 minutos, con un aumento de entre $0.6$ y $0.8\,\mathrm{m}$.
@@ -270,24 +259,27 @@ Esto es compatible con que la geometría de los satélites se repite aproximadam
 Por esta razón no usamos esa referencia como nivel de errores independientes.
 
 En resumen, el error del GPS queda descrito por tres elementos: la distribución t de Student de la diferencia a 15 minutos (sección anterior), una componente correlacionada 
-con una memoria de unos 30 minutos y una componente lenta que suma unos $1.3\,\mathrm{m}$ por eje en una a dos horas. Esta caracterización se 
-utiliza más adelante en la Sección~\ref{II:Agregamos_ruido}.
+con una memoria de unos 30 minutos y una componente lenta que suma unos $1.3\,\mathrm{m}$ por eje en una a dos horas. En términos de una sola posición, como los
+errores de dos posiciones alejadas en el tiempo son independientes, el segundo nivel de $2.7\,\mathrm{m}$ corresponde a un error de
+$2.7\,\mathrm{m}/\sqrt{2}\approx2\,\mathrm{m}$ por eje. Esta caracterización se utiliza más adelante en la Sección~\ref{II:Agregamos_ruido}.
 
 \section{Detección de refugios}\label{I:refugios}
 
-También realizamos análisis sobre los refugios utilizados por los individuos, por lo que fue necesario definirlos a partir de las ubicaciones proporcionadas
-por los datos de GPS filtrados, como nombramos previamente. Dicho trabajo no fue trivial de realizar, ya que como mencionamos en la Sección~\ref{I:unidad_navegacion}, 
-hubo un largo período en el año donde no se midieron las posiciones durante las noches. Se sabe que las tortugas suelen pasar la noche en un mismo refugio 
-sin moverse, por lo que definimos como ventana nocturna estándar el período entre las 20:00 de un día $D$ y las 6:00 del día $D+1$, y le asignamos todas las mediciones de dicha ventana al día $D$.
-Para cada día calculamos la dispersión de las posiciones de la ventana como $\sigma_R=\sqrt{\sigma_{\rm lat}^2+\sigma_{\rm lon}^2}$, expresada en metros, y optamos por aceptar la noche como un refugio
-únicamente si $\sigma_R<10\,\mathrm{m}$ y se dispone de al menos 3 mediciones. Esta cota de $10\,\mathrm{m}$ es mayor al error típico del GPS caracterizado en la Sección~\ref{I:ruido_noche}, 
-por lo que solo descarta las noches en las que el animal se movió o en las que hubo mediciones muy ruidosas, y no las noches con el ruido habitual del dispositivo. 
-En ese caso, se registró la posición media de las mediciones y se la clasificó como un refugio.
+Denominamos refugio al lugar en donde la tortuga pasa la noche. Se sabe que las tortugas suelen pasar la noche en un mismo refugio 
+sin moverse, por lo que definimos como ventana nocturna estándar el período entre las 20:00 de un día $D$ y las 6:00 del día $D+1$, 
+y le asignamos todas las mediciones de dicha ventana al día $D$. Para cada día calculamos la dispersión de las posiciones de la 
+ventana como $\sigma_R=\sqrt{\sigma_{\rm lat}^2+\sigma_{\rm lon}^2}$, expresada en metros, y optamos por aceptar la noche como un refugio
+únicamente si $\sigma_R<10\,\mathrm{m}$ y se dispone de al menos 3 mediciones. Esta cota de $10\,\mathrm{m}$ es mayor al error 
+típico del GPS caracterizado en la Sección~\ref{I:ruido_noche}, por lo que solo descarta las noches en las que el animal se movió 
+o en las que hubo mediciones muy ruidosas, y no las noches con el error habitual del dispositivo. En ese caso, se registró la 
+posición media de las mediciones y se la clasificó como un refugio.
 
-Cuando una noche no cumple alguno de los dos criterios (hay menos de 3 mediciones o $\sigma_R\geq10\,\mathrm{m}$), ensanchamos progresivamente la ventana nocturna a $[20-n,\,6+n)$ h, con $n=1,2,3$, 
-y nos quedamos con el primer $n$ para el cual se cumplen ambos criterios. Elegimos $n\leq3$ por consistencia con el resto del análisis: para $n=3$ la ventana va de las 17 a las 9 h, 
-que es el complemento de la ventana diurna de 9 a 17 h con la que se calcula $P(d)$. De esta manera, ninguna medición se usa para la ubicación del refugio y para el movimiento diurno a la vez. 
-Optamos por aplicar el ensanchamiento también cuando falla el criterio de $\sigma_R$, ya que, aunque se pueden sumar mediciones de pequeñas paradas al principio o al final de la noche, 
+Cuando una noche no cumple alguno de los dos criterios (hay menos de 3 mediciones o $\sigma_R\geq10\,\mathrm{m}$), ensanchamos 
+progresivamente la ventana nocturna a $[20-n,\,6+n)$ h, con $n=1,2,3$, y nos quedamos con el primer $n$ para el cual se cumplen 
+ambos criterios. Elegimos $n\leq3$ por consistencia con el resto del análisis: para $n=3$ la ventana va de las 17 a las 9 h, 
+que es el complemento de la ventana diurna de 9 a 17 h con la que se calcula $P(d)$. De esta manera, ninguna medición se usa 
+para la ubicación del refugio y para el movimiento diurno a la vez. Optamos por aplicar el ensanchamiento también cuando falla 
+el criterio de $\sigma_R$, ya que, aunque se pueden sumar mediciones de pequeñas paradas al principio o al final de la noche, 
 la ubicación del refugio sigue siendo mejor aproximada que si se la obtuviera de las mediciones diurnas. 
 
 Solo para los días en los que no se dispone de ninguna medición nocturna en la ventana estándar, como ocurre durante el período donde no se midieron las noches, 
@@ -310,19 +302,19 @@ un mínimo de una medición, de modo que noches con posiciones a menos de esa di
 
 \section{Métricas: MSD y P(d)}\label{I:metricas}
 
-En este trabajo se analizarán principalmente dos métricas, el desplazamiento cuadrático medio (MSD) desde el comienzo del día hasta el final y la distribución de
-probabilidad de distancia recorrida durante aproximadamente 15 minutos (P(d)). Es importante para el análisis y replicabilidad de los datos explicar el método 
-con el que se arman las gráficas, por lo que a continuación detallaremos el armado de las mismas.
+En este trabajo se analizarán principalmente dos métricas, el desplazamiento cuadrático medio (MSD) desde el comienzo 
+del día hasta el final y la distribución de probabilidad de distancia recorrida durante aproximadamente 15 minutos (P(d)). 
+A continuación detallaremos el cálculo de ambas métricas.
 
 \subsection{Distribución de desplazamiento}
 
 Para el gráfico de la distribución de desplazamientos se optó por tomar dos mediciones contiguas de GPS, generalmente separadas entre 13 y 17 minutos, registradas entre las
-9 de la mañana y las 17 horas, para de esta manera reducir el impacto de las noches en estos análisis, y trabajando con los datos previamente filtrados según 
+9 de la mañana y las 17 horas, para descartar el impacto de las noches en estos análisis, utilizando los datos filtrados según 
 la Sección~\ref{I:filtrado}. 
 
-Teniendo en cuenta los datos con los que se va a trabajar, se tomó un rango de mediciones de entre 1 y 100 metros, separando estos en 18 \textit{bines} logarítmicos. 
-La selección de una cota inferior de 1 metro para el análisis se debe al ruido de GPS y a la resolución de la grilla de adquisición del dispositivo, la cual es de 
-$\approx 0.21\,\text{m}$ para la latitud (convertida a metros con la ecuación de proyección equirectangular local) y de $\approx 0.32\,\text{m}$ para la longitud.
+Teniendo en cuenta los datos con los que se va a trabajar, se tomó un rango de mediciones de entre 1 y 100 metros en 18 \textit{bines} logarítmicos. 
+La selección de una cota inferior de 1 metro para el análisis se debe al error del GPS y a la resolución de la grilla de adquisición del dispositivo, la cual es de 
+$\approx 0.21\,\text{m}$ para la latitud  y de $\approx 0.32\,\text{m}$ para la longitud.
 Se contabilizó del total de datos cuántas caían dentro de cada una de estas cajas ($h_j$) y se las normalizó por el ancho de las mismas ($W_j$) y el número total de datos ($N$), 
 según se muestra en la ecuación a continuación:
 
@@ -330,18 +322,19 @@ según se muestra en la ecuación a continuación:
     P(d_j) = \frac{h_j}{N \, W_j}
 \end{equation*}
 
-Se excluyeron los pasos de exactamente $0\,\text{m}$ (coordenadas repetidas por el registrador, menos del $1 \%$ de los pasos), ya que los desplazamientos simulados nunca 
-son nulos. $N$ es el número total de pasos, incluidos los de menos de $1\,\text{m}$, cuya fracción $P(d<1\,\text{m})$ se informa aparte.
+Se excluyeron los pasos de exactamente $0\,\text{m}$ (coordenadas repetidas por el registrador, menos del $1 \%$ de los pasos). 
+$N$ es el número total de pasos, incluidos los de menos de $1\,\text{m}$, cuya fracción $P(d<1\,\text{m})$ se informa aparte.
 
-\subsection{Desplazamiento cuadrático medio diario}
+\subsection{Desplazamiento cuadrático medio diario (MSD)}
 
-Para el MSD diario se utilizaron las posiciones de cada día registradas entre las 8 y las 20 horas. A diferencia de la distribución de desplazamientos,
+Para el cálculo del MSD diario se utilizaron las posiciones de cada día registradas entre las 8 y las 20 horas. A diferencia de la distribución de desplazamientos,
 se amplió la ventana horaria para poder observar el regreso al refugio al final de la tarde.
 
 Dentro de cada día $i$ se consideraron todos los pares de posiciones, no solo los consecutivos, y se agruparon según su separación temporal real $\tau$ en
 bines de $15\,\text{min}$ centrados en múltiplos de $15\,\text{min}$ (por ejemplo, el bin de $\tau = 15\,\text{min}$ reúne los pares separados entre
 $7{,}5$ y $22{,}5\,\text{min}$). Se usó la separación real y no la cantidad de posiciones entre los pares porque los registros no están exactamente
-equiespaciados: un $7 \%$ de los intervalos entre posiciones consecutivas son huecos de más de $20\,\text{min}$. Contar posiciones supondría intervalos
+equiespaciados (un $7 \%$ de los intervalos entre posiciones consecutivas son de más de $20\,\text{min}$), por lo que contar
+posiciones supondría intervalos
 de $15\,\text{min}$ y aumentaría el MSD a $\tau$ cortos.
 
 Para el bin $b$, el MSD del día $i$ es el promedio de los desplazamientos cuadráticos de los $n_{ib}$ pares que caen en él:
@@ -367,7 +360,7 @@ para el $P(d)$ el error estándar se estimó por días con un estimador de razó
     \mathrm{EE}(P_j) = \frac{1}{W_j \sum_i n_i}\sqrt{\frac{K}{K-1}\sum_{i=1}^{K}\left(h_{ij} - p_j\, n_i\right)^2}, \qquad p_j = \frac{\sum_i h_{ij}}{\sum_i n_i},
 \end{equation*}
 
-donde $h_{ij}$ son los pasos del día $i$ en el bin $j$, $n_i$ los pasos de ese día y $K$ el número de días. En las figuras se muestran bandas de $\pm 2$ errores 
+donde $h_{ij}$ son los pasos del día $i$ en el bin $j$, $n_i$ los pasos de ese día y $K$ el número de días. En las figuras se mostrarán las bandas de $\pm 2$ errores 
 estándar ($\sim 95 \%$).
 
 
