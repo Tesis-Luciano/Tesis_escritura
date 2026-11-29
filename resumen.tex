@@ -11,8 +11,8 @@ Luego construimos un modelo estocástico de \textit{Stop and Go}, con duraciones
 tomadas de mediciones previas con acelerómetros, y le agregamos por capas el error del GPS, una hora de salida del
 refugio sigmoide y una velocidad variable entre días. Este modelo reproduce la distribución de desplazamientos a 15
 minutos y el desplazamiento cuadrático medio diario, pero no los tipos de día observados. Clasificamos los días en
-reposo, exploración y retorno, y cambio de refugio, y modelamos cada tipo por separado: combinados, los tres submodelos
-reproducen todas las métricas analizadas.
+reposo, exploración y retorno, y cambio de refugio, y modelamos cada tipo por separado: combinados con pesos que reproducen la proporción de cada tipo de día, los tres submodelos
+reproducen en buena medida la distribución de desplazamientos, el desplazamiento cuadrático medio diario y la hora de salida.
 
 Finalmente, describimos cómo cambia el comportamiento a lo largo del año: en la reproducción las tortugas usan más
 espacio, cambian más de refugio y salen más temprano que en la brumación. La selección de refugios sigue una dinámica
@@ -21,6 +21,25 @@ de exploración y retorno preferencial similar a la observada en seres humanos.
 \end{resumen}
 
 \begin{abstract}%
+    In this thesis we study the movement of the Argentine tortoise, \textit{Chelonoidis chilensis}, an endangered and
+little-studied species, using one year of GPS records from six individuals of a population in Río Negro, Argentina.
+Understanding how it moves and uses its habitat provides a quantitative basis for its conservation.
+
+We first characterize the GPS error: the difference between positions of a stationary tortoise follows a heavy-tailed
+Student's t distribution, and the error has memory on two time scales, of about 30 minutes and of a few hours. For such
+a slow animal, this error is comparable to the movement itself and must be included in the model.
+
+We then build a stochastic Stop and Go model, with power-law walking and resting durations taken from previous
+accelerometer measurements, and add to it, layer by layer, the GPS error, a sigmoidal departure time from the burrow and
+a walking speed that varies between days. This model reproduces the distribution of 15-minute displacements and the
+daily mean squared displacement, but not the observed types of day. We classify days into rest, exploration and return,
+and burrow change, and model each type separately: combined with weights that reproduce the proportion of each type of
+day, the three submodels largely reproduce the displacement distribution, the daily mean squared displacement and the
+departure time.
+
+Finally, we describe how behavior changes throughout the year: during the breeding season, tortoises use more space,
+change burrows more often and leave earlier than during brumation. Burrow selection follows an exploration and
+preferential return dynamic similar to that observed in humans.
 \end{abstract}
 
 

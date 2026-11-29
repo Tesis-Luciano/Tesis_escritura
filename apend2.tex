@@ -72,15 +72,12 @@ Finalmente, podemos expresar la tasa de transición como:
 Sin hora de salida, cada día empieza a las 8:00 caminando con probabilidad $p_W = \langle T_W \rangle / (\langle T_W \rangle + \langle T_S \rangle)$, la fracción 
 del tiempo que se pasa caminando, y en reposo en caso contrario.
 
-Con hora de salida, la simulación empieza a las 6:00 con la tortuga en reposo en el refugio. La hora de salida se sortea de la sigmoide ajustada a los datos 
-(Sección~\ref{II:hr_comienzo}) por la inversa de su función de distribución: con $u$ uniforme en $(0,1]$,
-
-\begin{equation}
-    t_s = c + w\,\ln\!\left(\frac{1 + e^{-c/w}}{u} - 1\right),
-\end{equation}
-
-que va de $t_s = 0$ (para $u = 1$) a infinito (para $u \to 0$). En $t_s$ empieza la primera caminata. Si $t_s$ cae después de las 20~h, la tortuga no sale ese día. 
-De cada día simulado se guardan solo las 49 posiciones de 8 a 20~h.
+Con hora de salida, la simulación empieza a las 6:00 con la tortuga en reposo en el refugio. La hora de salida $t_s$ se sortea por transformada
+inversa de la función de supervivencia de la Ecuación~\eqref{eq:supervivencia_salida}, con $t_0 = 6{:}15$~h (Sección~\ref{II:hr_comienzo}).
+En los submodelos de cambio de refugio y de exploración y retorno, la sigmoide se ajusta solo a los días de cada tipo, con centros en las 10:38 y
+las 12:26~h, respectivamente, y un ancho de $1.95$~h en ambos. A partir de la Sección~\ref{II:Var_vel}, el centro de la sigmoide se adelanta
+45 minutos, tanto en el modelo único como en los submodelos. En $t_s$ empieza la primera caminata. Si $t_s$ cae después de las 20~h, la tortuga
+no se mueve dentro de la ventana registrada. De cada día simulado se guardan solo las 49 posiciones de 8 a 20~h.
 
 
 \section*{Fin del día}
@@ -99,16 +96,21 @@ cada noche se compara con las posiciones reales, que el modelo conoce.
 
 \section*{Ajuste de los parámetros}
 
-En el modelo único (Sección~\ref{II:modelo_unico}) los exponentes $\alpha_W$ y $\alpha_S$ quedan fijos, porque son medidos, y se ajustan $v$, $\sigma$ y, 
-cuando corresponde, $\sigma_v$. El ajuste es un barrido en una grilla ($v$ de 1 a 4~m/min cada 0{,}25~m/min; $\sigma$ entre 0{,}03 y 0{,}3; $\sigma_v$ 
-entre 0{,}3 y 1{,}1) que minimiza la distancia
+El ajuste es un barrido en grilla. Los rangos explorados son $v$ entre 0{,}5 y 9~m/min, $\sigma$ entre 0{,}01 y 0{,}45,
+$\sigma_v$ entre 0{,}3 y 1{,}3, $\alpha_W$ entre 1{,}70 y 1{,}90 y $\alpha_S$ entre 1{,}40 y 1{,}70. Desde que se fuerza
+$\alpha_W$ al rango medido por Callenbach~\cite{callenbach2025} (Sección~\ref{II:Agregamos_ruido}), $\alpha_W$ toma solo
+los valores 1{,}75 y 1{,}8, y en los submodelos de cambio de refugio y de exploración y retorno $\alpha_S$ queda fijo en
+1{,}6. Los tiempos máximos de los estados quedan fijos en todo el capítulo: 5930 pasos para la caminata y 58\,871 para el
+reposo (unas 2{,}8 y 27{,}8~h). El barrido minimiza la distancia
 \begin{equation}
     D = \frac{1}{2}\left[\frac{1}{N_P}\sum_{j}\frac{|P_{\rm mod}(d_j) - P(d_j)|}{\varepsilon_P(d_j)} + \frac{1}{N_M}\sum_{k}\frac{|M_{\rm mod}(\tau_k) - M(\tau_k)|}{\varepsilon_M(\tau_k)}\right],
 \end{equation}
-el promedio de las diferencias entre modelo y datos medidas en errores estándar, sobre los $N_P$ bines del P(d) y los $N_M$ puntos del MSD diario con 
-$\tau \le 600$~min, con el mismo peso para las dos métricas. Cada punto de la grilla se evalúa con 3000 días simulados, y los 8 mejores se vuelven a evaluar 
-con 40\,000 días. 
-
+el promedio de las diferencias entre modelo y datos medidas en errores estándar, sobre los $N_P$ bines del P(d) y los $N_M$ puntos del MSD diario con
+$\tau \le 600$~min, con el mismo peso para las dos métricas. Cada punto de la grilla se evalúa con 2000 a 3000 días simulados, los mejores se
+vuelven a evaluar con 20\,000 y las figuras se hacen con 40\,000. El ``Mejor P(d)'' es el de menor distancia en el P(d) entre los que llegan al
+último bin de los datos (unos 90~m); el ``Mejor MSD'', entre los que quedan cerca del mínimo en el MSD, el que llega más lejos en el P(d); y el
+``Compromiso'', el de menor $D$, salvo en la Sección~\ref{II:modelo_unico}, donde se eligió a mano. Desde la Sección~\ref{II:hr_comienzo} se
+muestra una sola configuración, la de menor $D$.
 
 %%% Local Variables: 
 %%% mode: latex

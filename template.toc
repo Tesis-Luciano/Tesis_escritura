@@ -2,9 +2,9 @@
 \contentsline {chapter}{\'{I}ndice de s{\'{\i }}mbolos}{\es@scroman {v}}{section*.1}%
 \contentsline {chapter}{\'{I}ndice de contenidos}{\es@scroman {vii}}{section*.3}%
 \contentsline {chapter}{\'{I}ndice de figuras}{\es@scroman {xi}}{section*.5}%
-\contentsline {chapter}{\'{I}ndice de tablas}{\es@scroman {xv}}{section*.7}%
-\contentsline {chapter}{Resumen}{\es@scroman {xvii}}{section*.9}%
-\contentsline {chapter}{Abstract}{\es@scroman {xix}}{section*.11}%
+\contentsline {chapter}{\'{I}ndice de tablas}{\es@scroman {xvii}}{section*.7}%
+\contentsline {chapter}{Resumen}{\es@scroman {xix}}{section*.9}%
+\contentsline {chapter}{Abstract}{\es@scroman {xxi}}{section*.11}%
 \babel@toc {english}{}\relax 
 \babel@toc {spanish}{}\relax 
 \babel@toc {english}{}\relax 
@@ -16,11 +16,11 @@
 \contentsline {section}{\numberline {1.4}Datos espaciotemporales a partir de dispositivos de GPS}{4}{section.1.4}%
 \contentsline {subsection}{\numberline {1.4.1}Unidad de navegación}{5}{subsection.1.4.1}%
 \contentsline {subsection}{\numberline {1.4.2}Filtrado de datos}{6}{subsection.1.4.2}%
-\contentsline {subsection}{\numberline {1.4.3}Errores de GPS}{6}{subsection.1.4.3}%
-\contentsline {subsection}{\numberline {1.4.4}Memoria del error del GPS}{8}{subsection.1.4.4}%
+\contentsline {subsection}{\numberline {1.4.3}Errores de GPS}{7}{subsection.1.4.3}%
+\contentsline {subsection}{\numberline {1.4.4}Memoria del error del GPS}{9}{subsection.1.4.4}%
 \contentsline {section}{\numberline {1.5}Detección de refugios}{11}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Métricas: MSD y P(d)}{12}{section.1.6}%
-\contentsline {subsection}{\numberline {1.6.1}Distribución de desplazamiento}{12}{subsection.1.6.1}%
+\contentsline {section}{\numberline {1.6}Métricas: MSD y P(d)}{13}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Distribución de desplazamiento}{13}{subsection.1.6.1}%
 \contentsline {subsection}{\numberline {1.6.2}Desplazamiento cuadrático medio diario}{13}{subsection.1.6.2}%
 \contentsline {chapter}{\numberline {2}De los datos al modelo y del modelo a los datos}{15}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Introducción}{15}{section.2.1}%

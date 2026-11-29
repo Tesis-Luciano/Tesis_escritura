@@ -27,7 +27,7 @@ estadísticas relevantes, como el desplazamiento cuadrático medio (MSD) diario 
 
 \section{Evolución del modelo único para todo el año}\label{II:modelo_unico}
 
-En esta sección mostraremos la evolución de un modelo de (S$\&$G) al cual se le fueron agregando ciertos condimentos, con el objetivo de poder replicar la mayor cantidad de 
+En esta sección mostraremos la evolución de un modelo de \textit{Stop and Go} (S$\&$G) al cual se le fueron agregando capas, con el objetivo de poder replicar la mayor cantidad de 
 métricas medidas de los datos de GPS. En el Apéndice~\ref{A:implementacio_num}, se cuentan las implementaciones numéricas de estos modelos, los cuales se desarrollan
 sobre un espacio homogéneo continuo, es decir, sin vegetación u obstáculos que puedan introducir heterogeneidad espacial. Adicionalmente, todos los individuos 
 simulados se comportan como partículas independientes, indicando nula interacción entre ellos.
@@ -73,7 +73,7 @@ empíricas reportadas por Callenbach~\cite{callenbach2025} para cada uno de los 
 tiempos constantes para la duración en cada uno de los estados, los cuales llegaron a dar resultados positivos, pero debido a las mediciones empíricas de Callenbach, 
 decidimos no optar por estas distribuciones constantes.
 
-\subsection{Modelo Stop and Go pelado}
+\subsection{Modelo Stop and Go base}
 
 La primera aproximación a este problema consta de un modelo de \textit{Stop and Go}, en donde analizamos la posibilidad de replicar las métricas de P(d) modificando
 los exponentes de las distribuciones de tiempos $\alpha_S, \alpha_W > 0$. Lo que se encontró es que para encontrar un exponente $-\alpha_d<0$ en $P(d) \propto d^{-\alpha_d}$ 
@@ -83,8 +83,10 @@ muestra un ejemplo de esta dependencia, en donde cabe aclarar que la velocidad $
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{figs/Exponents.png}
-    \caption{Distribución de desplazamientos a 15 minutos para el tercer modelo, con $\sigma_\theta = 0.2$, $\alpha_W = 1.75$ y distintos valores de $\alpha_S$.}
-    \label{fig:Exponents}
+    \caption{Distribución de desplazamientos a 15 minutos para el tercer modelo, con $\sigma_\theta = 0.2$, $\alpha_W = 1.75$ y
+    distintos valores de $\alpha_S$. En esta figura, ``Delta Distance'' es $d$; los exponentes de la leyenda llevan el signo de la
+    potencia ($\alpha_W = -1.75$ corresponde a $f(t) \propto t^{-1.75}$) y ``fit $\alpha$'' es la pendiente del ajuste lineal en
+    escala log-log (líneas punteadas).}
 \end{figure}
 
 Dentro de la región $\alpha_S < \alpha_W$, buscamos las combinaciones que reprodujeran el comportamiento observado empíricamente. En la Figura~\ref{fig:BEST_PL},
@@ -214,7 +216,8 @@ A continuación, en la Figura~\ref{fig:err_res}, se muestran los resultados de l
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{Resultados_Modelo_Error.png}
-    \caption{Métricas de configuraciones en donde se maximiza la similitud a las curvas empíricas del P(d), del MSD o un compromiso entre ambas métricas.}
+    \caption{Modelo con el error del GPS: P(d) y MSD diario de las configuraciones que mejor ajustan el P(d), el MSD diario o un compromiso
+    entre ambas métricas, con $\alpha_W$ libre entre 1.70 y 1.90.}
     \label{fig:err_res}
 \end{figure}
 
@@ -228,7 +231,8 @@ dentro del rango experimental de la tesis de C. Callenbach~\cite{callenbach2025}
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{Modelo_err_aw_emp.png}
-    \caption{Métricas de configuraciones en donde se maximiza la similitud a las curvas empíricas del P(d), del MSD o un compromiso entre ambas métricas.}
+    \caption{Igual que la Figura~\ref{fig:err_res}, pero con $\alpha_W$ restringido a los valores medidos por Callenbach (1.75 y 1.8). En el
+    compromiso aparece un pico cerca de $d = v \cdot 15$~min.}
     \label{fig:err_aw_emp}
 \end{figure}
 
@@ -278,11 +282,12 @@ la primera hora a la que puede detectarse una salida con la regla del tercer fix
     \label{eq:supervivencia_salida}
 \end{equation}
 
-El ajuste se hace por máxima verosimilitud con los 669 días con movimiento del año (exploración y retorno y cambio de refugio) y da $c = 11{:}19$~h y 
-$w = 2.0$~h. Como las posiciones se registran cada 15~min, cada hora de salida observada entra al ajuste como un intervalo de 15~min centrado en ella. 
-Los días cuyas mediciones empiezan a las 8~h y en los que la tortuga ya está lejos del refugio en el primer instante en que puede detectarse la salida 
-(8{:}30~h) se incorporan como censurados por izquierda: de ellos solo se sabe que la tortuga salió antes. Con estos valores, la sigmoide predice que el $9 \%$ 
-de los días la tortuga sale antes de las 8~h; en los días con mediciones desde las 6~h, la fracción observada es del $11 \%$.
+El ajuste se hace por máxima verosimilitud con los 669 días con movimiento del año (exploración y retorno y cambio de refugio) en los que se detecta 
+una salida, de un total de 685, y da $c = 11{:}19$~h y $w = 2.0$~h. Como las posiciones se registran cada 15~min, cada hora de salida observada entra 
+al ajuste como un intervalo de 15~min centrado en ella. Los días cuyas mediciones empiezan a las 8~h y en los que la tortuga ya está lejos del refugio 
+en el primer instante en que puede detectarse la salida (8{:}30~h) se incorporan como censurados por izquierda: de ellos solo se sabe que la tortuga 
+salió antes. Con estos valores, la sigmoide predice que el $9 \%$ de los días la tortuga sale antes de las 8~h; en los días con mediciones desde las 
+6~h, la fracción observada es del $11 \%$.
 
 Esta función equivale a una tasa de salida
 \begin{equation}
@@ -304,7 +309,7 @@ en los datos, de modo que una tortuga que sale antes de las 8~h aparece ya camin
 \subsection{Resultados}\label{II:Result_Salida}
 
 Con la salida incorporada repetimos el barrido de la velocidad y del giro, con los exponentes dentro de lo medido por~\cite{callenbach2025}. 
-La mejor configuración es $v = 2.5$~m/min, $\sigma_\theta = 0.07$, $\alpha_W = -1.8$ y $\alpha_S = -1.55$, casi la misma que sin la salida. El P(d) 
+La mejor configuración es $v = 2.5$~m/min, $\sigma_\theta = 0.07$, $\alpha_W = 1.8$ y $\alpha_S = 1.55$, casi la misma que sin la salida. El P(d) 
 y el MSD diario apenas distinguen entre el modelo con y sin esta capa (Figura~\ref{fig:salida_capas}): los pasos de 15~min no dependen de la hora en 
 que la tortuga salió, y el MSD diario solo baja levemente porque la tortuga pasa menos horas activa. La diferencia está en la hora de salida: sin la 
 capa, la salida se detecta casi siempre entre las 8 y las 9~h (mediana 8{:}30~h), mientras que con ella la distribución sigue a la de los datos a lo 
@@ -313,7 +318,7 @@ largo de todo el día.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{Resultados_Modelo_Salida.png}
-    \caption{Modelo con los mismos parámetros ($v = 2.5$~m/min, $\sigma_\theta = 0.07$, $\alpha_W = -1.8$, $\alpha_S = -1.55$), con y sin la capa de salida, 
+    \caption{Modelo con los mismos parámetros ($v = 2.5$~m/min, $\sigma_\theta = 0.07$, $\alpha_W = 1.8$, $\alpha_S = 1.55$), con y sin la capa de salida, 
     frente a los datos de todo el año: P(d), MSD diario e histograma de la hora de salida, detectada en el modelo y en los datos con la regla del tercer fix.}
     \label{fig:salida_capas}
 \end{figure}
@@ -334,7 +339,7 @@ grado de libertad del sistema.
 
 En la naturaleza es de esperar que dos individuos con distintas características, ya sea el sexo, la edad, el peso, entre otras cosas, caminen a distintas velocidades.
 Por ello quisimos explorar la posibilidad de variar la velocidad de los individuos, optando por una distribución de velocidad tipo log-normal. Esta distribución nos
-permite agregar una variable nueva, que es la variancia del logaritmo de las velocidades $\sigma_v$ y la velocidad media de la distribución, la cual sería 
+permite agregar una variable nueva, que es el desvío estándar del logaritmo de las velocidades, $\sigma_v$, y la velocidad media de la distribución, la cual sería 
 el equivalente a la velocidad constante que veníamos usando.
 
 Para incorporar la variabilidad de la velocidad, sorteamos al comienzo de cada día un factor $e^{\sigma_v N - \sigma_v^2/2}$, con $N$ normal estándar, 
@@ -349,7 +354,7 @@ puede ver cómo no alcanza con el agregado del nuevo grado de libertad.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{Resultados_Modelo_SoloVelVar.png}
-    \caption{Modelo base, agregando únicamente la variabilidad de la velocidad instantánea mientras camina. En línea azul se muestra la mejor configuración que intenta
+    \caption{Modelo base, agregando únicamente una velocidad que varía entre días. En línea azul se muestra la mejor configuración que intenta
     replicar los datos de ambas métricas.}
     \label{fig:Vel_base}
 \end{figure}
@@ -384,7 +389,7 @@ modelo genera y para ello hay que ver primero cómo son las caminatas diarias en
 
 En la Figura~\ref{fig:Trayectorias_diarias} se muestran algunas trayectorias diarias de distintos individuos, donde el aspecto de la 
 trayectoria varía considerablemente en función del individuo y del día. Sin embargo, podemos intentar clasificar estos tipos de 
-trayectorias en tres categorías: Descanso, Exploración y retorno, y Cambio de refugio.
+trayectorias en tres categorías: Reposo, Exploración y retorno, y Cambio de refugio.
 
 \begin{figure}[H]
     \centering
@@ -398,7 +403,15 @@ Para clasificar cada día utilizamos las mediciones entre las 8 y las 20 h, junt
 explica en la Sección~\ref{I:refugios}. Como posición inicial del día tomamos la mediana de las tres primeras mediciones y, para calcular la distancia máxima a dicha 
 posición, utilizamos una mediana móvil de tres mediciones, de modo que un salto aislado del GPS no se cuente como un desplazamiento.
 
-En estos ejemplos se puede observar cómo los tres tipos de trayectorias se diferencian considerablemente entre sí. Llamamos Descanso al caso de una tortuga que no se 
+Solo clasificamos los días con registros suficientes en esa ventana: al menos 30 posiciones, la primera a más tardar a las 8:30 y la última a partir
+de las 18:30~h. Descartamos además los días en los que más del $10\%$ de las posiciones coinciden exactamente con las de otra tortuga, que corresponden
+a registros duplicados entre dispositivos. Los meses de brumación profunda, de mayo a agosto, no entran en estos días, porque en ellos las 
+posiciones se registran solo entre las 11:00 y las 15:40~h; en el Capítulo~\ref{Capitulo_3} los clasificamos con esa ventana corta (114 días). 
+Con estos criterios quedan 885 días válidos de cinco tortugas. Excluimos a T6 por el mismo motivo que en la Sección~\ref{I:ruido_noche}: 
+el ruido de su dispositivo es mucho mayor que el del resto (el $17\%$ de sus pares nocturnos supera los $10\,\mathrm{m}$)
+y, con un umbral de $10\,\mathrm{m}$, haría pasar días de reposo por días con movimiento. 
+
+En estos ejemplos se puede observar cómo los tres tipos de trayectorias se diferencian considerablemente entre sí. Llamamos Reposo al caso de una tortuga que no se 
 aleja a más de $10\,\mathrm{m}$ de su posición inicial, ya sea porque no salió del refugio o porque salió y se mantuvo dentro de ese radio. Este tipo de movimiento se 
 encuentra dominado por el ruido del GPS. En el caso de Exploración y retorno, la tortuga se aleja $10\,\mathrm{m}$ o más pero duerme en el mismo refugio que en la 
 noche anterior. Esta categoría es muy heterogénea, ya que incluye desde pequeñas exploraciones cerca del umbral hasta exploraciones que pueden llegar hasta los 
@@ -406,15 +419,15 @@ noche anterior. Esta categoría es muy heterogénea, ya que incluye desde peque�
 siguiente es distinto al de la noche anterior. Para los pocos días en los que no se dispone del refugio de alguna de las dos noches 
 (alrededor del $13\%$), la decisión se toma comparando la posición final del día con la inicial, con el mismo umbral de $10\,\mathrm{m}$.
 
-Cabe destacar que el umbral de $10\,\mathrm{m}$ está cerca del error del GPS, por lo que algunos días de descanso real pueden clasificarse como exploración y retorno. 
-Estimamos que esto ocurre en torno al $23\%$ de los días de descanso, de modo que la frecuencia de descanso podría estar subestimada. 
+Cabe destacar que el umbral de $10\,\mathrm{m}$ está cerca del error del GPS, por lo que algunos días de reposo real pueden clasificarse como exploración y retorno. 
+Estimamos que esto ocurre en torno al $23\%$ de los días de reposo, de modo que la frecuencia de reposo podría estar subestimada. 
 En cambio, el ruido casi no genera cambios de refugio falsos. La selección de dicho umbral es arbitraria; sin embargo, en el 
 Apéndice~\ref{A:Sensibilidad_10m_clasificacion} analizamos la posibilidad de incrementar dicho umbral a 11 y 13 metros, viendo cómo esto afecta
 a la clasificación de los datos y a los futuros modelos propuestos para replicar los tipos de trayectorias.
 
-Al clasificar las trayectorias de esta manera a lo largo del año, obtenemos que el $22.6\%$ de los días corresponden a descanso, combinando todos los días de todas 
+Al clasificar las trayectorias de esta manera a lo largo del año, obtenemos que el $22.6\%$ de los días corresponden a reposo, combinando todos los días de todas 
 las tortugas. Por otro lado, este número es el $32.7\%$ para el comportamiento de exploración y retorno, y, finalmente, el $44.7\%$ de los días corresponden a 
-cambios de refugio. En contraposición, el modelo de la sección anterior (Sección~\ref{II:Var_vel}) da $6.1 \%$ de días en descanso, 
+cambios de refugio. En contraposición, el modelo de la sección anterior (Sección~\ref{II:Var_vel}) da $6.1 \%$ de días en reposo, 
 $8.5 \%$ de exploración y $85.4 \%$ de cambio de refugio.
 
 \subsection{Caracterizando movimientos}\label{II:Movimientos_caracterizacion}
@@ -431,7 +444,7 @@ que se muestra en la Figura~\ref{fig:MSD_diario_dist_tray}.
 \end{figure}
 
 En esta figura podemos observar cómo las distribuciones de desplazamientos se diferencian fuertemente entre sí. Especial es el caso de la de comportamiento de reposo, cuya 
-distribución es muy similar a la curva resultante del ruido de GPS analizado en la Sección~\ref{I:ruido_noche}, lo cual indica que la mayoría de los días de descanso
+distribución es muy similar a la curva resultante del ruido de GPS analizado en la Sección~\ref{I:ruido_noche}, lo cual indica que la mayoría de los días de reposo
 corresponden a tortugas que no se movieron lo suficiente como para superar el error del GPS. Por otro lado, las distribuciones de exploración y retorno y de cambio de
 refugio presentan curvas muy similares entre sí, siendo que la de cambio de refugio tiene una mayor probabilidad de desplazamientos largos, consistente con la definición
 de dichos movimientos.
@@ -560,12 +573,12 @@ con los datos de cambio de refugio. Por completitud mostramos la métrica de hor
 En cuanto a las trayectorias donde la tortuga sale de su refugio para explorar distancias mayores a los $10$ metros de umbral, para posteriormente
 regresar a su refugio de partida, decidimos agregar al modelo una capa de memoria en la cual se le permitiera orientar al individuo a un punto. 
 Para lograr esto se varió el funcionamiento de la distribución gaussiana que sorteaba la variación en la dirección de caminata: mientras que 
-en los modelos previos se centraba en la orientación del paso anterior, en este instante va a estar centrada en un ángulo $\beta$ que definiremos 
+en los modelos previos se centraba en la orientación del paso anterior, en este instante va a estar centrada en un ángulo $\psi$ que definiremos 
 a continuación.
 
 El centro de la gaussiana para orientar al caminante de regreso al refugio lo definimos como el ángulo que se forma entre la orientación actual 
 y el eje que conecta al individuo con el refugio. Sin embargo, con el objetivo de que esto no provoque cambios abruptos en la orientación, fijamos 
-que $\beta$ no podía tomar valores superiores a $\pm \, 2 \sigma_\theta$. Una vez decidido cómo vamos a orientar al individuo tocaba analizar 
+que $\psi$ no podía tomar valores superiores a $\pm \, 2 \sigma_\theta$. Una vez decidido cómo vamos a orientar al individuo tocaba analizar 
 cuándo íbamos a activar la memoria, dado que si la colocamos desde el principio el individuo hará caminatas de distancias pequeñas, por lo que 
 recurrimos a los datos para entender qué convenía utilizar para determinar el momento de retorno. Se analizaron la distancia máxima alcanzada y el tiempo entre
 salida y retorno, que fueron descartados por requerir un estudio más intenso de cómo el caminante llega a esas distancias y tiempos. 
@@ -580,7 +593,7 @@ del refugio. En la Figura~\ref{fig:tiempos_de_exploración}, se muestra la distr
     \label{fig:tiempos_de_exploración}
 \end{figure}
 
-Los datos se aproximan por una distribución exponencial $e^{-t/\tau_c}$, con $\tau_c = 1.84\,\mathrm{h}$, que reproduce el tiempo
+Los datos se aproximan por una distribución exponencial $e^{-t/\tau_{\rm ida}}$, con $\tau_{\rm ida} = 1.84\,\mathrm{h}$, que reproduce el tiempo
 medio de ida aunque subestima tanto las idas muy cortas como las más largas. Usamos este ajuste en el modelo para sortear la
 duración de la ida. El tiempo de regreso, en cambio, surge de la dinámica estocástica del caminante: consideramos que el
 individuo llegó al refugio cuando se encuentra a menos de $2\,\mathrm{m}$ de él, y a partir de ese momento deja de moverse por el
@@ -612,7 +625,7 @@ en la Figura~\ref{fig:hr_salida_exploracion}.
     \label{fig:hr_salida_exploracion}
 \end{figure}
 
-\section{Juntamos los tipos de caminatas}
+\section{Combinando los tipos de caminata}
 
 Una vez descripto y modelado cada tipo de caminata, usamos la matriz de clasificación de los días simulados de cada modelo para armar
 una simulación conjunta: sorteamos cada día de uno de los tres submodelos con un peso tal que los porcentajes de clasificación del
@@ -653,8 +666,7 @@ cada uno de los submodelos de reposo, exploración, y cambio de refugio, de toda
     \label{fig:Result_finalII}
 \end{figure}
 
-Podemos ver cómo el modelo combinando todos los mini modelos que buscan caracterizar los tipos de trayectorias diarias consigue replicar, 
-en buena medida, todas las métricas analizadas en esta sección.
+Podemos ver cómo el modelo conjunto, que combina los submodelos de cada tipo de trayectoria diaria, consigue replicar en buena medida todas las métricas analizadas en esta sección.
 
 \section{Conclusión}
 

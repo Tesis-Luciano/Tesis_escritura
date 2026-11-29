@@ -69,7 +69,7 @@ están disponibles públicamente en un repositorio GitHub \cite{callenbach2025co
 
 En su trabajo logró, a partir de la utilización de herramientas de aprendizaje profundo y de mediciones de campo, clasificar el comportamiento 
 de las tortugas en dos grupos (movimiento y quietud). Una vez clasificados los movimientos tiempo a tiempo, encontró que el tiempo que pasaba 
-en cada uno de los estados de forma ininterrumpida seguía una distribución de ley de potencia con exponentes negativos en un rango entre $-1$ y $-2$. 
+en cada uno de los estados de forma ininterrumpida seguía una distribución de ley de potencia, $f(t) \propto t^{-\alpha}$, con exponentes $\alpha$ entre 1 y 2. 
 Salvo contadas excepciones para un mismo individuo, la distribución de tiempos de caminata caía de forma más abrupta que la de los tiempos de espera.
 Un ejemplo de estas distribuciones se muestra en la Figura~\ref{fig:distribuciones}.
 
@@ -114,18 +114,17 @@ decisión se revirtió, tomando datos adicionales de 1am a 2am, con el objetivo 
 final contó con aproximadamente 3300 horas de rastreo por tortuga.
 
 \subsection{Filtrado de datos}\label{I:filtrado}
-Tal como fue contado previamente, los datos de GPS corresponden a la experiencia de campo durante la realización de la 
-tesis de maestría de M. Madile~\cite{madile2023} en 2022-2023. A estos datos se les tuvo que aplicar un filtrado para poder eliminar algunos saltos entre 
-mediciones continuas de ubicaciones, las cuales serían imposibles de realizar por tortugas terrestres que tienen un desplazamiento lento. 
 
-La principal técnica que se utilizó para descartar mediciones inconsistentes fue a partir de poner una cota máxima ($v_{\max}$) a la velocidad promedio entre mediciones.
-Por ello se tomaron dos mediciones consecutivas con una diferencia temporal $\delta t$ y a una distancia $\delta x$, entonces si $\frac{\delta x}{\delta t} \geq v_{\max}$ 
-se descartaba la última de las dos mediciones, dado que al hacer este proceso en orden cronológico, la primera ya fue validada. Fijamos este umbral en 
-$v_{\max}=0.1\,\mathrm{m/s}$, lo que equivale a un desplazamiento máximo de aproximadamente $90\,\mathrm{m}$ entre mediciones separadas por 15 minutos.
-La segunda técnica utilizada consistió en descartar mediciones por fuera del rango de latitudes correspondiente a la zona de estudio, $-40.60^\circ$ a 
-$-40.55^\circ$, descartando en torno al $ 8.6\% $ de los datos (Tabla~\ref{tab:filtrado}).
+Como mencionamos en la Sección~\ref{I:GPS}, los datos de GPS corresponden a la experiencia de campo realizada durante la tesis de maestría de
+M. Madile~\cite{madile2023} en 2022--2023. A estos datos se les tuvo que aplicar un filtrado para eliminar saltos entre mediciones consecutivas que
+serían imposibles de realizar para tortugas terrestres, cuyo desplazamiento es lento.
 
-
+La principal técnica para descartar mediciones inconsistentes fue poner una cota máxima ($v_{\max}$) a la velocidad promedio entre mediciones. Para
+cada par de mediciones consecutivas, separadas un tiempo $\delta t$ y una distancia $\delta x$, si $\delta x/\delta t \geq v_{\max}$ descartamos la
+segunda; como el proceso se hace en orden cronológico, la primera ya fue validada. Fijamos este umbral en $v_{\max}=0.1\,\mathrm{m/s}$, lo que
+equivale a un desplazamiento máximo de aproximadamente $90\,\mathrm{m}$ entre mediciones separadas por 15 minutos. La segunda técnica consistió en
+descartar las mediciones por fuera del rango de latitudes de la zona de estudio, de $-40.60^\circ$ a $-40.55^\circ$. Entre ambas técnicas se
+descarta en torno al $8.6\%$ de los datos (Tabla~\ref{tab:filtrado}).
 \begin{table}[ht]
     \centering
     \caption{Mediciones de GPS descartadas por el filtrado, para cada individuo.\label{tab:filtrado}}
@@ -145,13 +144,24 @@ $-40.55^\circ$, descartando en torno al $ 8.6\% $ de los datos (Tabla~\ref{tab:f
     \end{tabular}
 \end{table}
 
-La proporción de mediciones descartadas varía considerablemente entre individuos (Tabla~\ref{tab:filtrado}): mientras que en T30 y T79 el ruido es 
-prácticamente inexistente ($ < 0.6\%$), en T10 alcanza casi el $20\%$. Esta disparidad sugiere que el ruido depende principalmente del dispositivo 
-y no de la conducta del animal, lo cual permite descartar sin preocuparnos de estar sobreeliminando datos.
+La proporción de mediciones descartadas varía considerablemente entre individuos (Tabla~\ref{tab:filtrado}): mientras que en T30 y T79 casi no se
+descartan mediciones ($<0.6\%$), en T10 se descarta casi el $20\%$. Esta disparidad sugiere que el ruido depende principalmente del dispositivo y
+no de la conducta del animal, lo cual permite descartar estas mediciones sin riesgo de eliminar movimientos reales.
+
+Además, encontramos registros duplicados entre dispositivos: en tres períodos hubo rastreadores con posiciones idénticas a las de otras tortugas
+(T54 entre el 12 y el 27 de octubre de 2022, T10 entre el 19 de enero y el 1 de febrero de 2023, y T6 y T12 entre el 15 y el 23 de febrero
+de 2023). Como no es posible saber cuál de los registros es el verdadero, descartamos los días de cada tortuga en los que más del $10\%$ de
+las posiciones coinciden exactamente con las de otra (152 días-tortuga), además de las filas repetidas dentro de una misma tortuga y de los
+registros de T10 durante junio de 2022, cuando falló su GPS (Apéndice~\ref{A:Problemas_T10}). Estos descartes no están incluidos en la
+Tabla~\ref{tab:filtrado}. Estos filtros se aplican a la clasificación diaria (Sección~\ref{II:tipos_de_movs}), 
+y por lo tanto a todas las curvas de P(d), MSD diario y hora de salida, y a todos los análisis del Capítulo~\ref{Capitulo_3}. 
+Para las trayectorias de las Figuras~\ref{fig:GPS} y~\ref{fig:Satelite} y el radio de giro (Figura~\ref{fig:rog_mes}), además, recortamos las posiciones 
+alejadas al comienzo de algunas sesiones de registro y quitamos las posiciones aisladas que se apartan más de $50\,\mathrm{m}$ de 
+la mediana de las cinco posiciones que las rodean.
 
 \subsection{Errores de GPS}\label{I:ruido_noche}
 
-Como en todo trabajo de materias de laboratorio de la facultad, lo primero que hay que hacer es caracterizar el dispositivo de medición. En este caso,
+Como en cualquier trabajo experimental, lo primero es caracterizar el dispositivo de medición. En este caso,
 estudiamos el error de posición del GPS, para lo cual se requería tener mediciones en donde se supiera la posición real del dispositivo. Para ello,
 se usaron los pocos datos que se tenían de las mediciones nocturnas, dado que las tortugas no suelen moverse en dicho período, como fue verificado por el equipo
 de campo \cite{madile2023}. Trabajamos con las posiciones sin filtrar entre las 22 y las 6 h, ya que el filtro de velocidad elimina justamente los errores grandes que queremos 
@@ -167,34 +177,45 @@ de las diferencias entre dos mediciones consecutivas del eje $x$ y el eje $y$.
     \label{fig:distribucion_error}
 \end{figure}
 
-Se puede ver de la figura de la izquierda que no basta con un ajuste gaussiano para describir la distribución de errores, dado que los datos presentan colas más pesadas 
-de las que puede replicar la función. Por ello se ajustaron otras distribuciones, como la de Cauchy, la t de Student y una mezcla de dos gaussianas, que se muestran como opciones 
-relativamente factibles viendo dicho gráfico. Sin embargo, la figura de la derecha, que muestra la probabilidad de un desplazamiento $d$ en 15 minutos, permite ver que la distribución t de Student, 
-con $\nu=2.07$ y $s=1.06\,\mathrm{m}$, es la que mejor ajusta a los datos. Esto se confirma con el criterio de información de Akaike: tomando como referencia a la t de Student, 
+Se puede ver de la figura de la izquierda que no basta con un ajuste gaussiano para describir la distribución de errores, dado que los datos presentan 
+colas más pesadas de las que puede replicar la función. Por ello se ajustaron otras distribuciones, como la de Cauchy, la t de Student y una mezcla de 
+dos gaussianas, que se muestran como opciones relativamente factibles viendo dicho gráfico. Sin embargo, la figura de la derecha, que muestra la 
+probabilidad de un desplazamiento $d$ en 15 minutos, permite ver que la distribución t de Student, con $\nu=2.07$ y $s=1.06\,\mathrm{m}$, es la que 
+mejor ajusta a los datos. Esto se confirma con el criterio de información de Akaike: tomando como referencia a la t de Student, 
 la mezcla de dos gaussianas, la Cauchy y la gaussiana tienen una diferencia de $205$, $301$ y $2391$, respectivamente.
 
 Esta distribución tiene una justificación natural en el contexto de un GPS. La calidad de cada medición no es siempre la misma, 
-ya que depende de la cantidad y la geometría de los satélites visibles y de las reflexiones de la señal en la vegetación y el terreno. Este comportamiento ya fue observado 
-en otros dispositivos: para GPS de tipo Fastloc se encontró que el error por eje se describe bien con una t de Student cuyos grados de libertad aumentan con el número de satélites 
-usados en cada medición \cite{wensveen2015}, y la t de Student también se ha usado para modelar errores de posición de otros sistemas, como Argos \cite{jonsen2005}. 
-Como no conocemos la posición real, lo que podemos medir es la diferencia $\boldsymbol{\epsilon}$ entre dos posiciones separadas 15 minutos, y aplicamos el argumento directamente a ella: 
-si la calidad cambia de una medición a otra, la escala de $\boldsymbol{\epsilon}$ cambia de un par de mediciones a otro, por lo que lo que observamos es una mezcla continua de gaussianas, 
-y para describirla hace falta proponer cómo se distribuye esa escala. Una elección natural es suponer que la precisión de cada par es proporcional a una variable $w$ que se distribuye como una $\chi^2_\nu$, 
-es decir, como la suma de los cuadrados de $\nu$ variables gaussianas independientes de media cero y varianza uno. Esta es una distribución positiva, con media $\nu$, que para $\nu=2$ se reduce 
-a una exponencial, y que permite que haya muchos pares con precisión alta y unos pocos con precisión muy baja. Con esta elección, la mezcla resulta exactamente una distribución t de Student 
-con $\nu$ grados de libertad \cite{lange1989}. Explícitamente,
+ya que depende de la cantidad y la geometría de los satélites visibles y de las reflexiones de la señal en la vegetación y el terreno. 
+Este comportamiento ya fue observado en otros dispositivos: para GPS de tipo Fastloc se encontró que el error por eje se describe bien 
+con una t de Student cuyos grados de libertad aumentan con el número de satélites usados en cada medición~\cite{wensveen2015}, y la t 
+de Student también se ha usado para modelar errores de posición de otros sistemas, como Argos~\cite{jonsen2005}. Como no conocemos la 
+posición real, lo que podemos medir es la diferencia $\boldsymbol{\epsilon}$ entre dos posiciones separadas 15 minutos, y aplicamos el 
+argumento directamente a ella: si la calidad cambia de una medición a otra, la escala de $\boldsymbol{\epsilon}$ cambia de un par de 
+mediciones a otro, por lo que lo que observamos es una mezcla continua de gaussianas, y para describirla hace falta proponer cómo se 
+distribuye esa escala. Una elección natural es suponer que la precisión de cada par es proporcional a una variable $w$ que se 
+distribuye como una $\chi^2_\nu$, es decir, como la suma de los cuadrados de $\nu$ variables gaussianas independientes de media 
+cero y varianza uno. Esta es una distribución positiva, con media $\nu$, que para $\nu=2$ se reduce a una exponencial, y que permite 
+que haya muchos pares con precisión alta y unos pocos con precisión muy baja. Con esta elección, la mezcla resulta exactamente una 
+distribución t de Student con $\nu$ grados de libertad \cite{lange1989}. Explícitamente,
+
 \begin{equation}
     \boldsymbol{\epsilon}=\frac{s\,\mathbf{z}}{\sqrt{w/\nu}}, \qquad \mathbf{z}\sim\mathcal{N}(0,I_2), \qquad w\sim\chi^2_\nu ,
     \label{eq:error_t}
 \end{equation}
-es decir, una gaussiana de varianza $\sigma_\theta^2=\nu s^2/w$ cuando se fija $w$, donde $\nu$ y $s$ describen la diferencia y $d=|\boldsymbol{\epsilon}|$ es su módulo. Cabe aclarar que la forma $\chi^2_\nu$ 
-es un supuesto de modelado y no algo que medimos directamente: no conocemos la distribución real de la escala de cada par, y lo que respalda el supuesto es que la t de Student con $\nu\approx2$ describe los datos. 
-Se supone además que $x$ e $y$ comparten el mismo $w$, dado que una medición mala lo es en ambas coordenadas; de hecho, los tamaños de $|\Delta x|$ y $|\Delta y|$ están correlacionados 
-(coeficiente de correlación de $0.47$), cosa que no ocurriría con dos t independientes. Bajo este supuesto, la distribución de la distancia $d=\sqrt{\Delta x^2+\Delta y^2}$ es
+
+es decir, una gaussiana de varianza $\sigma_w^2=\nu s^2/w$ cuando se fija $w$, donde $\nu$ y $s$ describen la diferencia 
+y $d=|\boldsymbol{\epsilon}|$ es su módulo. Cabe aclarar que la forma $\chi^2_\nu$ es un supuesto de modelado y no algo que 
+medimos directamente: no conocemos la distribución real de la escala de cada par, y lo que respalda el supuesto es que la t 
+de Student con $\nu\approx2$ describe los datos. Se supone además que $x$ e $y$ comparten el mismo $w$, dado que una medición 
+mala lo es en ambas coordenadas; de hecho, los tamaños de $|\Delta x|$ y $|\Delta y|$ están correlacionados 
+(coeficiente de correlación de $0.47$), cosa que no ocurriría con dos t independientes. Bajo este supuesto, la distribución de 
+la distancia $d=\sqrt{\Delta x^2+\Delta y^2}$ es
+
 \begin{equation}
     p(d)=\frac{d}{s^2}\left(1+\frac{d^2}{\nu s^2}\right)^{-(\nu/2+1)},
     \label{eq:distancia_t}
 \end{equation}
+
 cuya cola decae como $p(d)\sim d^{-(\nu+1)}$. Con $\nu\approx2$ la varianza es formalmente finita pero enorme ($\nu s^2/(\nu-2)\approx30\,s^2$) y queda dominada 
 por unos pocos valores extremos, por lo que el error queda descrito por $\nu$ y $s$.
 

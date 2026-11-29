@@ -13,7 +13,7 @@ en el comportamiento de los animales es un tema que puede abordarse desde la per
 capítulo vamos a presentar los datos obtenidos a lo largo de un año con las mediciones de GPS, nombradas en el Capítulo~\ref{Capitulo_1}, 
 para posteriormente ofrecer métricas cuantitativas que caractericen la evolución del comportamiento de esta especie. El objetivo de este capítulo 
 será intentar observar el comportamiento de brumación, generalmente clasificada durante los meses de abril a octubre; el comportamiento 
-durante el período de reproducción, que abarca los meses cálidos de noviembre a enero; y la puesta de huevo, comprendida entre febrero y marzo.
+durante el período de reproducción, que abarca los meses cálidos de noviembre a enero; y la puesta de huevos, comprendida entre febrero y marzo.
 Esto se intentará hacer a partir de las métricas evaluadas, como también brindar algún aporte que contribuya al entendimiento de los métodos de 
 la selección de refugios nocturnos.
 
@@ -32,7 +32,8 @@ se tienen datos.
     \includegraphics[width=0.35\textwidth]{Puesta de huevo GPS.png}
     \includegraphics[width=0.35\textwidth]{Brumacion GPS.png}
     \caption{Registro de las posiciones medidas de GPS separadas por períodos asociados a distintos comportamientos reproductivos. Cada tortuga tiene 
-    un color, cuya intensidad que aumenta con el paso del tiempo. Las estrellas marcan las posiciones de los refugios donde pasaron la noche.}
+    un color, cuya intensidad que aumenta con el paso del tiempo. Las estrellas marcan las posiciones de los refugios donde pasaron la noche.
+    Se descartaron las posiciones duplicadas entre dispositivos (Sección~\ref{I:filtrado}).}
     \label{fig:GPS}
 \end{figure}
 
@@ -47,9 +48,9 @@ período, en comparación a los otros meses del año.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{Satelite reproduccion.png}
-    \caption{Registro de las posiciones medidas de GPS para el período de reproducción, 
+    \caption{Registro de las posiciones medidas de GPS para el período de reproducción 2022--2023,
     montado sobre la imagen satelital del terreno, mostrando una utilización considerable de
-    los bordes de las calles.}
+    los bordes de las calles. Imagen satelital: Esri, Vantor, Earthstar Geographics y GIS User Community (World Imagery).}
     \label{fig:Satelite}
 \end{figure}
 
@@ -73,21 +74,23 @@ Figura~\ref{fig:rog_mes}.
     \label{fig:rog_mes}
 \end{figure}
 
-En los meses de reproducción, el radio de giro promedio supera los $150\,\mathrm{m}$, mientras que entre mayo y agosto se mantiene entre $13$ y 
-$30\,\mathrm{m}$, del orden del error del GPS (Sección~\ref{I:ruido_noche}). Abril y octubre aparecen como meses de 
-transición, dominados por desplazamientos largos de algunos individuos. Este efecto se ve al calcular el radio de giro sobre toda la época: 
-el de la brumación completa, de abril a octubre, es de $139 \pm 90\,\mathrm{m}$, similar al de la puesta de huevos ($144 \pm 73\,\mathrm{m}$), 
-pero si se restringe a los meses de mayo a septiembre baja a $50 \pm 28\,\mathrm{m}$, frente a $218 \pm 115\,\mathrm{m}$ en la reproducción. 
+En los meses de reproducción, el radio de giro promedio supera los $150\,\mathrm{m}$, mientras que entre mayo y agosto baja a entre $12$ y
+$18\,\mathrm{m}$. En esos meses, la mayoría de las tortugas queda por debajo de unos $10\,\mathrm{m}$, del orden del error del GPS
+(Sección~\ref{I:ruido_noche}), y el promedio lo levantan uno o dos individuos que se desplazan. Abril y octubre aparecen como meses de transición,
+dominados por desplazamientos largos de algunos individuos. Este efecto se ve al calcular el radio de giro sobre toda la época (media $\pm$ desvío
+estándar entre tortugas): el de la brumación completa, de abril a octubre, es de $102 \pm 77\,\mathrm{m}$, más del doble que si se restringe a los
+meses de mayo a septiembre ($44 \pm 24\,\mathrm{m}$). Como referencia, en la puesta de huevos es de $144 \pm 72\,\mathrm{m}$ y en la reproducción,
+de $199 \pm 104\,\mathrm{m}$.
 
 
 
 
 \section{Evolución de los tipos de caminata}\label{III:Caminatas_ev}
 
-Previamente, en el Capítulo~\ref{Capitulo_2} definimos tres tipos de caminata: Descanso, Exploración y retorno, y Cambio de refugio. Ahora, 
+Previamente, en el Capítulo~\ref{Capitulo_2} definimos tres tipos de caminata: Reposo, Exploración y retorno, y Cambio de refugio. Ahora, 
 un concepto biológico muy conocido sobre los reptiles es que su actividad varía a lo largo del año, especialmente durante los días fríos de 
 invierno donde su actividad se reduce entrando en brumación, símil a la hibernación de los mamíferos. Por ello, es de esperar que en esta 
-etapa del año predomine el tipo de caminata de descanso, mientras que la frecuencia de este comportamiento debiera disminuir con el incremento 
+etapa del año predomine el tipo de caminata de reposo, mientras que la frecuencia de este comportamiento debiera disminuir con el incremento 
 de temperaturas. A continuación, en la Figura~\ref{fig:ev_comportamiento} vamos a ver cómo la frecuencia de los tipos de caminata varía a lo 
 largo del año. Cabe destacar que durante el mes de junio el rastreador de la tortuga T10 dejó de funcionar de forma correcta, por lo que 
 se tuvieron que descartar dichos datos de la estadística mensual. La justificación de este descarte se puede hallar en el Apéndice~\ref{A:Problemas_T10}.
@@ -98,22 +101,22 @@ se tuvieron que descartar dichos datos de la estadística mensual. La justificac
     \includegraphics[width=0.95\textwidth]{Evolucion mensual del tipo de caminata a lo largo del año.png}
     \includegraphics[width=0.85\textwidth]{Evolucion del tipo de caminata a lo largo del año.png}
     \caption{En la primera figura se muestra la evolución mensual de los tres tipos de caminata a lo largo del año, mientras que en la segunda figura se muestra el promedio
-    de los mismos separados por período de actividad reproductiva: Reproducción (noviembre a enero), Puesta de huevo (febrero a marzo) y Brumación (abril a octubre).
+    de los mismos separados por período de actividad reproductiva: Reproducción (noviembre a enero), Puesta de huevos (febrero a marzo) y Brumación (abril a octubre).
     Los valores son el promedio entre individuos (n$=5$), y las barras corresponden a la desviación estándar entre ellos.}
     \label{fig:ev_comportamiento}
 \end{figure}
 Podemos observar que durante los meses de reproducción predomina ampliamente el cambio de refugio ($65 \pm 6 \%$). Esto podría deberse a una mayor exploración
 con el objetivo de encontrar alguna pareja para la copulación. Por otro lado, durante los meses de puesta de huevos, la exploración y retorno ($39 \pm 5 \%$) y 
-el cambio de refugio ($42 \pm 7 \%$) se suceden con frecuencias similares, superando ampliamente al descanso ($18 \pm 4 \%$). Una posible explicación es que 
+el cambio de refugio ($42 \pm 7 \%$) se suceden con frecuencias similares, superando ampliamente al reposo ($18 \pm 4 \%$). Una posible explicación es que 
 las hembras recorran el terreno en busca de un lugar adecuado para depositar sus huevos.
 
-Por otro lado, vemos cómo durante los meses de brumación el descanso es el tipo de caminata más frecuente, siendo especialmente ruidosos los valores del 
+Por otro lado, vemos cómo durante los meses de brumación el reposo es el tipo de caminata más frecuente ($44 \pm 4 \%$, frente a $34 \pm 3 \%$ de exploración y retorno y $22 \pm 4 \%$ de cambio de refugio), siendo especialmente ruidosos los valores del 
 mes de junio. Gran parte de esto se puede explicar por los meses de abril y octubre que resultan ser meses de transición, sin llegar a niveles de tipo
 de caminata de reposo como se dan en los meses de brumación profunda, a partir de mayo hasta agosto. Una posible explicación es que no todos los individuos 
 de la población entran y salen de la brumación al mismo tiempo, lo cual podría verificarse analizando cada individuo por separado. Adicionalmente, 
 se observa que la mayor parte del cambio de refugio de junio proviene de días de T30 y T54 cuyas posiciones finales se encuentran entre 
 10 y 11 metros de la inicial, es decir, justo en el umbral, por lo que son compatibles con ruido del GPS y no merecen un descarte total del modelo. Por otro
-lado, dado que los porcentajes de reposo durante la época de brumación profunda son superiores al $80\%$ es necesario remarcar que esto se debe a que
+lado, dado que los porcentajes de reposo durante la brumación profunda son superiores al $80\%$ (salvo en junio, con $59\%$), es necesario remarcar que esto se debe a que
 las escasas mediciones de GPS se realizaron entre las $11{:}00$ y las $15{:}40$, midiendo cada 30 minutos. Esta variación en el tiempo y frecuencia reduce los 
 efectos de la deriva lenta del error de GPS analizado en la Sección~\ref{I:corr_error} y de esta manera reduce la posibilidad de clasificar los días
 del modelo de reposo como de exploración y retorno. Si se sigue el muestreo de los meses invernales el modelo de reposo logra tener un $95 \%$ de días 
@@ -125,14 +128,17 @@ la Sección~\ref{II:hr_comienzo}. A continuación, en la Figura~\ref{fig:salida_
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.95\textwidth]{salida_hist_por_epoca.png}
-    \caption{Histograma de hora de salida del refugio según el tipo de caminata y el período del año.}
+    \caption{Hora de salida detectada del refugio en los días de cambio de refugio (arriba) y de exploración y retorno (abajo), para cada época.
+    La línea punteada es la distribución que predice la sigmoide ajustada a los días de cada época y tipo de día. La brumación incluye solo abril,
+    septiembre y octubre, porque de mayo a agosto no hay registros de 8 a 20~h.}
     \label{fig:salida_periodo}
 \end{figure}
 
 Podemos observar cómo durante el período de reproducción los individuos salen de media más temprano que en cualquiera de las otras épocas, seguido de 
-la de puesta de huevo y la de brumación. Por otro lado, la comparación entre los distintos tipos de caminata en un mismo período muestra que al 
-realizar un cambio de refugio el individuo sale de media más temprano que cuando va a realizar una exploración y retorno. Debido a la escasa cantidad
-de datos se vuelve muy difícil realizar un análisis mensual de esta métrica dificultando el ajuste de una sigmoide.
+la de puesta de huevos y la de brumación. Por otro lado, la comparación entre los distintos tipos de caminata en un mismo período muestra que al 
+realizar un cambio de refugio el individuo sale de media más temprano que cuando va a realizar una exploración y retorno. La sigmoide de cada época sigue la tendencia general, pero no todos los detalles. En la puesta de huevos se mezclan febrero, con salidas por la
+mañana, y marzo, con salidas cerca del mediodía; en la brumación, más del $80\%$ de los días empieza a registrarse a las 8~h, lo que acumula
+salidas detectadas a las 8:30~h. Con tan pocos días por mes, no es posible ajustar una sigmoide para cada uno.
 
 Otra forma de observar la variación estacional es a través del uso de los refugios. Para cada individuo y época definimos la tasa de revisita como
 
@@ -153,7 +159,7 @@ complemento, $S/N$, es la cantidad de refugios distintos por noche. Los resultad
 \end{figure}
 
 En la brumación, la tasa de revisita es de $0.91$ en promedio: las tortugas usan apenas $0.09$ refugios distintos por noche, es decir, un refugio 
-distinto cada $11$ o $12$ noches. En la puesta de huevos y en la reproducción, la tasa baja a $0.70$ y $0.64$, con $0.30$ y $0.36$ refugios 
+distinto cada $11$ o $12$ noches. En la puesta de huevos y en la reproducción, la tasa baja a $0.70$ y $0.65$, con $0.30$ y $0.35$ refugios 
 distintos por noche, respectivamente. Esto es consistente con el predominio del cambio de refugio en esas épocas (Figura~\ref{fig:ev_comportamiento}).
 
 \section{Dependencia en la selección de refugios}\label{III:refugios}
@@ -172,7 +178,7 @@ se da en nuestros animales. El resultado de la métrica se muestra en la Figura~
 \end{figure}
 
 De este gráfico observamos que existe una relación aproximadamente lineal entre la probabilidad de visitar un refugio y la frecuencia de visita 
-$\Pi (f) = f^{\alpha}$, con $\alpha = 0.97(2)$. Por otro lado, podemos analizar la probabilidad de cambiar a un refugio no explorado; para ello, 
+$\Pi (f) = f^{\alpha}$, con $\alpha = 0.96(3)$. Por otro lado, podemos analizar la probabilidad de cambiar a un refugio no explorado; para ello, 
 graficamos en la Figura~\ref{fig:P_nuevo(S)} la probabilidad de visitar un refugio nuevo en función de la cantidad de refugios distintos 
 vistos previamente.
 
@@ -184,7 +190,7 @@ vistos previamente.
 \end{figure}
 
 Debido a la escasez de los datos se obtiene una métrica bastante ruidosa, cuyo resultado es una dependencia tipo ley de potencia entre la 
-probabilidad y el número de refugios distintos explorados previamente $P(S)=S^{-\gamma}$ con un exponente $\gamma=0.22(2)$, mientras que en los seres humanos
+probabilidad y el número de refugios distintos explorados previamente $P(S)=S^{-\gamma}$ con un exponente $\gamma=0.23(2)$, mientras que en los seres humanos
 este valor es $\gamma=0.21(2)$.
 
 Una forma independiente de poner a prueba este resultado es medir cómo crece la cantidad de refugios distintos visitados, $S(n)$, con el número de 
@@ -195,8 +201,8 @@ eventos $n$. En el modelo de Song et al.~\cite{song2010modeling}, $S$ crece como
 \end{equation}
 
 donde $\beta$ es el exponente de la distribución de tiempos de espera entre saltos, $P(\Delta t) \sim \Delta t^{-1-\beta}$. Al contar el tiempo en 
-eventos, el tiempo entre dos eventos es siempre uno, lo que equivale a $\beta = 1$, y la predicción queda $\mu = 1/(1+\gamma) = 0.82(1)$ con el 
-$\gamma$ medido. En la Figura~\ref{fig:mu} mostramos $\langle S(n) \rangle$, promediado sobre las seis tortugas hasta $n = 70$, el número de eventos 
+eventos, el tiempo entre dos eventos es siempre uno, lo que equivale a $\beta = 1$, y la predicción queda $\mu = 1/(1+\gamma) = 0.81(1)$ con el 
+$\gamma$ medido. En la Figura~\ref{fig:mu} mostramos $\langle S(n) \rangle$, promediado sobre las seis tortugas hasta $n = 64$, el número de eventos 
 de la tortuga con menos cambios de refugio.
 
 \begin{figure}[H]
@@ -207,8 +213,8 @@ de la tortuga con menos cambios de refugio.
     \label{fig:mu}
 \end{figure}
 
-El ajuste da $\mu = 0.80(2)$, cercano a la predicción. Que $\mu$ sea menor que uno indica que los refugios nuevos aparecen cada vez más espaciados; 
-en los seres humanos, medido en tiempo real, $\mu = 0.60(2)$~\cite{song2010modeling}.
+El ajuste da $\mu = 0.82(2)$, que no difiere significativamente con el valor de la predicción. Que $\mu$ sea menor que uno indica que los 
+refugios nuevos aparecen cada vez más espaciados; en los seres humanos, medido en tiempo real, $\mu = 0.60(2)$~\cite{song2010modeling}.
 
 %%% Local Variables: 
 %%% mode: latex
