@@ -179,6 +179,9 @@ INPUT cap3.aux
 INPUT .\cap4.aux
 INPUT .\cap4.aux
 INPUT cap4.aux
+INPUT .\cap5.aux
+INPUT .\cap5.aux
+INPUT cap5.aux
 INPUT .\apend1.aux
 INPUT .\apend1.aux
 INPUT apend1.aux
@@ -393,157 +396,170 @@ INPUT .\figs\hora_salida_sigmoide_adelantada.png
 INPUT .\figs\hora_salida_sigmoide_adelantada.png
 INPUT .\figs\hora_salida_sigmoide_adelantada.png
 INPUT .\figs\hora_salida_sigmoide_adelantada.png
-INPUT .\figs\Ejemplo de trayectorias.png
-INPUT .\figs\Ejemplo de trayectorias.png
-INPUT .\figs\Ejemplo de trayectorias.png
-INPUT .\figs\Ejemplo de trayectorias.png
-INPUT .\figs\Ejemplo de trayectorias.png
-INPUT .\figs\Ejemplo de trayectorias.png
-INPUT .\figs\Ejemplo de trayectorias.png
-INPUT .\figs\P(d) por trayectoria anual.png
-INPUT .\figs\P(d) por trayectoria anual.png
-INPUT .\figs\P(d) por trayectoria anual.png
-INPUT .\figs\P(d) por trayectoria anual.png
-INPUT .\figs\P(d) por trayectoria anual.png
-INPUT .\figs\P(d) por trayectoria anual.png
-INPUT .\figs\MSD por tipo de trayectoria.png
-INPUT .\figs\MSD por tipo de trayectoria.png
-INPUT .\figs\MSD por tipo de trayectoria.png
-INPUT .\figs\MSD por tipo de trayectoria.png
-INPUT .\figs\MSD por tipo de trayectoria.png
-INPUT .\figs\MSD por tipo de trayectoria.png
-INPUT .\figs\ejemplos_reposo_vs_datos.png
-INPUT .\figs\ejemplos_reposo_vs_datos.png
-INPUT .\figs\ejemplos_reposo_vs_datos.png
-INPUT .\figs\ejemplos_reposo_vs_datos.png
-INPUT .\figs\ejemplos_reposo_vs_datos.png
-INPUT .\figs\ejemplos_reposo_vs_datos.png
-INPUT .\figs\Chequeo metricas de reposo.png
-INPUT .\figs\Chequeo metricas de reposo.png
-INPUT .\figs\Chequeo metricas de reposo.png
-INPUT .\figs\Chequeo metricas de reposo.png
-INPUT .\figs\Chequeo metricas de reposo.png
-INPUT .\figs\Chequeo metricas de reposo.png
-INPUT .\figs\Chequeo metricas de cambio de refugio.png
-INPUT .\figs\Chequeo metricas de cambio de refugio.png
-INPUT .\figs\Chequeo metricas de cambio de refugio.png
-INPUT .\figs\Chequeo metricas de cambio de refugio.png
-INPUT .\figs\Chequeo metricas de cambio de refugio.png
-INPUT .\figs\Chequeo metricas de cambio de refugio.png
-INPUT .\figs\salida_cambio_de_refugio.png
-INPUT .\figs\salida_cambio_de_refugio.png
-INPUT .\figs\salida_cambio_de_refugio.png
-INPUT .\figs\salida_cambio_de_refugio.png
-INPUT .\figs\salida_cambio_de_refugio.png
-INPUT .\figs\salida_cambio_de_refugio.png
-INPUT .\figs\Tiempo de exploración.png
-INPUT .\figs\Tiempo de exploración.png
-INPUT .\figs\Tiempo de exploración.png
-INPUT .\figs\Tiempo de exploración.png
-INPUT .\figs\Tiempo de exploración.png
-INPUT .\figs\Tiempo de exploración.png
-INPUT .\figs\Chequeo metricas de exploracion y retorno.png
-INPUT .\figs\Chequeo metricas de exploracion y retorno.png
-INPUT .\figs\Chequeo metricas de exploracion y retorno.png
-INPUT .\figs\Chequeo metricas de exploracion y retorno.png
-INPUT .\figs\Chequeo metricas de exploracion y retorno.png
-INPUT .\figs\Chequeo metricas de exploracion y retorno.png
-INPUT .\figs\salida_exploracion_y_retorno.png
-INPUT .\figs\salida_exploracion_y_retorno.png
-INPUT .\figs\salida_exploracion_y_retorno.png
-INPUT .\figs\salida_exploracion_y_retorno.png
-INPUT .\figs\salida_exploracion_y_retorno.png
-INPUT .\figs\salida_exploracion_y_retorno.png
-INPUT .\figs\Resultado_semifinal.png
-INPUT .\figs\Resultado_semifinal.png
-INPUT .\figs\Resultado_semifinal.png
-INPUT .\figs\Resultado_semifinal.png
-INPUT .\figs\Resultado_semifinal.png
-INPUT .\figs\Resultado_semifinal.png
+INPUT .\figs\Ejemplo de trayectorias comparación con modelo.png
+INPUT .\figs\Ejemplo de trayectorias comparación con modelo.png
+INPUT .\figs\Ejemplo de trayectorias comparación con modelo.png
+INPUT .\figs\Ejemplo de trayectorias comparación con modelo.png
+INPUT .\figs\Ejemplo de trayectorias comparación con modelo.png
+INPUT .\figs\Ejemplo de trayectorias comparación con modelo.png
+INPUT .\figs\Ejemplo de trayectorias comparación con modelo.png
 INPUT .\cap3.tex
 INPUT .\cap3.tex
 OUTPUT cap3.aux
 INPUT .\cap3.tex
 INPUT .\cap3.tex
 INPUT cap3.tex
-INPUT .\figs\Reproduccion GPS.png
-INPUT .\figs\Reproduccion GPS.png
-INPUT .\figs\Reproduccion GPS.png
-INPUT .\figs\Reproduccion GPS.png
-INPUT .\figs\Reproduccion GPS.png
-INPUT .\figs\Reproduccion GPS.png
-INPUT .\figs\Puesta de huevo GPS.png
-INPUT .\figs\Puesta de huevo GPS.png
-INPUT .\figs\Puesta de huevo GPS.png
-INPUT .\figs\Puesta de huevo GPS.png
-INPUT .\figs\Puesta de huevo GPS.png
-INPUT .\figs\Puesta de huevo GPS.png
-INPUT .\figs\Brumacion GPS.png
-INPUT .\figs\Brumacion GPS.png
-INPUT .\figs\Brumacion GPS.png
-INPUT .\figs\Brumacion GPS.png
-INPUT .\figs\Brumacion GPS.png
-INPUT .\figs\Brumacion GPS.png
-INPUT .\figs\Satelite reproduccion.png
-INPUT .\figs\Satelite reproduccion.png
-INPUT .\figs\Satelite reproduccion.png
-INPUT .\figs\Satelite reproduccion.png
-INPUT .\figs\Satelite reproduccion.png
-INPUT .\figs\Satelite reproduccion.png
-INPUT .\figs\Radio de giro mensual.png
-INPUT .\figs\Radio de giro mensual.png
-INPUT .\figs\Radio de giro mensual.png
-INPUT .\figs\Radio de giro mensual.png
-INPUT .\figs\Radio de giro mensual.png
-INPUT .\figs\Radio de giro mensual.png
-INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
-INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
-INPUT .\figs\salida_hist_por_epoca.png
-INPUT .\figs\salida_hist_por_epoca.png
-INPUT .\figs\salida_hist_por_epoca.png
-INPUT .\figs\salida_hist_por_epoca.png
-INPUT .\figs\salida_hist_por_epoca.png
-INPUT .\figs\salida_hist_por_epoca.png
-INPUT .\figs\Tasa de revisita.png
-INPUT .\figs\Tasa de revisita.png
-INPUT .\figs\Tasa de revisita.png
-INPUT .\figs\Tasa de revisita.png
-INPUT .\figs\Tasa de revisita.png
-INPUT .\figs\Tasa de revisita.png
-INPUT .\figs\Probabilidad de revisita.png
-INPUT .\figs\Probabilidad de revisita.png
-INPUT .\figs\Probabilidad de revisita.png
-INPUT .\figs\Probabilidad de revisita.png
-INPUT .\figs\Probabilidad de revisita.png
-INPUT .\figs\Probabilidad de revisita.png
-INPUT .\figs\Probabilidad de nuevo refugio.png
-INPUT .\figs\Probabilidad de nuevo refugio.png
-INPUT .\figs\Probabilidad de nuevo refugio.png
-INPUT .\figs\Probabilidad de nuevo refugio.png
-INPUT .\figs\Probabilidad de nuevo refugio.png
-INPUT .\figs\Probabilidad de nuevo refugio.png
-INPUT .\figs\mu.png
-INPUT .\figs\mu.png
-INPUT .\figs\mu.png
-INPUT .\figs\mu.png
-INPUT .\figs\mu.png
-INPUT .\figs\mu.png
+INPUT .\figs\Ejemplo de trayectorias.png
+INPUT .\figs\Ejemplo de trayectorias.png
+INPUT .\figs\Ejemplo de trayectorias.png
+INPUT .\figs\Ejemplo de trayectorias.png
+INPUT .\figs\Ejemplo de trayectorias.png
+INPUT .\figs\Ejemplo de trayectorias.png
+INPUT .\figs\Ejemplo de trayectorias.png
+INPUT .\figs\P(d) por trayectoria anual.png
+INPUT .\figs\P(d) por trayectoria anual.png
+INPUT .\figs\P(d) por trayectoria anual.png
+INPUT .\figs\P(d) por trayectoria anual.png
+INPUT .\figs\P(d) por trayectoria anual.png
+INPUT .\figs\P(d) por trayectoria anual.png
+INPUT .\figs\MSD por tipo de trayectoria.png
+INPUT .\figs\MSD por tipo de trayectoria.png
+INPUT .\figs\MSD por tipo de trayectoria.png
+INPUT .\figs\MSD por tipo de trayectoria.png
+INPUT .\figs\MSD por tipo de trayectoria.png
+INPUT .\figs\MSD por tipo de trayectoria.png
+INPUT .\figs\ejemplos_reposo_vs_datos.png
+INPUT .\figs\ejemplos_reposo_vs_datos.png
+INPUT .\figs\ejemplos_reposo_vs_datos.png
+INPUT .\figs\ejemplos_reposo_vs_datos.png
+INPUT .\figs\ejemplos_reposo_vs_datos.png
+INPUT .\figs\ejemplos_reposo_vs_datos.png
+INPUT .\figs\Chequeo metricas de reposo.png
+INPUT .\figs\Chequeo metricas de reposo.png
+INPUT .\figs\Chequeo metricas de reposo.png
+INPUT .\figs\Chequeo metricas de reposo.png
+INPUT .\figs\Chequeo metricas de reposo.png
+INPUT .\figs\Chequeo metricas de reposo.png
+INPUT .\figs\Chequeo metricas de cambio de refugio.png
+INPUT .\figs\Chequeo metricas de cambio de refugio.png
+INPUT .\figs\Chequeo metricas de cambio de refugio.png
+INPUT .\figs\Chequeo metricas de cambio de refugio.png
+INPUT .\figs\Chequeo metricas de cambio de refugio.png
+INPUT .\figs\Chequeo metricas de cambio de refugio.png
+INPUT .\figs\salida_cambio_de_refugio.png
+INPUT .\figs\salida_cambio_de_refugio.png
+INPUT .\figs\salida_cambio_de_refugio.png
+INPUT .\figs\salida_cambio_de_refugio.png
+INPUT .\figs\salida_cambio_de_refugio.png
+INPUT .\figs\salida_cambio_de_refugio.png
+INPUT .\figs\Tiempo de exploración.png
+INPUT .\figs\Tiempo de exploración.png
+INPUT .\figs\Tiempo de exploración.png
+INPUT .\figs\Tiempo de exploración.png
+INPUT .\figs\Tiempo de exploración.png
+INPUT .\figs\Tiempo de exploración.png
+INPUT .\figs\Chequeo metricas de exploracion y retorno.png
+INPUT .\figs\Chequeo metricas de exploracion y retorno.png
+INPUT .\figs\Chequeo metricas de exploracion y retorno.png
+INPUT .\figs\Chequeo metricas de exploracion y retorno.png
+INPUT .\figs\Chequeo metricas de exploracion y retorno.png
+INPUT .\figs\Chequeo metricas de exploracion y retorno.png
+INPUT .\figs\salida_exploracion_y_retorno.png
+INPUT .\figs\salida_exploracion_y_retorno.png
+INPUT .\figs\salida_exploracion_y_retorno.png
+INPUT .\figs\salida_exploracion_y_retorno.png
+INPUT .\figs\salida_exploracion_y_retorno.png
+INPUT .\figs\salida_exploracion_y_retorno.png
+INPUT .\figs\Resultado_semifinal.png
+INPUT .\figs\Resultado_semifinal.png
+INPUT .\figs\Resultado_semifinal.png
+INPUT .\figs\Resultado_semifinal.png
+INPUT .\figs\Resultado_semifinal.png
+INPUT .\figs\Resultado_semifinal.png
 INPUT .\cap4.tex
 INPUT .\cap4.tex
 OUTPUT cap4.aux
 INPUT .\cap4.tex
 INPUT .\cap4.tex
 INPUT cap4.tex
+INPUT .\figs\Reproduccion GPS.png
+INPUT .\figs\Reproduccion GPS.png
+INPUT .\figs\Reproduccion GPS.png
+INPUT .\figs\Reproduccion GPS.png
+INPUT .\figs\Reproduccion GPS.png
+INPUT .\figs\Reproduccion GPS.png
+INPUT .\figs\Puesta de huevo GPS.png
+INPUT .\figs\Puesta de huevo GPS.png
+INPUT .\figs\Puesta de huevo GPS.png
+INPUT .\figs\Puesta de huevo GPS.png
+INPUT .\figs\Puesta de huevo GPS.png
+INPUT .\figs\Puesta de huevo GPS.png
+INPUT .\figs\Brumacion GPS.png
+INPUT .\figs\Brumacion GPS.png
+INPUT .\figs\Brumacion GPS.png
+INPUT .\figs\Brumacion GPS.png
+INPUT .\figs\Brumacion GPS.png
+INPUT .\figs\Brumacion GPS.png
+INPUT .\figs\Satelite reproduccion.png
+INPUT .\figs\Satelite reproduccion.png
+INPUT .\figs\Satelite reproduccion.png
+INPUT .\figs\Satelite reproduccion.png
+INPUT .\figs\Satelite reproduccion.png
+INPUT .\figs\Satelite reproduccion.png
+INPUT .\figs\Radio de giro mensual.png
+INPUT .\figs\Radio de giro mensual.png
+INPUT .\figs\Radio de giro mensual.png
+INPUT .\figs\Radio de giro mensual.png
+INPUT .\figs\Radio de giro mensual.png
+INPUT .\figs\Radio de giro mensual.png
+INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion mensual del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
+INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
+INPUT .\figs\salida_hist_por_epoca.png
+INPUT .\figs\salida_hist_por_epoca.png
+INPUT .\figs\salida_hist_por_epoca.png
+INPUT .\figs\salida_hist_por_epoca.png
+INPUT .\figs\salida_hist_por_epoca.png
+INPUT .\figs\salida_hist_por_epoca.png
+INPUT .\figs\Tasa de revisita.png
+INPUT .\figs\Tasa de revisita.png
+INPUT .\figs\Tasa de revisita.png
+INPUT .\figs\Tasa de revisita.png
+INPUT .\figs\Tasa de revisita.png
+INPUT .\figs\Tasa de revisita.png
+INPUT .\figs\Probabilidad de revisita.png
+INPUT .\figs\Probabilidad de revisita.png
+INPUT .\figs\Probabilidad de revisita.png
+INPUT .\figs\Probabilidad de revisita.png
+INPUT .\figs\Probabilidad de revisita.png
+INPUT .\figs\Probabilidad de revisita.png
+INPUT .\figs\Probabilidad de nuevo refugio.png
+INPUT .\figs\Probabilidad de nuevo refugio.png
+INPUT .\figs\Probabilidad de nuevo refugio.png
+INPUT .\figs\Probabilidad de nuevo refugio.png
+INPUT .\figs\Probabilidad de nuevo refugio.png
+INPUT .\figs\Probabilidad de nuevo refugio.png
+INPUT .\figs\mu.png
+INPUT .\figs\mu.png
+INPUT .\figs\mu.png
+INPUT .\figs\mu.png
+INPUT .\figs\mu.png
+INPUT .\figs\mu.png
+INPUT .\cap5.tex
+INPUT .\cap5.tex
+OUTPUT cap5.aux
+INPUT .\cap5.tex
+INPUT .\cap5.tex
+INPUT cap5.tex
 INPUT .\apend1.tex
 INPUT .\apend1.tex
 OUTPUT apend1.aux
@@ -623,6 +639,9 @@ INPUT cap3.aux
 INPUT .\cap4.aux
 INPUT .\cap4.aux
 INPUT cap4.aux
+INPUT .\cap5.aux
+INPUT .\cap5.aux
+INPUT cap5.aux
 INPUT .\apend1.aux
 INPUT .\apend1.aux
 INPUT apend1.aux

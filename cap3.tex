@@ -1,220 +1,308 @@
-\chapter{Comportamiento a lo largo del año}\label{Capitulo_3}
-\chapterquote{}{}
-\section{Introducción}\label{III:introduccion}
+\chapter{Estilo de caminata, clasificación y modelado}\label{Capitulo_Caminata}
+\chapterquote{La naturaleza no se deja encerrar en una sola fórmula; su riqueza reside en la variedad de sus caminos.}{Alexander von Humboldt}
 
-Desde hace mucho tiempo se sabe que el comportamiento de las distintas especies animales varía con la sucesión de las estaciones. 
-Este conocimiento puede ser tan fundamental como comprender los períodos de migración de las presas, en épocas en las que el ser humano vivía 
-de la caza, o como saber que los osos hibernan durante los meses de bajas temperaturas. En el caso de la tortuga terrestre argentina, 
-esta variación estacional se manifiesta de forma marcada: durante el invierno los individuos reducen su actividad y entran en brumación, 
-resguardándose en refugios excavados en el suelo.
 
-Si bien estos conocimientos son más propios de las ciencias naturales, la biología y la ecología, la cuantificación de los cambios estacionales
-en el comportamiento de los animales es un tema que puede abordarse desde la perspectiva de la física o del análisis de datos. Por ello, en este
-capítulo vamos a presentar los datos obtenidos a lo largo de un año con las mediciones de GPS, nombradas en el Capítulo~\ref{Capitulo_1}, 
-para posteriormente ofrecer métricas cuantitativas que caractericen la evolución del comportamiento de esta especie. El objetivo de este capítulo 
-será intentar observar el comportamiento de brumación, generalmente clasificada durante los meses de abril a octubre; el comportamiento 
-durante el período de reproducción, que abarca los meses cálidos de noviembre a enero; y la puesta de huevos, comprendida entre febrero y marzo.
-Esto se intentará hacer a partir de las métricas evaluadas, como también brindar algún aporte que contribuya al entendimiento de los métodos de 
-la selección de refugios nocturnos.
+\section{Clasificación de trayectorias de GPS}\label{III:tipos_de_movs}
 
-\section{Movimientos de GPS a lo largo del año}
+En la Figura~\ref{fig:Trayectorias_diarias} se muestran algunas trayectorias diarias de distintos individuos, 
+obtenidas a partir de los datos de GPS, donde el aspecto de la trayectoria varía considerablemente en función 
+del individuo y del día. Sin embargo, podemos clasificar estas trayectorias en tres categorías: 
+Reposo, Exploración y retorno, y Cambio de refugio.
 
-Para comenzar a entender la existencia de una variabilidad en el tipo de movimiento a lo largo del año, es necesario empezar viendo la forma
-de las trayectorias de GPS a lo largo de cada uno de los períodos asociados a la actividad reproductiva. A continuación, en la Figura~\ref{fig:GPS}
-mostramos las posiciones de GPS donde los individuos se distinguen por color, con una intensidad que incrementa con el tiempo. Adicionalmente, 
-se marcan con estrellas los refugios en donde los individuos pasaron las noches. Las líneas punteadas conectan registros entre los cuales no 
-se tienen datos.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figs/Ejemplo de trayectorias.png}
+    \caption{Trayectorias del día completo (6--22 h), relativas a la primera posición del día, en metros. La clasificación usa el desplazamiento entre las 8 y las 20 h 
+    y el refugio de la noche anterior y de la siguiente.}
+    \label{fig:Trayectorias_diarias}
+\end{figure}
+
+Para clasificar cada día utilizamos las mediciones entre las 8 y las 20 h, junto con los refugios de la noche anterior y de la noche siguiente, cuya detección se 
+explica en la Sección~\ref{I:refugios}. Como posición inicial del día tomamos la mediana de las tres primeras mediciones y, para calcular la distancia máxima a dicha 
+posición, utilizamos una mediana móvil de tres mediciones, de modo que un salto aislado del GPS no se cuente como un desplazamiento.
+
+Solo clasificamos los días con registros suficientes en esa ventana: al menos 30 posiciones, la primera a más tardar a las 8:30 y la última a partir
+de las 18:30~h. Descartamos además los días en los que más del $10\%$ de las posiciones coinciden exactamente con las de otra tortuga, que corresponden
+a registros duplicados entre dispositivos. Los meses de brumación profunda, de mayo a agosto, no entran en estos días, porque en ellos las 
+posiciones se registran solo entre las 11:00 y las 15:40~h; en el Capítulo~\ref{Capitulo_Anual} los clasificamos con esa ventana corta (114 días). 
+Con estos criterios quedan 885 días válidos de cinco tortugas. Excluimos a T6 por el mismo motivo que en la Sección~\ref{I:ruido_noche}: 
+el error de su dispositivo es mucho mayor que el del resto (el $17\%$ de sus pares nocturnos supera los $10\,\mathrm{m}$)
+y, con un umbral de $10\,\mathrm{m}$, haría pasar días de reposo por días con movimiento. 
+
+En estos ejemplos se puede observar cómo los tres tipos de trayectorias se diferencian considerablemente entre sí. Llamamos Reposo al caso de una tortuga que no se 
+aleja a más de $10\,\mathrm{m}$ de su posición inicial, ya sea porque no salió del refugio o porque salió y se mantuvo dentro de ese radio. Este tipo de movimiento se 
+encuentra dominado por el error del GPS. En el caso de Exploración y retorno, la tortuga se aleja $10\,\mathrm{m}$ o más pero duerme en el mismo refugio que en la 
+noche anterior. Esta categoría es muy heterogénea, ya que incluye desde pequeñas exploraciones cerca del umbral hasta exploraciones que pueden llegar hasta los 
+100 metros de distancia del refugio de origen. Finalmente, en el caso de Cambio de refugio, la tortuga también supera el umbral, pero el refugio de la noche 
+siguiente es distinto al de la noche anterior. Para los pocos días en los que no se dispone del refugio de alguna de las dos noches 
+(alrededor del $13\%$), la decisión se toma comparando la posición final del día con la inicial, con el mismo umbral de $10\,\mathrm{m}$.
+
+Cabe destacar que el umbral de $10\,\mathrm{m}$ está cerca del error del GPS, por lo que algunos días de reposo real pueden clasificarse como exploración y retorno. 
+Estimamos que esto ocurre en torno al $23\%$ de los días de reposo, de modo que la frecuencia de reposo podría estar subestimada. 
+En cambio, el error casi no genera cambios de refugio falsos. La selección de dicho umbral es arbitraria; sin embargo, en el 
+Apéndice~\ref{A:Sensibilidad_10m_clasificacion} analizamos la posibilidad de incrementar dicho umbral a 11 y 13 metros, viendo cómo esto afecta
+a la clasificación de los datos y a los futuros modelos propuestos para replicar los tipos de trayectorias.
+
+Al clasificar las trayectorias de esta manera a lo largo del año, obtenemos que el $22.6\%$ de los días corresponden a reposo, combinando todos los días de todas 
+las tortugas. Por otro lado, este número es el $32.7\%$ para el comportamiento de exploración y retorno, y, finalmente, el $44.7\%$ de los días corresponden a 
+cambios de refugio. En contraposición, el modelo de la sección anterior (Sección~\ref{II:Var_vel}) da $6.1 \%$ de días en reposo, 
+$8.5 \%$ de exploración y $85.4 \%$ de cambio de refugio.
+
+\subsection{Caracterizando movimientos}\label{III:Movimientos_caracterizacion}
+
+Para cada tipo de trayectoria de la sección anterior medimos la distribución de desplazamientos cada 15 minutos, 
+la cual se muestra en la Figura~\ref{fig:Desplazamientos_15_min_dist_tray}, y el desplazamiento cuadrático medio diario ($\text{MSD}_{\text{Diario}}$), 
+que se muestra en la Figura~\ref{fig:MSD_diario_dist_tray}. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{P(d) por trayectoria anual.png}
+    \caption{Distribución de desplazamientos cada 15 minutos, para los tres tipos de trayectorias. Los círculos blancos
+    corresponden a todos los pasos del año juntos (datos aglomerados) y la línea negra, a la suma de las tres curvas
+    pesada por la fracción de días de cada tipo.}
+    \label{fig:Desplazamientos_15_min_dist_tray}
+\end{figure}
+
+En esta figura podemos observar cómo las distribuciones de desplazamientos se diferencian fuertemente entre sí. Especial es el caso de la de comportamiento de reposo, cuya 
+distribución es muy similar a la curva resultante del error del GPS analizado en la Sección~\ref{I:ruido_noche}, lo cual indica que la mayoría de los días de reposo
+corresponden a tortugas que no se movieron lo suficiente como para superar el error del GPS. Por otro lado, las distribuciones de exploración y retorno y de cambio de
+refugio presentan curvas muy similares entre sí, siendo que la de cambio de refugio tiene una mayor probabilidad de desplazamientos largos, consistente con la definición
+de dichos movimientos.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{MSD por tipo de trayectoria.png}
+    \caption{MSD para los tres tipos de trayectorias.}
+    \label{fig:MSD_diario_dist_tray}
+\end{figure}
+
+Si bien no se encontraron grandes diferencias entre las trayectorias de exploración y retorno y de cambio de refugio en 
+la distribución de desplazamientos, sí se observa una diferencia significativa en el MSD diario. En particular, el MSD 
+de exploración y retorno presenta un comportamiento inicial superdifusivo para tiempos menores a 60 minutos, que 
+transiciona a uno subdifusivo para tiempos mayores. Por otro lado, el MSD de cambio de refugio presenta un comportamiento 
+superdifusivo para todos los tiempos, siendo que dicho exponente es mayor para tiempos cortos. Esto se debe a que, al 
+regresar al mismo refugio, el desplazamiento cuadrático medio disminuye, ya que el mismo es medido 
+respecto a la primera posición del día, a la vez que el cambio de refugio se caracteriza por ser un movimiento tipo balístico. 
+Finalmente, las trayectorias de reposo tienen un comportamiento subdifusivo para todo tiempo. 
+
+Para modelar estos tres tipos de trayectorias se proponen 3 submodelos: 1)para el reposo se simuló únicamente 
+el error del GPS, dejando fijo al individuo en el refugio; 2) para el cambio de refugio, optamos por el modelo con todas las capas 
+agregadas hasta este momento, en donde esperamos que el sigma sea menor al obtenido del ajuste
+global; 3) para el comportamiento de exploración y retorno, agregaremos una capa adicional de memoria al modelo previo para poder 
+guiar al caminante, de regreso al refugio del cual salió. Estos modelos y sus resultados se detallarán a continuación.
+
+\section{Modelando el comportamiento de reposo}\label{III:Reposo_Modelo}
+
+En las Secciones~\ref{I:ruido_noche} y~\ref{I:corr_error} se analizó la dinámica del error del dispositivo de GPS en donde la distribución de errores sigue 
+una distribución t de Student de la diferencia a 15 minutos, tiene una componente correlacionada con una memoria de unos 30 minutos y una componente lenta que suma unos 
+$1.3\,\mathrm{m}$ por eje en una a dos horas. Esta caracterización nos es de gran importancia, ya que el modelo para el comportamiento de reposo consta 
+únicamente de mediciones provocadas exclusivamente por el error, dejando fija la posición del individuo en la posición inicial del día.
+
+\subsection{Simulación, clasificación y comparación con los datos}
+
+Se realizaron 20.000 días de simulaciones, en donde cada día consiste en 49 datos medidos 
+(equivalentes a datos adquiridos de 8 a 20 horas cada 15 minutos). Clasificamos cada uno de estos días siguiendo 
+los criterios establecidos para los datos empíricos de las tortugas silvestres. En la Figura~\ref{fig:sim_vs_datos_reposo} 
+se muestran ejemplos de las trayectorias de reposo de los datos comparados con los obtenidos de la simulación.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{ejemplos_reposo_vs_datos.png}
+    \caption{Ejemplos de trayectorias de los datos clasificados como de reposo en la parte superior, comparados con trayectorias simuladas presentes en la parte inferior. 
+    El círculo naranja, de $10\,\mathrm{m}$ de radio alrededor de la posición inicial, marca el umbral de la clasificación: si la mediana de 3 posiciones 
+    consecutivas lo supera, el día deja de clasificarse como de Reposo.}
+    \label{fig:sim_vs_datos_reposo}
+\end{figure}
+
+Si bien a simple vista el modelo parece replicar bastante bien los datos, la comparación debe que hacerse también con las mismas métricas que usamos para 
+caracterizar los datos. En la Figura~\ref{fig:analisis_cuantitativo_reposo}, analizamos qué tan bueno es el modelo para replicar las métricas de MSD a lo 
+largo de un día (respecto del comienzo del mismo), de la distribución de desplazamientos cada 15 minutos y analizando la distancia máxima recorrida en el día.
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.35\textwidth]{Reproduccion GPS.png}
-    \includegraphics[width=0.35\textwidth]{Puesta de huevo GPS.png}
-    \includegraphics[width=0.35\textwidth]{Brumacion GPS.png}
-    \caption{Registro de las posiciones medidas de GPS separadas por períodos asociados a distintos comportamientos reproductivos. Cada tortuga tiene 
-    un color, cuya intensidad que aumenta con el paso del tiempo. Las estrellas marcan las posiciones de los refugios donde pasaron la noche.
-    Se descartaron las posiciones duplicadas entre dispositivos (Sección~\ref{I:filtrado}).}
-    \label{fig:GPS}
+    \includegraphics[width=0.85\textwidth]{Chequeo metricas de reposo.png}
+    \caption{Análisis de las métricas de desplazamientos cada 15 minutos (a), el MSD diario (b) y la distancia máxima en el día (c). En estos gráficos comparamos los datos
+    con errores independientes, correlacionados y correlacionados con deriva lenta.}
+    \label{fig:analisis_cuantitativo_reposo}
 \end{figure}
 
-De las figuras se puede observar cómo en la época asociada a la reproducción se da el mayor solapamiento de trayectoria entre individuos de los tres 
-períodos. A la par de esto se puede observar que este período es donde la mayoría de los individuos más espacio abarcan, mientras
-que esto se va reduciendo hasta llegar al período de brumación, en donde los individuos parecen utilizar un número reducido de refugios diferentes. 
+Se puede observar cómo el modelo con errores correlacionados con deriva lenta~\ref{I:corr_error} es el que mejor ajusta a 
+los datos empíricos; seguido de los errores correlacionados, que ajusta a la curva de los desplazamientos cada 15 minutos 
+y la primera hora del MSD, pero falla en tiempos más largos y en la distancia máxima del día; finalmente, el modelo
+de errores independientes falla en todas las métricas observadas. Además, como en el modelo la tortuga nunca se mueve, 
+permite medir qué tan bien funciona la clasificación: todo día simulado que no sale como Reposo es error del GPS tomado 
+por movimiento. Los porcentajes de las clasificaciones se encuentran en la Tabla~\ref{tab:Clasif_reposo_err}. 
 
-Por otro lado, llama la atención la aparición de líneas rectas en los movimientos correspondientes al período de reproducción. Esto se debe, 
-tal como se ve en la Figura~\ref{fig:Satelite}, a que los individuos utilizaron los caminos artificiales predominantemente durante este 
-período, en comparación a los otros meses del año.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        Error & $\%$ Reposo & \shortstack{$\%$ Exploración\\y retorno} & \shortstack{$\%$ Cambio\\de refugio} \\
+        \hline
+        Independiente & $98.7\%$ & $1.3\%$ & $0.0\%$ \\
+        Correlacionado & $82.1\%$ & $16.2\%$ & $1.7\%$ \\
+        Correlacionado + deriva & $76.7\%$ & $20.7\%$ & $2.7\%$ \\
+        \hline
+    \end{tabular}
+    \caption{Porcentajes de clasificación de los días simulados según el modelo de error.}
+    \label{tab:Clasif_reposo_err}
+\end{table}
+
+A pesar de que el modelo independiente es el que mejor retiene la clasificación, no podemos confirmar que la redistribución de tortugas quietas en alguna
+de las otras clasificaciones no se dé en los datos. Por ello, nos quedamos con el modelo con errores correlacionados con deriva, ya que surge de
+las mediciones de los datos de la Sección~\ref{I:corr_error}.
+
+\section{Modelando el comportamiento de cambio de refugio}\label{III:CambioRefugio_Modelo}
+
+Por simplicidad, y siguiendo el orden en que se desarrolló el trabajo, a continuación explicamos el modelo correspondiente al tipo
+de trayectoria diaria que denominamos ``Cambio de refugio''. \textbf{En un principio se buscó un único modelo que describiera todo el
+comportamiento de las tortugas, sin saber que esto ya se había intentado en otros animales y que los modelos con un único modo de
+movimiento resultaban insuficientes frente a mezclas de varios modos~\cite{morales2004extracting, fryxell2008multiple}.}
+
+Para el tipo de caminata en donde el individuo cambia de refugio se optó por usar el modelo estudiado previamente de S$\&$G con todas sus capas de error de GPS, 
+horario de salida y variación de velocidades. La motivación de usar este modelo surge de que sus trayectorias eran clasificadas en un
+$\approx 85 \%$ como de cambio de refugio, como mencionamos al principio del capítulo, generando pocos días con una clasificación
+opuesta.
+
+A continuación, mostramos los resultados de realizar un barrido de parámetros para ajustar en esta ocasión a los datos del MSD diario y del P(d), 
+correspondientes a los días clasificados como trayectoria de cambio de refugio, presentes en la Figura~\ref{fig:Result_Cambio_ref}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{Satelite reproduccion.png}
-    \caption{Registro de las posiciones medidas de GPS para el período de reproducción 2022--2023,
-    montado sobre la imagen satelital del terreno, mostrando una utilización considerable de
-    los bordes de las calles. Imagen satelital: Esri, Vantor, Earthstar Geographics y GIS User Community (World Imagery).}
-    \label{fig:Satelite}
+    \includegraphics[width=0.95\textwidth]{Chequeo metricas de cambio de refugio.png}
+    \caption{Análisis de las métricas de desplazamientos cada 15 minutos (a) y el MSD diario (b), para la configuración que mejor ajusta los datos correspondientes a 
+    las trayectorias de cambio de refugio.}
+    \label{fig:Result_Cambio_ref}
 \end{figure}
 
-
-Para cuantificar el espacio que abarca cada individuo, calculamos el radio de giro de sus posiciones de GPS filtradas dentro de cada mes,
-
-\begin{equation}
-    R_g = \sqrt{\frac{1}{N}\sum_{i=1}^{N} \left|\vec{r}_i - \vec{r}_{\rm cm}\right|^2},
-\end{equation}
-
-donde $\vec{r}_{\rm cm}$ es el centro de masa de las $N$ posiciones del mes. Optamos por una escala mensual y no por época porque el radio de giro 
-es muy sensible a desplazamientos largos aislados, como el traslado hacia el refugio de invierno o desde él, que en una ventana de varios meses 
-dominan el resultado. Consideramos el año completo comprendido entre febrero de 2022 y enero de 2023. El resultado se muestra en la 
-Figura~\ref{fig:rog_mes}.
+Podemos ver cómo el modelo es capaz de replicar, en gran medida, las métricas estudiadas para las trayectorias de cambio de refugio, manteniendo los valores de los exponentes 
+$\alpha_S$ y $\alpha_W$ del modelo que buscaba ajustar estas métricas a lo largo de todo el año. Cabe destacar que no es la mejor configuración de parámetros
+que permite ajustar los datos: se logró replicar mejor los datos reduciendo la velocidad media y compensando con un decaimiento más rápido de la distribución 
+temporal del estado de reposo ($v=1.75$ m/min y $\alpha_S=1.7$). La configuración final que aparece en la Figura~\ref{fig:Result_Cambio_ref} genera un $2.7 \%$ de
+días de reposo, un $2.8 \%$ de días de exploración y retorno, y un $94.5 \%$ de días de cambio de refugio, mejor que antes de ajustar los parámetros exclusivamente
+con los datos de cambio de refugio. Por completitud mostramos la métrica de hora de salida para este modelo en la Figura~\ref{fig:hr_salida_cambioref}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{Radio de giro mensual.png}
-    \caption{Radio de giro mensual de las posiciones de GPS de cada tortuga, entre febrero de 2022 y enero de 2023. Las barras negras corresponden 
-    al promedio de los machos (M) y de las hembras (H), y el fondo indica la época.}
-    \label{fig:rog_mes}
+    \includegraphics[width=0.75\textwidth]{salida_cambio_de_refugio.png}
+    \caption{Gráfico de la métrica de horario de salida del refugio para el modelo de cambio de refugio, en comparación con sus datos.}
+    \label{fig:hr_salida_cambioref}
 \end{figure}
 
-En los meses de reproducción, el radio de giro promedio supera los $150\,\mathrm{m}$, mientras que entre mayo y agosto baja a entre $12$ y
-$18\,\mathrm{m}$. En esos meses, la mayoría de las tortugas queda por debajo de unos $10\,\mathrm{m}$, del orden del error del GPS
-(Sección~\ref{I:ruido_noche}), y el promedio lo levantan uno o dos individuos que se desplazan. Abril y octubre aparecen como meses de transición,
-dominados por desplazamientos largos de algunos individuos. Este efecto se ve al calcular el radio de giro sobre toda la época (media $\pm$ desvío
-estándar entre tortugas): el de la brumación completa, de abril a octubre, es de $102 \pm 77\,\mathrm{m}$, más del doble que si se restringe a los
-meses de mayo a septiembre ($44 \pm 24\,\mathrm{m}$). Como referencia, en la puesta de huevos es de $144 \pm 72\,\mathrm{m}$ y en la reproducción,
-de $199 \pm 104\,\mathrm{m}$.
+\section{Modelando el comportamiento de exploración y retorno}\label{III:Exploracion_Modelo}
 
+En cuanto a las trayectorias donde la tortuga sale de su refugio para explorar distancias mayores a los $10$ metros de umbral, para posteriormente
+regresar a su refugio de partida, decidimos agregar al modelo una capa de memoria en la cual se le permitiera orientar al individuo a un punto. 
+Para lograr esto se varió el funcionamiento de la distribución gaussiana que sorteaba la variación en la dirección de caminata: mientras que 
+en los modelos previos se centraba en la orientación del paso anterior, en este instante va a estar centrada en un ángulo $\psi$ que definiremos 
+a continuación.
 
-
-
-\section{Evolución de los tipos de caminata}\label{III:Caminatas_ev}
-
-Previamente, en el Capítulo~\ref{Capitulo_2} definimos tres tipos de caminata: Reposo, Exploración y retorno, y Cambio de refugio. Ahora, 
-un concepto biológico muy conocido sobre los reptiles es que su actividad varía a lo largo del año, especialmente durante los días fríos de 
-invierno donde su actividad se reduce entrando en brumación, símil a la hibernación de los mamíferos. Por ello, es de esperar que en esta 
-etapa del año predomine el tipo de caminata de reposo, mientras que la frecuencia de este comportamiento debiera disminuir con el incremento 
-de temperaturas. A continuación, en la Figura~\ref{fig:ev_comportamiento} vamos a ver cómo la frecuencia de los tipos de caminata varía a lo 
-largo del año. Cabe destacar que durante el mes de junio el rastreador de la tortuga T10 dejó de funcionar de forma correcta, por lo que 
-se tuvieron que descartar dichos datos de la estadística mensual. La justificación de este descarte se puede hallar en el Apéndice~\ref{A:Problemas_T10}.
+El centro de la gaussiana para orientar al caminante de regreso al refugio lo definimos como el ángulo que se forma entre la orientación actual 
+y el eje que conecta al individuo con el refugio. Sin embargo, con el objetivo de que esto no provoque cambios abruptos en la orientación, fijamos 
+que $\psi$ no podía tomar valores superiores a $\pm \, 2 \sigma_\theta$. Una vez decidido cómo vamos a orientar al individuo tocaba analizar 
+cuándo íbamos a activar la memoria, dado que si la colocamos desde el principio el individuo hará caminatas de distancias pequeñas, por lo que 
+recurrimos a los datos para entender qué convenía utilizar para determinar el momento de retorno. Se analizaron la distancia máxima alcanzada y el tiempo entre
+salida y retorno, que fueron descartados por requerir un estudio más intenso de cómo el caminante llega a esas distancias y tiempos. 
+La métrica finalmente utilizada fue el tiempo que tardaba el individuo en llegar a la distancia máxima del día una vez se alejaba a más de $10$ metros
+del refugio. En la Figura~\ref{fig:tiempos_de_exploración}, se muestra la distribución de los tiempos de la métrica seleccionada.
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Evolucion mensual del tipo de caminata a lo largo del año.png}
-    \includegraphics[width=0.95\textwidth]{Evolucion del tipo de caminata a lo largo del año.png}
-    \caption{En la primera figura se muestra la evolución mensual de los tres tipos de caminata a lo largo del año, mientras que en la segunda figura se muestra el promedio
-    de los mismos separados por período de actividad reproductiva: Reproducción (noviembre a enero), Puesta de huevos (febrero a marzo) y Brumación (abril a octubre).
-    Los valores son el promedio entre individuos (n$=5$), y las barras corresponden a la desviación estándar entre ellos.}
-    \label{fig:ev_comportamiento}
+    \includegraphics[width=0.95\textwidth]{Tiempo de exploración.png}
+    \caption{Análisis de la métrica de tiempo que tardan las caminatas de exploración y retorno en llegar desde que sale del refugio hasta la distancia máxima de la caminata.}
+    \label{fig:tiempos_de_exploración}
 \end{figure}
-Podemos observar que durante los meses de reproducción predomina ampliamente el cambio de refugio ($65 \pm 6 \%$). Esto podría deberse a una mayor exploración
-con el objetivo de encontrar alguna pareja para la copulación. Por otro lado, durante los meses de puesta de huevos, la exploración y retorno ($39 \pm 5 \%$) y 
-el cambio de refugio ($42 \pm 7 \%$) se suceden con frecuencias similares, superando ampliamente al reposo ($18 \pm 4 \%$). Una posible explicación es que 
-las hembras recorran el terreno en busca de un lugar adecuado para depositar sus huevos.
 
-Por otro lado, vemos cómo durante los meses de brumación el reposo es el tipo de caminata más frecuente ($44 \pm 4 \%$, frente a $34 \pm 3 \%$ de exploración y retorno y $22 \pm 4 \%$ de cambio de refugio), siendo especialmente ruidosos los valores del 
-mes de junio. Gran parte de esto se puede explicar por los meses de abril y octubre que resultan ser meses de transición, sin llegar a niveles de tipo
-de caminata de reposo como se dan en los meses de brumación profunda, a partir de mayo hasta agosto. Una posible explicación es que no todos los individuos 
-de la población entran y salen de la brumación al mismo tiempo, lo cual podría verificarse analizando cada individuo por separado. Adicionalmente, 
-se observa que la mayor parte del cambio de refugio de junio proviene de días de T30 y T54 cuyas posiciones finales se encuentran entre 
-10 y 11 metros de la inicial, es decir, justo en el umbral, por lo que son compatibles con error del GPS y no merecen un descarte total del modelo. Por otro
-lado, dado que los porcentajes de reposo durante la brumación profunda son superiores al $80\%$ (salvo en junio, con $59\%$), es necesario remarcar que esto se debe a que
-las escasas mediciones de GPS se realizaron entre las $11{:}00$ y las $15{:}40$, midiendo cada 30 minutos. Esta variación en el tiempo y frecuencia reduce los 
-efectos de la deriva lenta del error de GPS analizado en la Sección~\ref{I:corr_error} y de esta manera reduce la posibilidad de clasificar los días
-del modelo de reposo como de exploración y retorno. Si se sigue el muestreo de los meses invernales el modelo de reposo logra tener un $95 \%$ de días 
-con su misma clasificación.
+Los datos se aproximan por una distribución exponencial $e^{-t/\tau_{\rm ida}}$, con $\tau_{\rm ida} = 1.84\,\mathrm{h}$, que reproduce el tiempo
+medio de ida aunque subestima tanto las idas muy cortas como las más largas. Usamos este ajuste en el modelo para sortear la
+duración de la ida. El tiempo de regreso, en cambio, surge de la dinámica estocástica del caminante: consideramos que el
+individuo llegó al refugio cuando se encuentra a menos de $2\,\mathrm{m}$ de él, y a partir de ese momento deja de moverse por el
+resto del día; si a las 20~h todavía no llegó, el regreso continúa durante la noche. El error del GPS no interviene en esta
+dinámica: se agrega solo a las posiciones registradas, para calcular las métricas. 
 
-Siguiendo con las mediciones realizadas en el Capítulo~\ref{Capitulo_2}, procedemos a analizar la variación de la hora media de salida al igual que en 
-la Sección~\ref{II:hr_comienzo}. A continuación, en la Figura~\ref{fig:salida_periodo}, mostramos los histogramas para las distintas épocas del año.
+\subsection{Resultados}
+
+En la Figura~\ref{fig:Result_exp_ret} mostramos la mejor configuración del barrido de parámetros, que replique las curvas empíricas de los datos 
+clasificados como exploración y retorno.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{salida_hist_por_epoca.png}
-    \caption{Hora de salida detectada del refugio en los días de cambio de refugio (arriba) y de exploración y retorno (abajo), para cada época.
-    La línea punteada es la distribución que predice la sigmoide ajustada a los días de cada época y tipo de día. La brumación incluye solo abril,
-    septiembre y octubre, porque de mayo a agosto no hay registros de 8 a 20~h.}
-    \label{fig:salida_periodo}
+    \includegraphics[width=0.95\textwidth]{Chequeo metricas de exploracion y retorno.png}
+    \caption{Análisis de las métricas de desplazamientos cada 15 minutos, el MSD diario y la fracción de días con tiempo de exploración mayor al eje x, 
+    para la configuración que mejor ajusta los datos correspondientes a las trayectorias de Exploración y retorno.}
+    \label{fig:Result_exp_ret}
 \end{figure}
 
-Podemos observar cómo durante el período de reproducción los individuos salen de media más temprano que en cualquiera de las otras épocas, seguido de 
-la de puesta de huevos y la de brumación. Por otro lado, la comparación entre los distintos tipos de caminata en un mismo período muestra que al 
-realizar un cambio de refugio el individuo sale de media más temprano que cuando va a realizar una exploración y retorno. La sigmoide de cada época sigue la tendencia general, pero no todos los detalles. En la puesta de huevos se mezclan febrero, con salidas por la
-mañana, y marzo, con salidas cerca del mediodía; en la brumación, más del $80\%$ de los días empieza a registrarse a las 8~h, lo que acumula
-salidas detectadas a las 8:30~h. Con tan pocos días por mes, no es posible ajustar una sigmoide para cada uno.
-
-Otra forma de observar la variación estacional es a través del uso de los refugios. Para cada individuo y época definimos la tasa de revisita como
-
-\begin{equation}
-    R = 1 - \frac{S}{N},
-\end{equation}
-
-donde $S$ es la cantidad de refugios distintos y $N$ la cantidad de noches con refugio asignado en la época. Una noche en el mismo refugio que la 
-anterior cuenta como revisita, por lo que $R$ incluye tanto las estadías largas en un refugio como los regresos a refugios ya conocidos. Su 
-complemento, $S/N$, es la cantidad de refugios distintos por noche. Los resultados se muestran en la Figura~\ref{fig:tasa_revisita}.
+Podemos ver cómo el modelo es capaz de replicar las métricas de los datos empíricos, para las caminatas clasificadas como de exploración y retorno. 
+Para la configuración que mejor aproxima de forma simultánea estas métricas obtuvimos que un $36.2 \%$ de los días se clasifican como reposo, 
+$59.3 \%$ como exploración y retorno, y un $4.5 \%$ como cambio de refugio. Por completitud mostramos la métrica de hora de salida para este modelo
+en la Figura~\ref{fig:hr_salida_exploracion}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Tasa de revisita.png}
-    \caption{Tasa de revisita de los refugios de cada tortuga dentro de cada época completa. Las barras negras corresponden al promedio de los 
-    machos (M) y de las hembras (H).}
-    \label{fig:tasa_revisita}
+    \includegraphics[width=0.75\textwidth]{salida_exploracion_y_retorno.png}
+    \caption{Gráfico de la métrica de horario de salida del refugio para el modelo de exploración y retorno, en comparación con sus datos.}
+    \label{fig:hr_salida_exploracion}
 \end{figure}
 
-En la brumación, la tasa de revisita es de $0.91$ en promedio: las tortugas usan apenas $0.09$ refugios distintos por noche, es decir, un refugio 
-distinto cada $11$ o $12$ noches. En la puesta de huevos y en la reproducción, la tasa baja a $0.70$ y $0.65$, con $0.30$ y $0.35$ refugios 
-distintos por noche, respectivamente. Esto es consistente con el predominio del cambio de refugio en esas épocas (Figura~\ref{fig:ev_comportamiento}).
+\section{Combinando los tipos de caminata}
 
-\section{Dependencia en la selección de refugios}\label{III:refugios}
+Una vez descripto y modelado cada tipo de caminata, usamos la matriz de clasificación de los días simulados de cada modelo para armar
+una simulación conjunta: sorteamos cada día de uno de los tres submodelos con un peso tal que los porcentajes de clasificación del
+total reproduzcan los empíricos. En la Tabla~\ref{tab:Porcentajes_días} mostramos cómo se clasifican los días de cada submodelo, el
+peso asignado a cada uno y el porcentaje final, en comparación con los datos.
 
-Previamente, en el Capítulo~\ref{Capitulo_2} y en la Sección~\ref{III:Caminatas_ev} la clasificación de los tipos de movimiento dependía del 
-retorno al mismo refugio del cual salió o si cambió de refugio. Sin embargo, esta clasificación no analiza el funcionamiento de la selección de
-los refugios. Es sabido que los seres humanos tienen una mayor probabilidad de revisitar un lugar ($\Pi$) en función de la frecuencia ($f$) de visita previa
-de dicho lugar~\cite{song2010modeling}. Nuestro objetivo será replicar el análisis realizado en dicho trabajo y ver si la misma dependencia
-se da en nuestros animales. El resultado de la métrica se muestra en la Figura~\ref{fig:P(f)}.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        Modelo & $\%$ Reposo & \shortstack{$\%$ Exploración\\y retorno} & \shortstack{$\%$ Cambio\\de refugio} & Peso\\
+        \hline
+        Reposo                & $77.4\%$ & $22.6\%$ & $0.0\%$  & $0.035$\\
+        Exploración y retorno & $36.2\%$ & $59.3\%$ & $4.5\%$  & $0.516$\\
+        Cambio de refugio     & $2.7\%$  & $2.8\%$  & $94.5\%$ & $0.449$\\
+        \hline
+        Total                 & $22.6\%$ & $32.7\%$ & $44.7\%$ & $1.0$\\
+        \hline
+        Datos                 & $22.6\%$ & $32.7\%$ & $44.7\%$ & \\
+        \hline
+    \end{tabular}
+    \caption{Clasificación de los días simulados de cada modelo con el umbral de $10\,\mathrm{m}$, peso de cada modelo en la
+    simulación conjunta y porcentajes resultantes, frente a los de los datos (885 días).}
+    \label{tab:Porcentajes_días}
+\end{table}
+
+La fila de reposo difiere de la Tabla~\ref{tab:Clasif_reposo_err} por cómo se decide si el día terminó en el mismo
+refugio. Allí cada día simulado se clasifica solo con sus propias posiciones: se compara la mediana de sus tres primeras
+posiciones con la de las tres últimas, ambas con el error del GPS, y en un $2.7 \%$ de los días el final queda a más de
+$10\,\mathrm{m}$ del inicio, por lo que el día se clasifica como cambio de refugio. Aquí, en cambio, se compara el refugio
+de cada noche, que el modelo conoce, como se hace con los datos cuando hay posiciones nocturnas (768 de los 885 días).
+Con este criterio, el submodelo de reposo no genera cambios de refugio y los días que superan los $10\,\mathrm{m}$ se
+clasifican como exploración y retorno.
+
+Es notorio cómo es necesario solo un $3.5 \%$ de simulaciones de reposo. Gran parte de esto se explica debido a que el modelo de exploración y retorno termina 
+generando muchas clasificaciones de este tipo de caminata. Esto no es de extrañar ya que ejemplos de caminatas que tengan una distancia menor a 10 metros
+serán clasificadas muy probablemente como de reposo, por la forma de clasificar los datos utilizando un umbral constante.
+
+Teniendo en consideración estos pesos, mostramos en la Figura~\ref{fig:Result_finalII} los resultados de aplicar estos pesos en la densidad de días en la que se ejecuta 
+cada uno de los submodelos de reposo, exploración, y cambio de refugio, de todas las métricas analizadas.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.6\textwidth]{Probabilidad de revisita.png}
-    \caption{Probabilidad de revisita de un refugio en función de la frecuencia de visita previa del refugio.}
-    \label{fig:P(f)}
+    \includegraphics[width=0.95\textwidth]{Resultado_semifinal.png}
+    \caption{Métricas del modelo combinando los submodelos según los pesos de la Tabla~\ref{tab:Porcentajes_días}.}
+    \label{fig:Result_finalII}
 \end{figure}
 
-De este gráfico observamos que existe una relación aproximadamente lineal entre la probabilidad de visitar un refugio y la frecuencia de visita 
-$\Pi (f) = f^{\alpha}$, con $\alpha = 0.96(3)$. Por otro lado, podemos analizar la probabilidad de cambiar a un refugio no explorado; para ello, 
-graficamos en la Figura~\ref{fig:P_nuevo(S)} la probabilidad de visitar un refugio nuevo en función de la cantidad de refugios distintos 
-vistos previamente.
+Podemos ver cómo el modelo conjunto, que combina los submodelos de cada tipo de trayectoria diaria, consigue replicar en buena medida todas las métricas analizadas en esta sección.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.6\textwidth]{Probabilidad de nuevo refugio.png}
-    \caption{Probabilidad de moverse a un refugio no explorado en función del número de refugios distintos explorados previamente.}
-    \label{fig:P_nuevo(S)}
-\end{figure}
+\section{Conclusión}
 
-Debido a la escasez de los datos se obtiene una métrica bastante ruidosa, cuyo resultado es una dependencia tipo ley de potencia entre la 
-probabilidad y el número de refugios distintos explorados previamente $P(S)=S^{-\gamma}$ con un exponente $\gamma=0.23(2)$, mientras que en los seres humanos
-este valor es $\gamma=0.21(2)$.
-
-Una forma independiente de poner a prueba este resultado es medir cómo crece la cantidad de refugios distintos visitados, $S(n)$, con el número de 
-eventos $n$. En el modelo de Song et al.~\cite{song2010modeling}, $S$ crece como $S \sim t^{\mu}$, con
-
-\begin{equation}
-    \mu = \frac{\beta}{1+\gamma},
-\end{equation}
-
-donde $\beta$ es el exponente de la distribución de tiempos de espera entre saltos, $P(\Delta t) \sim \Delta t^{-1-\beta}$. Al contar el tiempo en 
-eventos, el tiempo entre dos eventos es siempre uno, lo que equivale a $\beta = 1$, y la predicción queda $\mu = 1/(1+\gamma) = 0.81(1)$ con el 
-$\gamma$ medido. En la Figura~\ref{fig:mu} mostramos $\langle S(n) \rangle$, promediado sobre las seis tortugas hasta $n = 64$, el número de eventos 
-de la tortuga con menos cambios de refugio.
-
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.6\textwidth]{mu.png}
-    \caption{Cantidad de refugios distintos visitados en función del número de eventos $n$, donde $n = 1$ corresponde al primer refugio observado. 
-    En gris, cada tortuga; en azul, el promedio de las seis. La línea punteada es el ajuste $\langle S(n) \rangle \sim n^{\mu}$.}
-    \label{fig:mu}
-\end{figure}
-
-El ajuste da $\mu = 0.82(2)$, que no difiere significativamente con el valor de la predicción. Que $\mu$ sea menor que uno indica que los 
-refugios nuevos aparecen cada vez más espaciados; en los seres humanos, medido en tiempo real, $\mu = 0.60(2)$~\cite{song2010modeling}.
+Se logró armar un modelo que logra replicar simultáneamente la distribución de probabilidad de los desplazamientos cada 15 minutos, el desplazamiento
+cuadrático medio diario, la distribución de horarios de salida de refugio y la clasificación de días en caminatas de reposo, exploración y retorno, y
+cambio de refugio. 
 
 %%% Local Variables: 
 %%% mode: latex

@@ -13,6 +13,8 @@ Reallocating 'name_of_file' (item size: 1) to 9 items.
 A level-1 auxiliary file: cap3.aux
 Reallocating 'name_of_file' (item size: 1) to 9 items.
 A level-1 auxiliary file: cap4.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+A level-1 auxiliary file: cap5.aux
 Reallocating 'name_of_file' (item size: 1) to 11 items.
 A level-1 auxiliary file: apend1.aux
 Reallocating 'name_of_file' (item size: 1) to 11 items.
@@ -23,44 +25,44 @@ Reallocating 'name_of_file' (item size: 1) to 11 items.
 A level-1 auxiliary file: apend4.aux
 Reallocating 'name_of_file' (item size: 1) to 6 items.
 Database file #1: mibib.bib
-You've used 18 entries,
+You've used 19 entries,
             2634 wiz_defined-function locations,
-            1149 strings with 12906 characters,
-and the built_in function-call counts, 6419 in all, are:
-= -- 446
-> -- 212
+            1157 strings with 13361 characters,
+and the built_in function-call counts, 7005 in all, are:
+= -- 492
+> -- 240
 < -- 0
-+ -- 106
-- -- 53
-* -- 349
-:= -- 744
-add.period$ -- 56
-call.type$ -- 18
-change.case$ -- 18
++ -- 120
+- -- 60
+* -- 382
+:= -- 799
+add.period$ -- 62
+call.type$ -- 19
+change.case$ -- 24
 chr.to.int$ -- 0
-cite$ -- 18
-duplicate$ -- 636
-empty$ -- 614
-format.name$ -- 66
-if$ -- 1367
+cite$ -- 19
+duplicate$ -- 683
+empty$ -- 665
+format.name$ -- 74
+if$ -- 1498
 int.to.chr$ -- 0
-int.to.str$ -- 18
-missing$ -- 183
-newline$ -- 97
-num.names$ -- 18
-pop$ -- 274
+int.to.str$ -- 19
+missing$ -- 199
+newline$ -- 105
+num.names$ -- 19
+pop$ -- 294
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 117
+skip$ -- 126
 stack$ -- 0
-substring$ -- 310
-swap$ -- 435
+substring$ -- 335
+swap$ -- 483
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 39
-width$ -- 20
-write$ -- 204
+while$ -- 42
+width$ -- 21
+write$ -- 224
