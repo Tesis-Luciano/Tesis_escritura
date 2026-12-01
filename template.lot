@@ -6,11 +6,11 @@
 \addvspace {10\p@ }
 \contentsline {table}{\numberline {1.1}{\ignorespaces Mediciones de GPS descartadas por el filtrado, para cada individuo.}}{6}{table.caption.17}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Parámetros del error de GPS en el modelo de Reposo y su origen.}}{22}{table.caption.31}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Parámetros del error de GPS en el modelo de Reposo y su origen.}}{22}{table.caption.32}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Porcentajes de clasificación de los días simulados según el modelo del capítulo~\ref {Capitulo_SandG} y de los datos de GPS separados por día.}}{31}{table.caption.40}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Porcentajes de clasificación de los días simulados según el modelo de error.}}{35}{table.caption.45}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Clasificación de los días simulados con cada submodelo y peso de cada modelo en la simulación conjunta para replicar los porcentajes medidos en los datos, presentes en la Tabla~\ref {tab:Clasif_datosvsmodelo2}.}}{40}{table.caption.51}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Porcentajes de clasificación de los días simulados según el modelo del Capítulo~\ref {Capitulo_SandG} y de los datos de GPS separados por día.}}{31}{table.caption.41}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Porcentajes de clasificación de los días simulados según el modelo de error.}}{35}{table.caption.46}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Clasificación de los días simulados con cada submodelo y peso de cada modelo en la simulación conjunta para replicar los porcentajes medidos en los datos, presentes en la Tabla~\ref {tab:Clasif_datosvsmodelo2}.}}{40}{table.caption.52}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

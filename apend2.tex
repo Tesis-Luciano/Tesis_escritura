@@ -89,9 +89,9 @@ empieza el día siguiente.
 \section*{Error GPS y observación}
 
 El error GPS (Sección~\ref{I:corr_error}) se suma después de simular, solo a las 49 posiciones de 8 a 20~h. Sobre las posiciones con error se calculan las métricas
-con las mismas definiciones que en los datos (Sección~\ref{I:metricas}): el P(d) con los pasos entre posiciones de 9 a 17~h, el MSD diario con todos los pares del 
+con las mismas definiciones que en los datos (Sección~\ref{I:metricas}): la P(d) con los pasos entre posiciones de 9 a 17~h, el MSD diario con todos los pares del 
 día y el NSD desde la posición de las 8:00. Como las posiciones simuladas están equiespaciadas, cada bin del MSD contiene exactamente los pares separados por ese 
-múltiplo de 15~min. Cada día simulado se clasifica con la misma regla que los datos (Sección~\ref{II:Movimientos_caracterizacion}). La única diferencia es que el refugio de 
+múltiplo de 15~min. Cada día simulado se clasifica con la misma regla que los datos (Sección~\ref{III:Movimientos_caracterizacion}). La única diferencia es que el refugio de 
 cada noche se compara con las posiciones reales, que el modelo conoce.
 
 \section*{Ajuste de los parámetros}
@@ -107,10 +107,10 @@ reposo (unas 2{,}8 y 27{,}8~h). El barrido minimiza la distancia
     D = \frac{1}{2}\left[\frac{1}{N_P}\sum_{j}\frac{|P_{\rm mod}(d_j) - P(d_j)|}{\varepsilon_P(d_j)} + \frac{1}{N_M}\sum_{k}\frac{|M_{\rm mod}(\tau_k) - M(\tau_k)|}{\varepsilon_M(\tau_k)}\right],
 \end{equation}
 
-el promedio de las diferencias entre modelo y datos medidas en errores estándar, sobre los $N_P$ bines del P(d) y los $N_M$ puntos del MSD diario con
+el promedio de las diferencias entre modelo y datos medidas en errores estándar, sobre los $N_P$ bines de la P(d) y los $N_M$ puntos del MSD diario con
 $\tau \le 600$~min, con el mismo peso para las dos métricas. Cada punto de la grilla se evalúa con 2000 a 3000 días simulados, los mejores se
-vuelven a evaluar con 20\,000 y las figuras se hacen con 40\,000. El ``Mejor P(d)'' es el de menor distancia en el P(d) entre los que llegan al
-último bin de los datos (unos 90~m); el ``Mejor MSD'', entre los que quedan cerca del mínimo en el MSD, el que llega más lejos en el P(d); y el
+vuelven a evaluar con 20\,000 y las figuras se hacen con 40\,000. El ``Mejor P(d)'' es el de menor distancia en la P(d) entre los que llegan al
+último bin de los datos (unos 90~m); el ``Mejor MSD'', entre los que quedan cerca del mínimo en el MSD, el que llega más lejos en la P(d); y el
 ``Compromiso'', el de menor $D$, salvo en la Sección~\ref{II:modelo_unico}, donde se eligió a mano. Desde la Sección~\ref{II:hr_comienzo} se
 muestra una sola configuración, la de menor $D$.
 

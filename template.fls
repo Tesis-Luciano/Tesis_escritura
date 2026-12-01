@@ -524,6 +524,12 @@ INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
 INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
 INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
 INPUT .\figs\Evolucion del tipo de caminata a lo largo del año.png
+INPUT .\figs\pd_mixture_by_period_es.png
+INPUT .\figs\pd_mixture_by_period_es.png
+INPUT .\figs\pd_mixture_by_period_es.png
+INPUT .\figs\pd_mixture_by_period_es.png
+INPUT .\figs\pd_mixture_by_period_es.png
+INPUT .\figs\pd_mixture_by_period_es.png
 INPUT .\figs\salida_hist_por_epoca.png
 INPUT .\figs\salida_hist_por_epoca.png
 INPUT .\figs\salida_hist_por_epoca.png
@@ -570,10 +576,6 @@ INPUT .\template.brf
 INPUT .\template.brf
 OUTPUT template.brf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmtt12.tfm
-INPUT C:\Program Files\MiKTeX\tex\latex\base\ulasy.fd
-INPUT C:\Program Files\MiKTeX\tex\latex\base\ulasy.fd
-INPUT C:\Program Files\MiKTeX\tex\latex\base\ulasy.fd
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\latex-fonts\lasy10.tfm
 INPUT .\apend1.tex
 INPUT .\apend1.tex
 OUTPUT apend1.aux
@@ -714,5 +716,3 @@ INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmti12.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmti12.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmtt12.pfb
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmtt12.pfb
-INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\latxfont\lasy10.pfb
-INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\latxfont\lasy10.pfb

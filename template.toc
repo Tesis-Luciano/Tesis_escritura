@@ -26,10 +26,10 @@
 \contentsline {section}{\numberline {2.2}Un modelo para todo el año}{16}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Modelo Stop and Go con error}{19}{section.2.3}%
 \contentsline {subsection}{\numberline {2.3.1}Construcción del error}{20}{subsection.2.3.1}%
-\contentsline {paragraph}{Tamaño del error.}{20}{section*.26}%
-\contentsline {paragraph}{Memoria rápida.}{20}{section*.27}%
-\contentsline {paragraph}{Memoria lenta.}{20}{section*.28}%
-\contentsline {paragraph}{Calibración de la deriva.}{21}{section*.29}%
+\contentsline {paragraph}{Tamaño del error.}{20}{section*.27}%
+\contentsline {paragraph}{Memoria rápida.}{20}{section*.28}%
+\contentsline {paragraph}{Memoria lenta.}{20}{section*.29}%
+\contentsline {paragraph}{Calibración de la deriva.}{21}{section*.30}%
 \contentsline {subsection}{\numberline {2.3.2}Resultados}{22}{subsection.2.3.2}%
 \contentsline {section}{\numberline {2.4}Hora de empezar a caminar}{23}{section.2.4}%
 \contentsline {subsection}{\numberline {2.4.1}Incorporación al modelo}{24}{subsection.2.4.1}%
@@ -49,11 +49,11 @@
 \contentsline {section}{\numberline {4.3}Estacionalidad de los tipos de caminata}{47}{section.4.3}%
 \contentsline {section}{\numberline {4.4}Dependencia en la selección de refugios}{51}{section.4.4}%
 \contentsline {chapter}{\numberline {5}Discusión y conclusiones}{55}{chapter.5}%
-\contentsline {chapter}{Bibliograf{\'{\i }}a}{59}{section*.69}%
-\contentsline {chapter}{Trabajos presentados}{61}{section*.71}%
+\contentsline {chapter}{Bibliograf{\'{\i }}a}{59}{section*.71}%
+\contentsline {chapter}{Trabajos presentados}{61}{section*.73}%
 \contentsline {chapter}{\numberline {A}Problemas con el rastreador T10}{63}{appendix.A}%
 \contentsline {chapter}{\numberline {B}Implementación numérica}{65}{appendix.B}%
 \contentsline {chapter}{\numberline {C}Análisis de duración de tiempos constantes de los estados}{69}{appendix.C}%
 \contentsline {chapter}{\numberline {D}Sensibilidad al umbral de 10 m}{73}{appendix.D}%
-\contentsline {chapter}{Agradecimientos}{75}{section*.87}%
-\contentsline {chapter}{Declaración de uso de inteligencia artificial}{77}{section*.89}%
+\contentsline {chapter}{Agradecimientos}{75}{section*.89}%
+\contentsline {chapter}{Declaración de uso de inteligencia artificial}{77}{section*.91}%

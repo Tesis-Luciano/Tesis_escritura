@@ -1,7 +1,7 @@
 \chapter{Introducción y metodología}\label{Capitulo_Introduccion}
 \chapterquote{Como las hojas de un árbol, la ciencia nueva depende de las ramas, que la unen al tronco;
 un tronco que, a su vez, depende de las raíces que lo conectan con una tierra que se mantiene viva gracias 
-a todos los que la cuidan.}{Luciano Lopez Bertazza}
+a todos los que la cuidan.}{Luciano Carlos López Bertazza}
 
 
 \section{Motivación}\label{I:mot}
@@ -147,7 +147,7 @@ Además, encontramos registros duplicados entre dispositivos: en tres períodos 
 de 2023). Como no es posible saber cuál de los registros es el verdadero, descartamos los días de cada tortuga en los que más del $10\%$ de
 las posiciones coinciden exactamente con las de otra (152 días-tortuga), además de las filas repetidas dentro de una misma tortuga y de los
 registros de T10 durante junio de 2022, cuando falló su GPS (Apéndice~\ref{A:Problemas_T10}). Estos descartes no están incluidos en la
-Tabla~\ref{tab:filtrado}. Estos filtros se aplican a la clasificación diaria (Sección~\ref{II:tipos_de_movs}), 
+Tabla~\ref{tab:filtrado}. Estos filtros se aplican a la clasificación diaria (Sección~\ref{III:tipos_de_movs}), 
 y por lo tanto a todas las curvas de P(d), MSD diario y hora de salida, y a todos los análisis del Capítulo~\ref{Capitulo_Anual}. 
 Para las trayectorias de las Figuras~\ref{fig:GPS} y~\ref{fig:Satelite} y el radio de giro (Figura~\ref{fig:rog_mes}), además, recortamos las posiciones 
 alejadas al comienzo de algunas sesiones de registro y quitamos las posiciones aisladas que se apartan más de $50\,\mathrm{m}$ de 
@@ -358,7 +358,7 @@ y adicionalmente, se descartaron aquellos datos que aparecieron en menos de 20 d
 \subsection*{Errores}
 Los pares de un mismo día comparten posiciones y errores de GPS, por lo que no son independientes entre sí. Por eso se tomó el día como unidad independiente
 para estimar la incertidumbre: el error de cada punto es el desvío estándar de $\mathrm{MSD}_i(\tau_b)$ entre días dividido por $\sqrt{K_b}$. Del mismo modo, 
-para el $P(d)$ el error estándar se estimó por días con un estimador de razón,
+para la $P(d)$ el error estándar se estimó por días con un estimador de razón,
 
 \begin{equation*}
     \mathrm{EE}(P_j) = \frac{1}{W_j \sum_i n_i}\sqrt{\frac{K}{K-1}\sum_{i=1}^{K}\left(h_{ij} - p_j\, n_i\right)^2}, \qquad p_j = \frac{\sum_i h_{ij}}{\sum_i n_i},
@@ -367,6 +367,8 @@ para el $P(d)$ el error estándar se estimó por días con un estimador de razó
 donde $h_{ij}$ son los pasos del día $i$ en el bin $j$, $n_i$ los pasos de ese día y $K$ el número de días. En las figuras se mostrarán las bandas de $\pm 2$ errores 
 estándar ($\sim 95 \%$).
 
+\section*{Códigos}
+Los códigos utilizados para el procesamiento de datos, simulación de los modelos y generación de figuras se encuentra en el repositorio GitHub~\cite{Lopez2026codes}.
 
 
 %%% Local Variables: 

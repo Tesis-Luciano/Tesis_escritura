@@ -59,6 +59,7 @@ familia, amigos, profesores y más.\\
     \item[MSD] Mean Squared Displacement (Desplazamiento Cuadrático Medio)
     \item[NSD] Net Squared Displacement (Desplazamiento Cuadrático Neto)
     \item[S$\&$G] Stop and Go  
+    \item[IC] Intervalo de confianza
 \end{description}
 \end{abreviaturas}
 
@@ -87,8 +88,8 @@ familia, amigos, profesores y más.\\
 \begin{seccion}{Trabajos presentados}
 \begin{enumerate}
   \item Presentación oral en \textbf{111.\textsuperscript{a} Reunión de la Asociación Física Argentina}, 2026, Catamarca, Argentina. ``Reconstruyendo el movimiento de tortugas terrestres patagónicas:  del acelerómetro al GPS''. Luciano Lopez Bertazza, Karina Laneri, Leticia Rubio-Puzzo, Tomás Grigera, Erika Kubisch, María Eugenia Echave, Carlos Callenbach Tellechea.
-  \item Artículo en preparación: <<Paper Manuelita>>
-  \item Artículo en preparación: <<Paper Manuelita piensa como humano>>
+  \item Artículo en preparación: Scaling of tortoise trajectories near the southernmost limit of their distribution.
+  \item Artículo en preparación: Modeling the scaling properties of visited burrows by Chelonoidis chilensis tortoises.
 \end{enumerate}
 \end{seccion}
 
@@ -108,13 +109,53 @@ familia, amigos, profesores y más.\\
 
 \begin{seccion}{Agradecimientos}
 
-Grazie Mille
+Arrancar esta sección con algún nombre que no sea Hernán, Ángeles o Iara sería un insulto al nivel de apoyo que me ha dado mi familia. 
+Sin ellos, este escrito no estaría en mi computadora, ni en manos del lector. A ellos les debo gran parte de lo que soy, tanto como persona
+como en mi carrera, cada uno aportando desde su lado.
 
+A mi madre, Ángeles, quien siempre supo hacer que la distancia se sintiera inexistente y que verse a través de una pantalla se sintiera 
+como un abrazo de esos que a uno lo derriten al sentirlo. Su amor y cariño hizo que cada videollamada de fin de semana fuera una bocanada de 
+aire fresco que renovaba mis energías para encarar una nueva semana en el instituto.
 
+A mi padre, Hernán, faro de luz que me guió en los momentos más duros y difíciles de la vida. Sus consejos y reflexiones son uno de los 
+pilares claves de este logro: cuando los resultados no salen, las postulaciones van mal, él siempre estuvo con un consejo y una charla
+para mantener la frente en alto y ayudarme a buscar un nuevo objetivo a conquistar. 
 
+A mi hermana, Iaruchi, que si le digo por el nombre del documento puede que me saque un ojo. Tengo un montón que agradecer, pero nada
+me parece más importante que su trabajo de hormiga para ayudarme a ser hijo, nieto y primo. Cuando la distancia y la dedicación a la 
+carrera podrían haberme alejado de mi familia, ella siempre dio una mano para que no lo haga, organizando regalos, armando reuniones y 
+dando una mano siempre que podía. Agradezco al mundo que me haya tocado tener una maravillosa hermana, siempre compañera, cómplice, 
+rival e incondicional.
+\\
 
+Karina, quien supo ser más que una simple directora de tesis, es una mentora y guía que siempre estuvo a disposición y muy presente. 
+Esta tesis no tendría ni título sin su ayuda. Cuando la vida golpeó, siempre estuvo atenta y supo entender que los ritmos fuesen más lentos. 
+Siempre que pudo, dio una mano para ayudarme a crecer en lo profesional, las lecciones transmitidas y los aprendizajes compartidos 
+forman una parte troncal en mi formación del instituto.
+\\
 
+A todos los profesores y autoridades de la institución. En especial a aquellos con quienes tuve la posibilidad de compartir responsabilidades,
+ya sea como ayudante en sus clases o en el consejo académico; de ellos me llevo aprendizajes que alcanzan más allá de lo que se puede escribir 
+en un pizarrón. También un agradecimiento no menor a Jacquie, de quien depende el bienestar de los estudiantes del Balseiro, y quien me ayudó
+un montón a encontrar herramientas y proveyó de un lugar seguro cuando la situación lo requirió.
+\\
 
+A mi familia: tíos, tías, primos, primas, abuelas y abuelo que desde su lugar siempre me acompañan, se preocupan por saber cómo estoy y hacen llegar su cariño.
+A mis otros hermanos de esta vida, Sote, Nacho, Mati y Lucho, con quienes sigo compartiendo gran parte de esta vida desde que somos chiquitos. 
+A los amigos que me dio esta carrera, Pablo y Cami, con quienes arranqué este proyecto de la licenciatura y me acompañaron desde la cursada
+de los primeros años hasta en las vivencias cuando entré al instituto. 
+\\
+
+A la familia que me dio este instituto. Arranco por mi compañero de pieza, mi psicólogo, mi profesor de cocina y amigo: sin Tobi,
+la vida en el instituto hubiese sido mucho más gris de lo que realmente fue. Le agradezco las noches interminables de conversaciones profundas,
+independientemente de la hora a la que nos teníamos que levantar al día siguiente, las escapadas de caminata y las tardes de estudio para
+juntos salir adelante en el desafío emocional y académico que implica estudiar en el Balseiro. A Cande y Sol, dos personas que nunca dudaron
+en ser sostén emocional y acompañarme a caminar hasta que duelan los pies, para despejar la mente. A Ana, pilar fundamental en la adaptación 
+a vivir lejos de casa y afrontar los desafíos y traspiés que vienen de rendir en esta institución de alto nivel. A Tomi, Puig y Nico, quienes 
+me acompañaron en los desafíos afrontados en conjunto en la organización de múltiples torneos internos de vóley y en el consejo 
+académico; con ellos, la presión y estrés de dichos desafíos hubiesen sido muchísimo más duros de sobrellevar. Finalmente, al resto de amigos y 
+compañeros que me acompañaron durante los distintos tramos de estos 3 años y medio de carrera, ya sea como compañeros de convivencia, 
+compañeros en las derrotas en cancha de vóley y fútbol y a los compañeros de mates y charlas. 
 
 \end{seccion}
 
@@ -126,31 +167,29 @@ Utilicé herramientas de inteligencia artificial (IA) de forma sustantiva, segú
 herramientas de código que leyeron y ejecutaron código sobre mis archivos, entre abril y noviembre de 2026.
 
 \textbf{Tipo de uso:} código que afecta los resultados; simulaciones y análisis numérico; análisis de datos y estadístico;
-generación de figuras; deducciones analíticas; razonamiento e interpretación; síntesis bibliográfica; redacción de borradores de afirmaciones científicas.
+generación de figuras; deducciones analíticas; razonamiento e interpretación; síntesis bibliográfica.
 
-\textbf{Cómo asistió:} Claude escribió y depuró código en Python con el que se obtuvieron resultados y figuras de los 
-Capítulos~\ref{Capitulo_SandG} y~\ref{Capitulo_Caminata}. En el Capítulo~\ref{Capitulo_Caminata}: el radio de giro mensual y la tasa de revisita (Figuras~\ref{fig:rog_mes} 
+\textbf{Cómo asistió:} Claude depuró código en Python con el que se obtuvieron resultados y figuras de los Capítulos~\ref{Capitulo_SandG} 
+y~\ref{Capitulo_Caminata}. En el Capítulo~\ref{Capitulo_Caminata}: el radio de giro mensual y la tasa de revisita (Figuras~\ref{fig:rog_mes} 
 y~\ref{fig:tasa_revisita}) y las curvas de selección de refugios $P(S)$ y $S(n)$ con sus errores por \textit{bootstrap} (Sección~\ref{IV:refugios}). 
 En el Capítulo~\ref{Capitulo_SandG}: las simulaciones del modelo \textit{Stop and Go} y de cada una de sus capas, los barridos de parámetros con los que se 
 ajustó a los datos, la clasificación de los días simulados y el modelo conjunto (Tabla~\ref{tab:Porcentajes_días}), y los análisis de los 
 Apéndices~\ref{A:T_cte} y~\ref{A:Sensibilidad_10m_clasificacion}. También implementó la limpieza de posiciones de GPS duplicadas entre individuos usada 
-en las trayectorias de la Figura~\ref{fig:GPS}, y el script de la Figura~\ref{fig:Satelite}. Claude propuso además la deducción de la función de supervivencia, 
-la tasa de salida y el sorteo por transformada inversa de la hora de salida (Sección~\ref{II:hr_comienzo}), ayudó a plantear y organizar la construcción 
-del error del GPS (Sección~\ref{II:error_construccion}) y a interpretar resultados (por ejemplo, el significado de $\mu$ y $\gamma$ en la Sección~\ref{IV:refugios} 
-y la variabilidad de la velocidad en la Sección~\ref{II:Var_vel}). Resumió a Song et al.~\cite{song2010modeling}, propuso a lo largo del trabajo bibliografía 
-para contrastar mis hipótesis y respaldar afirmaciones de varios capítulos (por ejemplo, que un único modo de movimiento no alcanza para describir las 
-trayectorias~\cite{morales2004extracting,fryxell2008multiple}), y propuso borradores de pasajes de los Capítulos~\ref{Capitulo_Introduccion} y~\ref{Capitulo_SandG}.
+en las trayectorias de la Figura~\ref{fig:GPS}, y el script de la Figura~\ref{fig:Satelite}. Resumió a Song et al.~\cite{song2010modeling}, 
+propuso a lo largo del trabajo bibliografía para contrastar mis hipótesis y respaldar afirmaciones de varios capítulos 
+(por ejemplo, que un único modo de movimiento no alcanza para describir las trayectorias~\cite{morales2004extracting,fryxell2008multiple}).
 
 \textbf{Cómo dirigí y verifiqué el resultado:} planteé el problema y el enfoque del modelo, definí sus capas, las métricas y los criterios de ajuste, 
-y decidí qué entraba en la tesis. Entre otras decisiones, planteé que un único modelo de caminata no podía reproducir los distintos tipos de trayectoria 
-diaria y que hacía falta modelar cada tipo de día por separado; fijé el prefactor $\rho = 1$ a partir de la definición de la métrica, elegí el umbral 
-de $10\,\mathrm{m}$ (con el de $11\,\mathrm{m}$ como alternativa en el Apéndice~\ref{A:Sensibilidad_10m_clasificacion}), la variación de la velocidad 
-por día y el ajuste de la hora de salida con todos los días. Ejecuté los códigos en mi computadora y en el cluster, revisé cada figura y comparé los 
+y decidí qué entraba en la tesis. Escribí el código base para simular los modelos analizados. Entre otras decisiones, 
+planteé que un único modelo de caminata no podía reproducir los distintos tipos de trayectoria diaria y que hacía falta
+modelar cada tipo de día por separado; elegí el umbral de $10\,\mathrm{m}$ (con el de $11\,\mathrm{m}$ como alternativa 
+en el Apéndice~\ref{A:Sensibilidad_10m_clasificacion}), la variación de la velocidad por día y el ajuste de la hora de 
+salida con todos los días. Ejecuté los códigos en mi computadora y en el cluster de la gerencia de física, revisé cada figura y comparé los 
 resultados con los datos y con la bibliografía; así detecté, por ejemplo, que el modelo de exploración y retorno no reproducía la distribución exponencial 
 del tiempo de ida. Descarté o corregí propuestas erróneas: una interpretación del modelo de Song et al., una doble aplicación del error del GPS en unas 
 figuras y una predicción sobre un ajuste que no se cumplió. Calculé a mano los pesos del modelo conjunto y revisé los valores numéricos del texto contra 
 mis notebooks. Con la bibliografía propuesta procedí como con un buscador convencional: leí las fuentes originales y decidí cuáles eran pertinentes y 
-cuáles citar. Reescribí con mis palabras los borradores propuestos, por lo que la redacción final es mía.
+cuáles citar. La redacción final de la tesis es mía.
 
 \end{seccion}
 
