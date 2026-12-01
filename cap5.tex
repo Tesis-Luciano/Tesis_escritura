@@ -1,109 +1,76 @@
-\chapter{Discusiones, conclusiones y futuro}\label{Capitulo_Conclusion}
+\chapter{Discusión y conclusiones}\label{Capitulo_Conclusion}
 \chapterquote{Lo importante es no dejar de hacerse preguntas. La curiosidad tiene su propia razón de existir. 
 Basta con intentar comprender un poco de ese misterio cada día.}{Albert Einstein}
 
-\section{Discusiones}\label{IV:discusiones}
-
 El objetivo de esta tesis fue reproducir con un modelo de caminante estocástico el movimiento diario de las tortugas registrado con GPS, y describir
-cómo cambia ese movimiento a lo largo del año. A continuación discutimos los resultados principales y sus limitaciones.
+cómo cambia ese movimiento a lo largo del año. A continuación discutimos los resultados principales de cada capítulo y sus limitaciones.
 
-\subsection{El error del GPS}
 
-Para un animal que se desplaza unos pocos metros cada 15 minutos, el error del GPS es del mismo orden que el movimiento que se quiere medir. La
-caracterización del Capítulo~\ref{Capitulo_Introduccion} muestra que este error no es gaussiano ni independiente: la diferencia entre dos posiciones de una tortuga
-quieta sigue una t de Student con $\nu \approx 2$, de colas mucho más pesadas que una gaussiana, y el error tiene dos escalas de memoria, una rápida de
-unos 30 minutos y una lenta que suma unos $1.3\,\mathrm{m}$ por eje en una a dos horas (Secciones~\ref{I:ruido_noche} y~\ref{I:corr_error}).
+\section*{Fallo del modelo base}
 
-Estas características tienen consecuencias directas sobre el modelado. Sin el error, entre el $76$ y el $80 \%$ de los pasos simulados de 15 minutos
-son nulos, mientras que en los datos son menos del $0.7 \%$ (Sección~\ref{II:Agregamos_ruido}). Por eso, en lugar de filtrar el error, optamos por 
-incorporarlo al modelo y aplicar a las simulaciones las mismas métricas que a los datos.
+En este trabajo arrancamos proponiendo un modelo simple de un caminante estocástico con dos estados, reposo y caminata 
+(\textit{Stop and Go}), cuyas duraciones siguen leyes de potencias, a partir de mediciones empíricas de trabajos 
+previos~\cite{callenbach2025}. Mientras que en el estado de reposo el individuo solo deja pasar el tiempo, en el de 
+caminata se mueve con una velocidad constante y una dirección que cambia con una distribución gaussiana centrada en 
+la dirección previa, agregando la persistencia al modelo. Este modelo se implementó sobre un espacio homogéneo continuo 
+y sin interacción entre individuos. En la implementación y comparación con los datos~\ref{II:modelo_base}, notamos que 
+era imposible reproducir simultáneamente la distribución de distancias recorridas en 15 minutos, P(d), y el 
+desplazamiento cuadrático medio diario, MSD diario.
 
-\subsection{Un único modelo no alcanza}
+\section*{Modelo Refinado}
 
-El modelo \textit{Stop and Go} con duraciones de los estados en ley de potencias reproduce la forma de ley de potencias del P(d) solo cuando el reposo
-decae más lento que la caminata, $\alpha_S < \alpha_W$ (Sección~\ref{II:modelo_unico}), que es lo que se observa en las mediciones del
-acelerómetro~\cite{callenbach2025}. El acelerómetro es, además, lo que permite elegir esas leyes de potencia: el Apéndice~\ref{A:T_cte} muestra que
-modelos con duraciones constantes en uno de los estados también reproducen el P(d) y el MSD diario, de modo que con posiciones cada 15 minutos no es
-posible distinguir entre esas alternativas. El GPS y el acelerómetro resultan así complementarios: el primero fija la escala espacial del movimiento
-y el segundo, su estructura temporal. Aun con estas duraciones, el modelo base no reproduce a la vez el P(d) y el MSD diario.
+Tras el fallo de la primera aproximación se propuso un modelo refinado que incorpora el error del GPS~\ref{II:error_construccion}, 
+la hora del día en la cual el individuo comenzaba a caminar~\ref{II:hr_comienzo} y un variabilidad de la velocidad entre días~\ref{II:Var_vel}. 
+Las primeras dos incorporaciones surgen de la caracterización de las mediciones de GPS, mientras que la tercera se ajusta para mejorar
+la replicabilidad de las métricas. Con estas incorporaciones, el modelo reproduce la P(d) y el MSD diario, al igual que es capaz de 
+generar trayectorias que se asemejan a las observadas en los datos. 
 
-La clasificación de los días muestra que el movimiento diario es una mezcla de comportamientos con P(d) y MSD diario propios
-(Sección~\ref{III:Movimientos_caracterizacion}). Este resultado coincide con lo encontrado en otros animales, donde los modelos con un único modo de
-movimiento resultan insuficientes frente a mezclas de varios modos~\cite{morales2004extracting, fryxell2008multiple}. Por eso optamos por un submodelo
-para cada tipo de día: solo el error del GPS para el reposo, el \textit{Stop and Go} con todas sus capas para el cambio de refugio y una caminata con
-memoria del refugio para la exploración y retorno. Los pesos de la simulación conjunta se eligen para reproducir los porcentajes de cada tipo de día
-(Tabla~\ref{tab:Porcentajes_días}), de modo que esos porcentajes se cumplen por construcción. Lo que el modelo conjunto reproduce sin haber sido ajustado
-para ello es la combinación del P(d), el MSD diario y la hora de salida de todos los días.
+\section*{Tipos de trayectorias}
 
-\subsection{Reposo y exploración y retorno}
+Al visualizar las trayectorias de los datos, para compararlas con las simuladas, se notó que existían tres tipos de trayectorias
+bien marcadas, las cuales se clasificaron en: reposo, exploración y retorno, y cambio de refugio~\ref{III:Movimientos_caracterizacion}. 
+Estos movimientos se caracterizan por trayectorias que no superan los $10\,\mathrm{m}$, zona donde predomina el ruido de GPS; que se 
+alejan del refugio a más de esa distancia y luego regresan; o que se alejan del refugio para no regresar, respectivamente. Con estas 
+descripciones se clasificaron las trayectorias diarias de los datos y se observó que el modelo refinado no generaba la 
+proporción empírica de cada tipo de día. 
 
-El peso del submodelo de reposo en la simulación conjunta es de solo el $3.5 \%$, aunque el $22.6 \%$ de los días de los datos se clasifica como reposo.
-Esto ocurre porque el $36.2 \%$ de los días del submodelo de exploración y retorno se clasifica como reposo, y el $22.6 \%$ de los días del submodelo
-de reposo, como exploración y retorno (Tabla~\ref{tab:Porcentajes_días}). Con un umbral de $10\,\mathrm{m}$, cercano al error del GPS, el reposo y las
-exploraciones cortas no se distinguen bien, y lo que en los datos aparece como dos categorías podría ser un mismo comportamiento, volver al refugio
-del que salió, con excursiones de distinto alcance. Para comprobarlo harían falta mediciones de la brumación profunda con el mismo horario y la
-misma frecuencia que el resto del año: en esos meses las posiciones se registran solo entre las 11:00 y las 15:40~h, cada 30 minutos, y con ese
-muestreo el submodelo de reposo clasifica el $95 \%$ de sus días como reposo (Sección~\ref{IV:Caminatas_ev}). 
-Por eso mantenemos los tres tipos de día. El análisis de sensibilidad del Apéndice~\ref{A:Sensibilidad_10m_clasificacion} 
-apunta en el mismo sentido: al subir el umbral, solo pasan días de exploración  y retorno a reposo. El cambio de refugio, 
-en cambio, aparece como un comportamiento bien definido: su fracción casi no depende del umbral y su submodelo clasifica 
-el $94.5 \%$ de sus días como cambio de refugio.
+\section*{Un modelo compuesto por submodelos}
 
-\subsection{Hora de salida y velocidad}
+Buscando en la bibliografía, se encontró existen animales con más de un tipo de movimiento~\cite{morales2004extracting, fryxell2008multiple},
+los cuales no pueden ser descriptos por un modelo único. De esta manera, se propuso el armado de tres submodelos~\ref{Capitulo_Caminata}, en donde cada uno
+replique el comportamiento de cada tipo de caminata. El submodelo de reposo solo incorpora el error del GPS con el individuo quieto 
+en una posición, el de cambio de refugio utiliza el modelo refinado, y el de exploración y retorno utiliza el modelo refinado con
+la incorporación de una memoria que le permite regresar al refugio de origen. Cada uno de estos modelos se ajustaron a los datos 
+propios de su categoría, logrando replicar cada una de las métricas analizadas. Los modelos propuestos no son perfectos por lo que
+al simular un día, por ejemplo, de cambio de refugio, existe una probabilidad de que al analizar la trayectoria simulada, de igual
+manera que los datos, se la clasfique como de un comportamiento distinto. Teniendo esto en consideración, se calcularon la frecuencia 
+de aparición de cada tipo de submodelo, con el objetivo de replicar la proporción de cada tipo de caminata clasificada en los datos.
+El modelo compuesto con estas frecuencias de aparición logra replicar exitosamente la P(d), el MSD diario, la hora de salida y la 
+proporción de cada tipo de caminata.
 
-La hora de salida del refugio no sigue una distribución exponencial sino una logística (Sección~\ref{II:hr_comienzo}): la fracción de días en que
-la tortuga todavía no salió cae lentamente a primera hora y más rápido a media mañana. Además, la salida se adelanta en la época de reproducción y
-se retrasa en la brumación, y en cada época los días de cambio de refugio empiezan antes que los de exploración y retorno (Capítulo~\ref{Capitulo_Anual}).
-Una posible explicación es que la salida acompaña los cambios en la hora de salida y de puesta del sol a lo largo del año, que a esta latitud son
-considerables (Sección~\ref{I:tortuga}), y con ellos los de la temperatura. Los datos de GPS solos no permiten confirmarlo. También hay que tener en
-cuenta que la hora detectada es posterior a la real, porque la regla de detección necesita que la tortuga ya se haya alejado del refugio.
+\section*{Estacionalidad de las trayectorias}
 
-La variabilidad de la velocidad fue necesaria para ajustar el P(d) y el MSD diario a la vez. Como los días simulados son independientes, el modelo no
-distingue si esa variabilidad ocurre entre días de una misma tortuga o entre tortugas distintas (Sección~\ref{II:Var_vel}).
+En el modelo compuesto, se tuvieron en cuenta los porcentajes de aparición de cada tipo de caminata durante todo el año. Sin embargo,
+en el capítulo~\ref{Capitulo_Anual} se observó que la proporción de cada tipo de caminata varía a lo largo del año, siendo el cambio de refugio
+el comportamiento predominante durante la época de reproducción, mientras que el reposo es el comportamiento predominante durante la 
+época de brumación profunda. La aclaración de brumación profunda es necesaria ya que durante la época de brumación desde abril a 
+octubre~\cite{madile2023} se encontró que los meses de abril y octubre terminan siendo de transición a nivel poblacional, ya que 
+no todos los individuos entran y salen de la brumación al mismo tiempo. En adición, a la variación estacional de los tipos de caminata, 
+se observó que la hora de salida del refugio varía a lo largo del año, siendo más temprano durante la época de reproducción y más tarde durante la
+de brumación tanto para caminatas de cambio de refugio, como para las de exploración y retorno.
 
-\subsection{Variación a lo largo del año}
+\section*{Mecanismo de selección de refugios}
 
-El uso del espacio cambia fuertemente con la época. El radio de giro mensual supera los $150\,\mathrm{m}$ en la reproducción y baja a entre $12$ y
-$18\,\mathrm{m}$ entre mayo y agosto, cuando la mayoría de las tortugas casi no se desplaza (Figura~\ref{fig:rog_mes}); la tasa de revisita pasa 
-de $0.65$ en la reproducción a $0.91$ en la brumación (Figura~\ref{fig:tasa_revisita}); y el cambio de refugio, que domina la reproducción 
-($65 \%$ de los días), pierde peso frente al reposo durante la brumación (Sección~\ref{IV:Caminatas_ev}). Abril y octubre se comportan como 
-meses de transición, posiblemente porque no todos los individuos entran y salen de la brumación al mismo tiempo.
+El modelo utilizado toma solo en consideración si cambia o no de refugio, sin importar cuál es el refugio elegido. En el 
+Capítulo~\ref{Capitulo_Anual} se analizó la selección de refugios replicando el análisis realizado en seres humanos~\cite{song2010modeling}. 
+Se observó que tanto la dependencia de selección de refugios nuevos como la probabilidad de volver a un refugio previo, se comportan de 
+manera similar a la observada en humanos. Siendo que el primero depende de la cantidad de refugios distintos visitados y que en el segundo
+se tiende a seleccionar aquellos refugios que fueron previamente visitados más veces. Estos resultados podrían indicar un mecanismo 
+cognitivo subyacente en las tortugas. Para terminar de confirmar esta hipotesis es necesario realizar un análisis profundo sobre 
+cómo afecta la heterogeneidad espacial a la selección de refugios.
 
-La selección de refugios sigue una dinámica de exploración y retorno preferencial similar a la descrita para seres humanos~\cite{song2010modeling}: la
-probabilidad de volver a un refugio crece de forma aproximadamente lineal con sus visitas previas ($\alpha = 0.96(3)$), la probabilidad de usar uno
-nuevo decae como $S^{-\gamma}$ con $\gamma = 0.23(2)$, compatible con el valor de los seres humanos, y el número de refugios distintos crece como
-$n^{\mu}$ con $\mu = 0.82(2)$, que no muestra diferencias significativas con la predicción $\mu = 1/(1+\gamma)$ (Sección~\ref{IV:refugios}). 
-Con seis individuos y un año de datos, estos exponentes deben tomarse con cautela.
 
-\subsection{Limitaciones}
-
-Los resultados tienen las limitaciones propias de los datos: seis individuos (cinco en la clasificación diaria, por el mayor 
-error del dispositivo de T6) de una sola población, un año de registro, noches sin mediciones durante parte del año y una 
-brumación profunda medida solo entre las 11:00 y las 15:40 h. El modelo, por su parte, supone un espacio homogéneo, 
-individuos independientes y días independientes entre sí. La Figura~\ref{fig:Satelite} muestra que el espacio no 
-es homogéneo: durante la reproducción, las tortugas recorren los bordes de los caminos. Por último, la clasificación 
-depende de un umbral fijo de $10\,\mathrm{m}$, cuya elección analizamos en el Apéndice~\ref{A:Sensibilidad_10m_clasificacion}.
-
-\section{Conclusiones}\label{IV:conclusiones}
-
-\begin{enumerate}
-    \item El error de posición de los GPS utilizados sigue una distribución t de Student con $\nu \approx 2$ y tiene memoria en dos escalas, de unos
-    30 minutos y de algunas horas. Para animales tan lentos como \textit{Chelonoidis chilensis}, este error es del orden del movimiento a 15 minutos y
-    debe incluirse en el modelo, aplicando a las simulaciones las mismas mediciones que a los datos.
-    \item Un modelo \textit{Stop and Go} con duraciones en ley de potencias, en el que el reposo decae más lento que la caminata, con el error del GPS,
-    una hora de salida sigmoide y una velocidad lognormal que varía entre días, reproduce el P(d) y el MSD diario de todo el año, pero no la proporción de
-    tipos de día observada.
-    \item El movimiento diario es una mezcla de tres comportamientos: reposo, exploración y retorno, y cambio de refugio. Un submodelo para cada uno,
-    combinados con pesos, reproduce simultáneamente el P(d), el MSD diario, la hora de salida y la clasificación de los días. Con un umbral de
-    $10\,\mathrm{m}$, el reposo y las exploraciones cortas no se separan con claridad, mientras que el cambio de refugio sí.
-    \item La hora de salida del refugio sigue una función logística (centro 11:19~h, ancho 2~h) con una tasa de salida que crece durante la mañana, y
-    cambia con la época y con el tipo de día.
-    \item El comportamiento varía fuertemente a lo largo del año: en la reproducción las tortugas usan más espacio, cambian más de refugio y salen más
-    temprano que en la brumación. La selección de refugios sigue una dinámica de exploración y retorno preferencial, con $\gamma = 0.23(2)$ y
-    $\mu = 0.82(2)$.
-\end{enumerate}
-
-\section{Trabajo futuro}\label{IV:futuro}
+\section*{Trabajo futuro}\label{IV:futuro}
 
 \begin{itemize}
     \item \textbf{Simulación del año completo.} Combinar los tres submodelos con pesos y horas de salida propias de cada época permitiría simular un año

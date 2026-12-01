@@ -15,6 +15,7 @@ Reallocating 'name_of_file' (item size: 1) to 9 items.
 A level-1 auxiliary file: cap4.aux
 Reallocating 'name_of_file' (item size: 1) to 9 items.
 A level-1 auxiliary file: cap5.aux
+Reallocating 'name_of_file' (item size: 1) to 6 items.
 Reallocating 'name_of_file' (item size: 1) to 11 items.
 A level-1 auxiliary file: apend1.aux
 Reallocating 'name_of_file' (item size: 1) to 11 items.
@@ -23,7 +24,6 @@ Reallocating 'name_of_file' (item size: 1) to 11 items.
 A level-1 auxiliary file: apend3.aux
 Reallocating 'name_of_file' (item size: 1) to 11 items.
 A level-1 auxiliary file: apend4.aux
-Reallocating 'name_of_file' (item size: 1) to 6 items.
 Database file #1: mibib.bib
 You've used 19 entries,
             2634 wiz_defined-function locations,

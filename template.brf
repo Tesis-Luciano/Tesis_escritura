@@ -1,4 +1,4 @@
-\backcite {callenbach2025}{{\es@scroman {xi}}{(document)}{Doc-Start}}
+\backcite {callenbach2025}{{\es@scroman {ix}}{(document)}{Doc-Start}}
 \backcite {callenbach2025}{{1}{1.1}{section.1.1}}
 \backcite {kubisch2023chelonoidis}{{2}{1.2}{section.1.2}}
 \backcite {kubisch2014}{{2}{1.2}{section.1.2}}
@@ -21,19 +21,21 @@
 \backcite {callenbach2025}{{15}{2.1}{section.2.1}}
 \backcite {callenbach2025}{{17}{2.2}{equation.2.2}}
 \backcite {callenbach2025}{{22}{2.3.2}{subsection.2.3.2}}
-\backcite {kazimierski2025description}{{25}{2.5}{section.2.5}}
-\backcite {morales2004extracting}{{36}{3.3}{section.3.3}}
-\backcite {fryxell2008multiple}{{36}{3.3}{section.3.3}}
+\backcite {kazimierski2025description}{{26}{2.5}{section.2.5}}
+\backcite {morales2004extracting}{{29}{3}{chapter.3}}
+\backcite {fryxell2008multiple}{{29}{3}{chapter.3}}
 \backcite {song2010modeling}{{51}{4.4}{section.4.4}}
-\backcite {song2010modeling}{{52}{4.4}{figure.caption.59}}
-\backcite {song2010modeling}{{53}{4.4}{figure.caption.60}}
-\backcite {callenbach2025}{{56}{5.1.2}{subsection.5.1.2}}
-\backcite {morales2004extracting}{{56}{5.1.2}{subsection.5.1.2}}
-\backcite {fryxell2008multiple}{{56}{5.1.2}{subsection.5.1.2}}
-\backcite {song2010modeling}{{57}{5.1.5}{subsection.5.1.5}}
-\backcite {callenbach2025}{{64}{B}{section*.63}}
-\backcite {callenbach2025}{{65}{B}{section*.67}}
-\backcite {callenbach2025}{{69}{C}{section*.72}}
-\backcite {song2010modeling}{{79}{D}{appendix*.82}}
-\backcite {morales2004extracting}{{79}{D}{appendix*.82}}
-\backcite {fryxell2008multiple}{{79}{D}{appendix*.82}}
+\backcite {song2010modeling}{{52}{4.4}{figure.caption.60}}
+\backcite {song2010modeling}{{52}{4.4}{figure.caption.60}}
+\backcite {song2010modeling}{{53}{4.4}{figure.caption.61}}
+\backcite {callenbach2025}{{55}{5}{section*.62}}
+\backcite {morales2004extracting}{{56}{5}{section*.65}}
+\backcite {fryxell2008multiple}{{56}{5}{section*.65}}
+\backcite {madile2023}{{57}{5}{section*.66}}
+\backcite {song2010modeling}{{57}{5}{section*.67}}
+\backcite {callenbach2025}{{66}{B}{section*.75}}
+\backcite {callenbach2025}{{67}{B}{section*.79}}
+\backcite {callenbach2025}{{71}{C}{section*.84}}
+\backcite {song2010modeling}{{77}{D}{appendix*.90}}
+\backcite {morales2004extracting}{{77}{D}{appendix*.90}}
+\backcite {fryxell2008multiple}{{77}{D}{appendix*.90}}

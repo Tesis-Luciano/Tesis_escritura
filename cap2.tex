@@ -27,7 +27,7 @@ métricas medidas de los datos de GPS. En el Apéndice~\ref{A:implementacio_num}
 sobre un espacio homogéneo continuo, es decir, sin vegetación u obstáculos que puedan introducir heterogeneidad espacial. Adicionalmente, todos los individuos 
 simulados se comportan como partículas independientes, es decir, sin interacción entre ellos.
 
-\subsection*{Modelo Stop and Go}
+\subsection*{Modelo Stop and Go}\label{II:modelo_base}
 
 Este modelo consiste en alternar pasos de movimiento y de quietud. El modelo utilizado en este trabajo forma parte de la familia
 de \textit{Correlated Random Walk}, en donde existe una correlación entre dos pasos consecutivos.
@@ -42,7 +42,7 @@ En este caso, la correlación aparece al variar la dirección en cada paso tempo
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{figs/Correlated_Random_Walk.png}
+    \includegraphics[width=0.4\textwidth]{figs/Correlated_Random_Walk.png}
     \caption{Esquema de un caminante aleatorio correlacionado. En cada paso, el individuo cambia su dirección de movimiento en un ángulo $\eta_i$ sorteado 
     de una distribución gaussiana de media nula y desviación estándar $\sigma_\theta$.}
     \label{fig:Correlated_Random_Walk}
@@ -77,7 +77,7 @@ muestra un ejemplo de esta dependencia, en donde cabe aclarar que la velocidad $
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.7\textwidth]{figs/Exponents.png}
+    \includegraphics[width=0.8\textwidth]{figs/Exponents.png}
     \caption{Distribución de desplazamientos a 15 minutos, con $\sigma_\theta = 0.2$, $\alpha_W = 1.75$ y
     distintos valores de $\alpha_S$. En esta figura, ``Delta Distance'' es $d$; los exponentes de la leyenda llevan el signo de la
     potencia ($\alpha_W = -1.75$ corresponde a $f(t) \propto t^{-1.75}$) y ``fit $\alpha$'' es la pendiente del ajuste lineal en
@@ -94,7 +94,7 @@ la P(d) experimental y un compromiso entre ambas métricas.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Resultados_Modelo_Base.png}
+    \includegraphics[width=\textwidth]{Resultados_Modelo_Base.png}
     \caption{Distribución de desplazamientos a 15 minutos y MSD, para las mejores configuraciones, priorizando la primera métrica, la segunda o un compromiso entre ambas.
     Los puntos negros son los datos y la franja gris, la banda de $\pm 2$ errores estándar.}
     \label{fig:BEST_PL}
@@ -216,7 +216,7 @@ $\alpha_W$, los mejores ajustes dan $\alpha_W = 1.9$, ligeramente por encima del
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Modelo_err_aw_emp.png}
+    \includegraphics[width=\textwidth]{Modelo_err_aw_emp.png}
     \caption{Modelo con el error del GPS: P(d) y MSD diario de las configuraciones que mejor ajustan la P(d), el MSD diario o un
     compromiso entre ambas métricas, con $\alpha_W$ dentro del rango medido por Callenbach (1.75 y 1.8). En el
     compromiso aparece un pico cerca de $d = v \cdot 15$~min.}
@@ -246,7 +246,7 @@ MSD y dla P(d). Por otro lado, en rosa, mostramos el mismo histograma correspond
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{Motivación hora de salida.png}
+    \includegraphics[width=\textwidth]{Motivación hora de salida.png}
     \caption{Histograma de hora a la cual el individuo se aleja por primera vez a una distancia mayor a 10 metros en los datos, las mejores configuraciones del modelo 
     previo (celeste) y ajuste de una sigmoide a los datos.}
     \label{fig:motiv_hr_salida}
@@ -305,7 +305,7 @@ horas activa. La diferencia está en la hora de salida: sin la capa, la salida s
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Resultados_Modelo_Salida.png}
+    \includegraphics[width=0.85\textwidth]{Resultados_Modelo_Salida.png}
     \caption{Modelo con los mismos parámetros ($v = 2.5$~m/min, $\sigma_\theta = 0.07$, $\alpha_W = 1.8$, $\alpha_S = 1.55$), con y sin la capa de salida, 
     frente a los datos de todo el año: P(d), MSD diario e histograma de la hora de salida, detectada en el modelo y en los datos con la regla del tercer fix.}
     \label{fig:salida_capas}
@@ -337,7 +337,7 @@ puede ver cómo no alcanza solo con el agregado de este nuevo grado de libertad.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Resultados_Modelo_SoloVelVar.png}
+    \includegraphics[width=\textwidth]{Resultados_Modelo_SoloVelVar.png}
     \caption{Modelo base, agregando únicamente una velocidad que varía entre días. En línea rosa se muestra la mejor configuración que intenta
     replicar los datos de ambas métricas.}
     \label{fig:Vel_base}
@@ -348,7 +348,7 @@ resultante de un barrido de parámetros, que intenta replicar ambas métricas.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Resultados_Modelo_VelVar.png}
+    \includegraphics[width=0.85\textwidth]{Resultados_Modelo_VelVar.png}
     \caption{Modelo con las capas de error del GPS, horario de salida y variabilidad en la velocidad. En línea rosa se muestra la mejor configuración que intenta
     replicar los datos de las métricas.}
     \label{fig:Var_vel}
@@ -361,7 +361,7 @@ respecto al ajuste de la sección anterior para dar cuenta de este atraso. Esto 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{hora_salida_sigmoide_adelantada.png}
+    \includegraphics[width=\textwidth]{hora_salida_sigmoide_adelantada.png}
     \caption{Métrica de hora en la que el modelo cruza el umbral de los 10 metros (rosa), respecto a la curva ajustada en la sección anterior (Sección~\ref{II:hr_comienzo}) y 
     de los datos.}
     \label{fig:Var_vel_salida}
@@ -373,7 +373,7 @@ otras tres simuladas con este modelo. En el siguiente capítulo se compararán e
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{figs/Ejemplo de trayectorias comparación con modelo.png}
+    \includegraphics[width=\textwidth]{figs/Ejemplo de trayectorias comparación con modelo.png}
     \caption{En la primera fila se muestran ejemplos de trayectorias medidas con el GPS del día completo (gris), relativas a la primera posición del día y en metros.
     Mientras que en la segunda se muestran los resultados de las simulaciones en color vino.}
     \label{fig:Trayectorias_diarias_comparación}

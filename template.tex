@@ -22,9 +22,9 @@
 \carrera{Tesis Carrera de Licenciatura en F\'{\i}sica}
 \grado{Licenciatura en Física}
 \laboratorio{Física Estadística e Interdisciplinaria -- Centro At\'{o}mico Bariloche}
-\jurado{Dra.~Fabiana Laguna (Instituto Balseiro, Centro At\'{o}mico Bariloche)\\
+\jurado{Dra.~Fabiana Laguna (UNRN, Centro At\'{o}mico Bariloche)\\
 Dr.~Guillermo Abramson (Instituto Balseiro, Centro At\'{o}mico Bariloche) \\ 
-Dr.~David Schneider (Instituto Balseiro, Centro At\'{o}mico Bariloche)\\
+Dr.~David Schneider (UNRN, Centro At\'{o}mico Bariloche)\\
 }
 \palabrasclave{comportamiento animal, error de GPS, leyes de potencias, simulaciones estocásticas, \textit{Chelonoidis chilensis}.}
 \keywords{animal behavior, GPS error, power laws, stochastic simulations, \textit{Chelonoidis chilensis}.}
@@ -58,7 +58,6 @@ familia, amigos, profesores y más.\\
     \item[GPS] Global Positioning System (Sistema de Posicionamiento Global)
     \item[MSD] Mean Squared Displacement (Desplazamiento Cuadrático Medio)
     \item[NSD] Net Squared Displacement (Desplazamiento Cuadrático Neto)
-    \item[R$\&$T] Run and Tumble
     \item[S$\&$G] Stop and Go  
 \end{description}
 \end{abreviaturas}
@@ -81,6 +80,18 @@ familia, amigos, profesores y más.\\
 \include{cap4}
 \include{cap5}
 
+\begin{biblio}
+\bibliography{mibib}
+\end{biblio}
+
+\begin{seccion}{Trabajos presentados}
+\begin{enumerate}
+  \item Presentación oral en \textbf{111.\textsuperscript{a} Reunión de la Asociación Física Argentina}, 2026, Catamarca, Argentina. ``Reconstruyendo el movimiento de tortugas terrestres patagónicas:  del acelerómetro al GPS''. Luciano Lopez Bertazza, Karina Laneri, Leticia Rubio-Puzzo, Tomás Grigera, Erika Kubisch, María Eugenia Echave, Carlos Callenbach Tellechea.
+  \item Artículo en preparación: <<Paper Manuelita>>
+  \item Artículo en preparación: <<Paper Manuelita piensa como humano>>
+\end{enumerate}
+\end{seccion}
+
 \appendix
 \include{apend1}
 \include{apend2}
@@ -88,18 +99,13 @@ familia, amigos, profesores y más.\\
 \include{apend4}
 
 
-\begin{biblio}
-\bibliography{mibib}
-\end{biblio}
+
 
 
 \begin{postliminary}
 
-\begin{seccion}{Publicaciones asociadas}
-\begin{enumerate}
-  \item Presentación oral en \textbf{111.\textsuperscript{a} Reunión de la Asociación Física Argentina}, 2026, Catamarca, Argentina. ``Reconstruyendo el movimiento de tortugas terrestres patagónicas:  del acelerómetro al GPS''. Luciano Lopez Bertazza, Karina Laneri, Leticia Rubio-Puzzo, Tomás Grigera, Erika Kubisch, María Eugenia Echave, Carlos Callenbach Tellechea.
-\end{enumerate} 
-\end{seccion}
+ 
+
 \begin{seccion}{Agradecimientos}
 
 Grazie Mille
@@ -123,17 +129,17 @@ herramientas de código que leyeron y ejecutaron código sobre mis archivos, ent
 generación de figuras; deducciones analíticas; razonamiento e interpretación; síntesis bibliográfica; redacción de borradores de afirmaciones científicas.
 
 \textbf{Cómo asistió:} Claude escribió y depuró código en Python con el que se obtuvieron resultados y figuras de los 
-Capítulos~\ref{Capitulo_2} y~\ref{Capitulo_3}. En el Capítulo~\ref{Capitulo_3}: el radio de giro mensual y la tasa de revisita (Figuras~\ref{fig:rog_mes} 
-y~\ref{fig:tasa_revisita}) y las curvas de selección de refugios $P(S)$ y $S(n)$ con sus errores por \textit{bootstrap} (Sección~\ref{III:refugios}). 
-En el Capítulo~\ref{Capitulo_2}: las simulaciones del modelo \textit{Stop and Go} y de cada una de sus capas, los barridos de parámetros con los que se 
+Capítulos~\ref{Capitulo_SandG} y~\ref{Capitulo_Caminata}. En el Capítulo~\ref{Capitulo_Caminata}: el radio de giro mensual y la tasa de revisita (Figuras~\ref{fig:rog_mes} 
+y~\ref{fig:tasa_revisita}) y las curvas de selección de refugios $P(S)$ y $S(n)$ con sus errores por \textit{bootstrap} (Sección~\ref{IV:refugios}). 
+En el Capítulo~\ref{Capitulo_SandG}: las simulaciones del modelo \textit{Stop and Go} y de cada una de sus capas, los barridos de parámetros con los que se 
 ajustó a los datos, la clasificación de los días simulados y el modelo conjunto (Tabla~\ref{tab:Porcentajes_días}), y los análisis de los 
 Apéndices~\ref{A:T_cte} y~\ref{A:Sensibilidad_10m_clasificacion}. También implementó la limpieza de posiciones de GPS duplicadas entre individuos usada 
 en las trayectorias de la Figura~\ref{fig:GPS}, y el script de la Figura~\ref{fig:Satelite}. Claude propuso además la deducción de la función de supervivencia, 
 la tasa de salida y el sorteo por transformada inversa de la hora de salida (Sección~\ref{II:hr_comienzo}), ayudó a plantear y organizar la construcción 
-del error del GPS (Sección~\ref{II:error_construccion}) y a interpretar resultados (por ejemplo, el significado de $\mu$ y $\gamma$ en la Sección~\ref{III:refugios} 
+del error del GPS (Sección~\ref{II:error_construccion}) y a interpretar resultados (por ejemplo, el significado de $\mu$ y $\gamma$ en la Sección~\ref{IV:refugios} 
 y la variabilidad de la velocidad en la Sección~\ref{II:Var_vel}). Resumió a Song et al.~\cite{song2010modeling}, propuso a lo largo del trabajo bibliografía 
 para contrastar mis hipótesis y respaldar afirmaciones de varios capítulos (por ejemplo, que un único modo de movimiento no alcanza para describir las 
-trayectorias~\cite{morales2004extracting,fryxell2008multiple}), y propuso borradores de pasajes de los Capítulos~\ref{Capitulo_1} y~\ref{Capitulo_2}.
+trayectorias~\cite{morales2004extracting,fryxell2008multiple}), y propuso borradores de pasajes de los Capítulos~\ref{Capitulo_Introduccion} y~\ref{Capitulo_SandG}.
 
 \textbf{Cómo dirigí y verifiqué el resultado:} planteé el problema y el enfoque del modelo, definí sus capas, las métricas y los criterios de ajuste, 
 y decidí qué entraba en la tesis. Entre otras decisiones, planteé que un único modelo de caminata no podía reproducir los distintos tipos de trayectoria 

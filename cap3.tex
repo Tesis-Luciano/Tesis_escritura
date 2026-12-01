@@ -1,6 +1,11 @@
 \chapter{Estilo de caminata, clasificación y modelado}\label{Capitulo_Caminata}
 \chapterquote{La naturaleza no se deja encerrar en una sola fórmula; su riqueza reside en la variedad de sus caminos.}{Alexander von Humboldt}
 
+En el Capítulo~\ref{Capitulo_SandG} construimos un único modelo que reproduce la P(d) y el MSD diario de todo el año.
+En este capítulo clasificamos las trayectorias diarias en tres tipos, mostramos que ese modelo no reproduce la proporción
+de cada tipo observada en los datos y construimos un submodelo para cada uno, en línea con lo encontrado en otros
+animales, donde los modelos con un único modo de movimiento resultan insuficientes frente a mezclas de varios
+modos~\cite{morales2004extracting, fryxell2008multiple}.
 
 \section{Clasificación de trayectorias de GPS}\label{III:tipos_de_movs}
 
@@ -11,7 +16,7 @@ Reposo, Exploración y retorno, y Cambio de refugio.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{figs/Ejemplo de trayectorias.png}
+    \includegraphics[width=\textwidth]{figs/Ejemplo de trayectorias.png}
     \caption{Trayectorias del día completo (6--22 h), relativas a la primera posición del día, en metros. La clasificación usa el desplazamiento entre las 8 y las 20 h 
     y el refugio de la noche anterior y de la siguiente.}
     \label{fig:Trayectorias_diarias}
@@ -41,12 +46,26 @@ Cabe destacar que el umbral de $10\,\mathrm{m}$ está cerca del error del GPS, p
 Estimamos que esto ocurre en torno al $23\%$ de los días de reposo, de modo que la frecuencia de reposo podría estar subestimada. 
 En cambio, el error casi no genera cambios de refugio falsos. La selección de dicho umbral es arbitraria; sin embargo, en el 
 Apéndice~\ref{A:Sensibilidad_10m_clasificacion} analizamos la posibilidad de incrementar dicho umbral a 11 y 13 metros, viendo cómo esto afecta
-a la clasificación de los datos y a los futuros modelos propuestos para replicar los tipos de trayectorias.
+a la clasificación de los datos y a los futuros modelos propuestos para replicar los tipos de trayectorias. A continuación, en la 
+Tabla~\ref{tab:Clasif_datosvsmodelo2} mostramos los porcentajes de las clasificaciones de los días tanto para el modelo del 
+capítulo~\ref{Capitulo_SandG} y de los datos de GPS.
 
-Al clasificar las trayectorias de esta manera a lo largo del año, obtenemos que el $22.6\%$ de los días corresponden a reposo, combinando todos los días de todas 
-las tortugas. Por otro lado, este número es el $32.7\%$ para el comportamiento de exploración y retorno, y, finalmente, el $44.7\%$ de los días corresponden a 
-cambios de refugio. En contraposición, el modelo de la sección anterior (Sección~\ref{II:Var_vel}) da $6.1 \%$ de días en reposo, 
-$8.5 \%$ de exploración y $85.4 \%$ de cambio de refugio.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+         & $\%$ Reposo & \shortstack{$\%$ Exploración\\y retorno} & \shortstack{$\%$ Cambio\\de refugio} \\
+        \hline
+        Modelo Capítulo~\ref{Capitulo_SandG} & $6.1\%$ & $8.5\%$ & $85.7\%$ \\
+        Datos & $22.6\%$ & $32.7\%$ & $44.7\%$ \\
+        \hline
+    \end{tabular}
+    \caption{Porcentajes de clasificación de los días simulados según el modelo del capítulo~\ref{Capitulo_SandG} 
+    y de los datos de GPS separados por día.}
+    \label{tab:Clasif_datosvsmodelo2}
+\end{table}
+
+
 
 \subsection{Caracterizando movimientos}\label{III:Movimientos_caracterizacion}
 
@@ -56,7 +75,7 @@ que se muestra en la Figura~\ref{fig:MSD_diario_dist_tray}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{P(d) por trayectoria anual.png}
+    \includegraphics[width=0.9\textwidth]{P(d) por trayectoria anual.png}
     \caption{Distribución de desplazamientos cada 15 minutos, para los tres tipos de trayectorias. Los círculos blancos
     corresponden a todos los pasos del año juntos (datos aglomerados) y la línea negra, a la suma de las tres curvas
     pesada por la fracción de días de cada tipo.}
@@ -71,7 +90,7 @@ de dichos movimientos.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{MSD por tipo de trayectoria.png}
+    \includegraphics[width=0.9\textwidth]{MSD por tipo de trayectoria.png}
     \caption{MSD para los tres tipos de trayectorias.}
     \label{fig:MSD_diario_dist_tray}
 \end{figure}
@@ -107,7 +126,7 @@ se muestran ejemplos de las trayectorias de reposo de los datos comparados con l
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{ejemplos_reposo_vs_datos.png}
+    \includegraphics[width=0.9\textwidth]{ejemplos_reposo_vs_datos.png}
     \caption{Ejemplos de trayectorias de los datos clasificados como de reposo en la parte superior, comparados con trayectorias simuladas presentes en la parte inferior. 
     El círculo naranja, de $10\,\mathrm{m}$ de radio alrededor de la posición inicial, marca el umbral de la clasificación: si la mediana de 3 posiciones 
     consecutivas lo supera, el día deja de clasificarse como de Reposo.}
@@ -155,22 +174,16 @@ las mediciones de los datos de la Sección~\ref{I:corr_error}.
 
 \section{Modelando el comportamiento de cambio de refugio}\label{III:CambioRefugio_Modelo}
 
-Por simplicidad, y siguiendo el orden en que se desarrolló el trabajo, a continuación explicamos el modelo correspondiente al tipo
-de trayectoria diaria que denominamos ``Cambio de refugio''. \textbf{En un principio se buscó un único modelo que describiera todo el
-comportamiento de las tortugas, sin saber que esto ya se había intentado en otros animales y que los modelos con un único modo de
-movimiento resultaban insuficientes frente a mezclas de varios modos~\cite{morales2004extracting, fryxell2008multiple}.}
-
-Para el tipo de caminata en donde el individuo cambia de refugio se optó por usar el modelo estudiado previamente de S$\&$G con todas sus capas de error de GPS, 
+ Para el tipo de caminata en donde el individuo cambia de refugio se optó por usar el modelo estudiado previamente de S$\&$G con todas sus capas de error de GPS, 
 horario de salida y variación de velocidades. La motivación de usar este modelo surge de que sus trayectorias eran clasificadas en un
-$\approx 85 \%$ como de cambio de refugio, como mencionamos al principio del capítulo, generando pocos días con una clasificación
-opuesta.
+$\approx 85 \%$ como de cambio de refugio, Tabla~\ref{tab:Clasif_datosvsmodelo2}.
 
 A continuación, mostramos los resultados de realizar un barrido de parámetros para ajustar en esta ocasión a los datos del MSD diario y del P(d), 
 correspondientes a los días clasificados como trayectoria de cambio de refugio, presentes en la Figura~\ref{fig:Result_Cambio_ref}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Chequeo metricas de cambio de refugio.png}
+    \includegraphics[width=\textwidth]{Chequeo metricas de cambio de refugio.png}
     \caption{Análisis de las métricas de desplazamientos cada 15 minutos (a) y el MSD diario (b), para la configuración que mejor ajusta los datos correspondientes a 
     las trayectorias de cambio de refugio.}
     \label{fig:Result_Cambio_ref}
@@ -185,7 +198,7 @@ con los datos de cambio de refugio. Por completitud mostramos la métrica de hor
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{salida_cambio_de_refugio.png}
+    \includegraphics[width=\textwidth]{salida_cambio_de_refugio.png}
     \caption{Gráfico de la métrica de horario de salida del refugio para el modelo de cambio de refugio, en comparación con sus datos.}
     \label{fig:hr_salida_cambioref}
 \end{figure}
@@ -193,24 +206,19 @@ con los datos de cambio de refugio. Por completitud mostramos la métrica de hor
 \section{Modelando el comportamiento de exploración y retorno}\label{III:Exploracion_Modelo}
 
 En cuanto a las trayectorias donde la tortuga sale de su refugio para explorar distancias mayores a los $10$ metros de umbral, para posteriormente
-regresar a su refugio de partida, decidimos agregar al modelo una capa de memoria en la cual se le permitiera orientar al individuo a un punto. 
-Para lograr esto se varió el funcionamiento de la distribución gaussiana que sorteaba la variación en la dirección de caminata: mientras que 
-en los modelos previos se centraba en la orientación del paso anterior, en este instante va a estar centrada en un ángulo $\psi$ que definiremos 
-a continuación.
+regresar a su refugio de partida, decidimos agregar al modelo una capa de memoria. Para lograr esto, a partir de cierto tiempo el ángulo de giro 
+estará centrado en un ángulo $\psi$ que definiremos a continuación, en lugar de estar centrado en la orientación del paso anterior.
 
 El centro de la gaussiana para orientar al caminante de regreso al refugio lo definimos como el ángulo que se forma entre la orientación actual 
-y el eje que conecta al individuo con el refugio. Sin embargo, con el objetivo de que esto no provoque cambios abruptos en la orientación, fijamos 
-que $\psi$ no podía tomar valores superiores a $\pm \, 2 \sigma_\theta$. Una vez decidido cómo vamos a orientar al individuo tocaba analizar 
-cuándo íbamos a activar la memoria, dado que si la colocamos desde el principio el individuo hará caminatas de distancias pequeñas, por lo que 
-recurrimos a los datos para entender qué convenía utilizar para determinar el momento de retorno. Se analizaron la distancia máxima alcanzada y el tiempo entre
-salida y retorno, que fueron descartados por requerir un estudio más intenso de cómo el caminante llega a esas distancias y tiempos. 
-La métrica finalmente utilizada fue el tiempo que tardaba el individuo en llegar a la distancia máxima del día una vez se alejaba a más de $10$ metros
-del refugio. En la Figura~\ref{fig:tiempos_de_exploración}, se muestra la distribución de los tiempos de la métrica seleccionada.
+y el eje que conecta al individuo con el refugio. Sin embargo, con el objetivo de que esto no provoque cambios abruptos en la orientación, 
+$\psi$ no puede tomar valores superiores a $\pm \, 2 \sigma_\theta$. La métrica finalmente utilizada fue el tiempo que tardaba 
+el individuo en llegar a la distancia máxima del día una vez se alejaba a más de $10$ metros del refugio. En la 
+Figura~\ref{fig:tiempos_de_exploración}, se muestra la distribución de los tiempos de la métrica seleccionada.
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Tiempo de exploración.png}
+    \includegraphics[width=\textwidth]{Tiempo de exploración.png}
     \caption{Análisis de la métrica de tiempo que tardan las caminatas de exploración y retorno en llegar desde que sale del refugio hasta la distancia máxima de la caminata.}
     \label{fig:tiempos_de_exploración}
 \end{figure}
@@ -219,17 +227,14 @@ Los datos se aproximan por una distribución exponencial $e^{-t/\tau_{\rm ida}}$
 medio de ida aunque subestima tanto las idas muy cortas como las más largas. Usamos este ajuste en el modelo para sortear la
 duración de la ida. El tiempo de regreso, en cambio, surge de la dinámica estocástica del caminante: consideramos que el
 individuo llegó al refugio cuando se encuentra a menos de $2\,\mathrm{m}$ de él, y a partir de ese momento deja de moverse por el
-resto del día; si a las 20~h todavía no llegó, el regreso continúa durante la noche. El error del GPS no interviene en esta
-dinámica: se agrega solo a las posiciones registradas, para calcular las métricas. 
-
-\subsection{Resultados}
+resto del día. Si a las 20 h todavía no ha regresado, el proceso de retorno continúa durante la noche hasta alcanzar el refugio.
 
 En la Figura~\ref{fig:Result_exp_ret} mostramos la mejor configuración del barrido de parámetros, que replique las curvas empíricas de los datos 
 clasificados como exploración y retorno.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Chequeo metricas de exploracion y retorno.png}
+    \includegraphics[width=0.8\textwidth]{Chequeo metricas de exploracion y retorno.png}
     \caption{Análisis de las métricas de desplazamientos cada 15 minutos, el MSD diario y la fracción de días con tiempo de exploración mayor al eje x, 
     para la configuración que mejor ajusta los datos correspondientes a las trayectorias de Exploración y retorno.}
     \label{fig:Result_exp_ret}
@@ -242,7 +247,7 @@ en la Figura~\ref{fig:hr_salida_exploracion}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.75\textwidth]{salida_exploracion_y_retorno.png}
+    \includegraphics[width=\textwidth]{salida_exploracion_y_retorno.png}
     \caption{Gráfico de la métrica de horario de salida del refugio para el modelo de exploración y retorno, en comparación con sus datos.}
     \label{fig:hr_salida_exploracion}
 \end{figure}
@@ -251,14 +256,16 @@ en la Figura~\ref{fig:hr_salida_exploracion}.
 
 Una vez descripto y modelado cada tipo de caminata, usamos la matriz de clasificación de los días simulados de cada modelo para armar
 una simulación conjunta: sorteamos cada día de uno de los tres submodelos con un peso tal que los porcentajes de clasificación del
-total reproduzcan los empíricos. En la Tabla~\ref{tab:Porcentajes_días} mostramos cómo se clasifican los días de cada submodelo, el
-peso asignado a cada uno y el porcentaje final, en comparación con los datos.
+total reproduzcan los empíricos. En la Tabla~\ref{tab:Porcentajes_días}, mostramos en las tres primeras filas con que porcentaje
+se clasifican los días simulados dentro de cada submodelo, por lo que cada fila suma 100 \%. 
+La fila Total se obtiene mediante un promedio ponderado de estos porcentajes, utilizando los pesos asignados a cada submodelo. 
+De esta manera, la clasificación de la simulación conjunta reproduce los porcentajes observados en los datos.
 
 \begin{table}[H]
     \centering
     \begin{tabular}{|c|c|c|c|c|}
         \hline
-        Modelo & $\%$ Reposo & \shortstack{$\%$ Exploración\\y retorno} & \shortstack{$\%$ Cambio\\de refugio} & Peso\\
+        Simulación & $\%$ Reposo & \shortstack{$\%$ Exploración\\y retorno} & \shortstack{$\%$ Cambio\\de refugio} & Peso\\
         \hline
         Reposo                & $77.4\%$ & $22.6\%$ & $0.0\%$  & $0.035$\\
         Exploración y retorno & $36.2\%$ & $59.3\%$ & $4.5\%$  & $0.516$\\
@@ -266,11 +273,9 @@ peso asignado a cada uno y el porcentaje final, en comparación con los datos.
         \hline
         Total                 & $22.6\%$ & $32.7\%$ & $44.7\%$ & $1.0$\\
         \hline
-        Datos                 & $22.6\%$ & $32.7\%$ & $44.7\%$ & \\
-        \hline
     \end{tabular}
-    \caption{Clasificación de los días simulados de cada modelo con el umbral de $10\,\mathrm{m}$, peso de cada modelo en la
-    simulación conjunta y porcentajes resultantes, frente a los de los datos (885 días).}
+    \caption{Clasificación de los días simulados con cada submodelo y peso de cada modelo en la simulación conjunta 
+    para replicar los porcentajes medidos en los datos, presentes en la Tabla~\ref{tab:Clasif_datosvsmodelo2}.}
     \label{tab:Porcentajes_días}
 \end{table}
 
@@ -291,18 +296,18 @@ cada uno de los submodelos de reposo, exploración, y cambio de refugio, de toda
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\textwidth]{Resultado_semifinal.png}
+    \includegraphics[width=\textwidth]{Resultado_semifinal.png}
     \caption{Métricas del modelo combinando los submodelos según los pesos de la Tabla~\ref{tab:Porcentajes_días}.}
     \label{fig:Result_finalII}
 \end{figure}
 
 Podemos ver cómo el modelo conjunto, que combina los submodelos de cada tipo de trayectoria diaria, consigue replicar en buena medida todas las métricas analizadas en esta sección.
 
-\section{Conclusión}
-
-Se logró armar un modelo que logra replicar simultáneamente la distribución de probabilidad de los desplazamientos cada 15 minutos, el desplazamiento
+En resumen, se logró armar un modelo que logra replicar simultáneamente la distribución de probabilidad de los desplazamientos cada 15 minutos, el desplazamiento
 cuadrático medio diario, la distribución de horarios de salida de refugio y la clasificación de días en caminatas de reposo, exploración y retorno, y
 cambio de refugio. 
+
+En el próximo capítulo veremos como se distribuyen los distintos tipos de caminatas a lo largo del año
 
 %%% Local Variables: 
 %%% mode: latex
