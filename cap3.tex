@@ -75,7 +75,7 @@ que se muestra en la Figura~\ref{fig:MSD_diario_dist_tray}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{P(d) por trayectoria anual.png}
+    \includegraphics[width=0.7\textwidth]{P(d) por trayectoria anual.png}
     \caption{Distribución de desplazamientos cada 15 minutos, para los tres tipos de trayectorias. Los círculos blancos
     corresponden a todos los pasos del año juntos (datos aglomerados) y la línea negra, a la suma de las tres curvas
     pesada por la fracción de días de cada tipo.}
@@ -90,7 +90,7 @@ de dichos movimientos.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{MSD por tipo de trayectoria.png}
+    \includegraphics[width=0.7\textwidth]{MSD por tipo de trayectoria.png}
     \caption{MSD para los tres tipos de trayectorias.}
     \label{fig:MSD_diario_dist_tray}
 \end{figure}
@@ -104,7 +104,7 @@ regresar al mismo refugio, el desplazamiento cuadrático medio disminuye, ya que
 respecto a la primera posición del día, a la vez que el cambio de refugio se caracteriza por ser un movimiento tipo balístico. 
 Finalmente, las trayectorias de reposo tienen un comportamiento subdifusivo para todo tiempo. 
 
-Para modelar estos tres tipos de trayectorias se proponen 3 submodelos: 1)para el reposo se simuló únicamente 
+Para modelar estos tres tipos de trayectorias se proponen 3 submodelos: 1) para el reposo se simuló únicamente 
 el error del GPS, dejando fijo al individuo en el refugio; 2) para el cambio de refugio, optamos por el modelo con todas las capas 
 agregadas hasta este momento, en donde esperamos que el sigma sea menor al obtenido del ajuste
 global; 3) para el comportamiento de exploración y retorno, agregaremos una capa adicional de memoria al modelo previo para poder 
@@ -126,21 +126,21 @@ se muestran ejemplos de las trayectorias de reposo de los datos comparados con l
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{ejemplos_reposo_vs_datos.png}
+    \includegraphics[width=\textwidth]{ejemplos_reposo_vs_datos.png}
     \caption{Ejemplos de trayectorias de los datos clasificados como de reposo en la parte superior, comparados con trayectorias simuladas presentes en la parte inferior. 
     El círculo naranja, de $10\,\mathrm{m}$ de radio alrededor de la posición inicial, marca el umbral de la clasificación: si la mediana de 3 posiciones 
     consecutivas lo supera, el día deja de clasificarse como de Reposo.}
     \label{fig:sim_vs_datos_reposo}
 \end{figure}
 
-Si bien a simple vista el modelo parece replicar bastante bien los datos, la comparación debe que hacerse también con las mismas métricas que usamos para 
+Si bien a simple vista el modelo parece replicar bastante bien los datos, la comparación debe hacerse también con las mismas métricas que usamos para 
 caracterizar los datos. En la Figura~\ref{fig:analisis_cuantitativo_reposo}, analizamos qué tan bueno es el modelo para replicar las métricas de MSD a lo 
 largo de un día (respecto del comienzo del mismo), de la distribución de desplazamientos cada 15 minutos y analizando la distancia máxima recorrida en el día.
 
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.85\textwidth]{Chequeo metricas de reposo.png}
+    \includegraphics[width=0.8\textwidth]{Chequeo metricas de reposo.png}
     \caption{Análisis de las métricas de desplazamientos cada 15 minutos (a), el MSD diario (b) y la distancia máxima en el día (c). En estos gráficos comparamos los datos
     con errores independientes, correlacionados y correlacionados con deriva lenta.}
     \label{fig:analisis_cuantitativo_reposo}
@@ -198,7 +198,7 @@ con los datos de cambio de refugio. Por completitud mostramos la métrica de hor
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{salida_cambio_de_refugio.png}
+    \includegraphics[width=0.9\textwidth]{salida_cambio_de_refugio.png}
     \caption{Gráfico de la métrica de horario de salida del refugio para el modelo de cambio de refugio, en comparación con sus datos.}
     \label{fig:hr_salida_cambioref}
 \end{figure}
@@ -218,7 +218,7 @@ Figura~\ref{fig:tiempos_de_exploración}, se muestra la distribución de los tie
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{Tiempo de exploración.png}
+    \includegraphics[width=0.9\textwidth]{Tiempo de exploración.png}
     \caption{Análisis de la métrica de tiempo que tardan las caminatas de exploración y retorno en llegar desde que sale del refugio hasta la distancia máxima de la caminata.}
     \label{fig:tiempos_de_exploración}
 \end{figure}
@@ -303,11 +303,27 @@ cada uno de los submodelos de reposo, exploración, y cambio de refugio, de toda
 
 Podemos ver cómo el modelo conjunto, que combina los submodelos de cada tipo de trayectoria diaria, consigue replicar en buena medida todas las métricas analizadas en esta sección.
 
-En resumen, se logró armar un modelo que logra replicar simultáneamente la distribución de probabilidad de los desplazamientos cada 15 minutos, el desplazamiento
-cuadrático medio diario, la distribución de horarios de salida de refugio y la clasificación de días en caminatas de reposo, exploración y retorno, y
-cambio de refugio. 
+Conviene aclarar que este resultado es sobre todo un test de consistencia: cada submodelo se ajustó a las métricas de su propio
+tipo de día, y los pesos se eligieron para reproducir los porcentajes de clasificación, que se cumplen por construcción. Para poner
+a prueba el modelo con una métrica que no se usó en ningún ajuste, medimos la distancia máxima diaria, es decir, la mayor distancia
+entre la posición inicial del día (la mediana de sus tres primeras posiciones) y cualquier posición posterior, entre las 8 y las 20~h.
+Como se ve en la Figura~\ref{fig:dist_max}, el modelo conjunto reproduce esta distribución.
 
-En el próximo capítulo veremos cómo se distribuyen los distintos tipos de caminatas a lo largo del año
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Fraccion distancia max.png}
+    \caption{Distribución acumulada de la distancia máxima diaria a la posición inicial, en los datos (negro, 885 días) y en el
+    modelo conjunto (vino, 20\,000 días simulados). Esta métrica no se usó en el ajuste de ningún submodelo. La línea punteada
+    marca el umbral de 10~m de la clasificación.}
+    \label{fig:dist_max}
+\end{figure}
+
+En resumen, se logró armar un modelo que reproduce simultáneamente la distribución de los desplazamientos cada 15 minutos, el
+desplazamiento cuadrático medio diario y la distribución de horarios de salida del refugio, con la proporción de cada tipo de día
+fijada a través de los pesos de los submodelos. Además, el modelo reproduce la distancia máxima diaria, una métrica que no se
+usó en su ajuste.
+
+En el próximo capítulo veremos cómo se distribuyen los distintos tipos de caminatas a lo largo del año.
 
 %%% Local Variables: 
 %%% mode: latex

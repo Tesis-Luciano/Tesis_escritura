@@ -39,16 +39,14 @@ tiempo transcurrido en el estado actual, $t$, teniendo en consideración los pas
 temporal objetivo tipo ley de potencia $\propto t^{-\alpha}$.
 
 \begin{equation}
-    \gamma (t) = 1 - P(f(t+\delta t)|f(t))
+    \gamma (t) = 1 - P(f(t+\delta t)|f(t)) ,
 \end{equation}
-
-Donde $P(f(t+\delta t)|f(t))$ es la probabilidad condicional de permanecer en el mismo estado en el tiempo $t+\delta t$, dado que se encontraba en dicho 
+donde $P(f(t+\delta t)|f(t))$ es la probabilidad condicional de permanecer en el mismo estado en el tiempo $t+\delta t$, dado que se encontraba en dicho 
 estado en el tiempo $t$. Esta probabilidad condicional puede expresarse como:
 
 \begin{equation}
     P(f(t+\delta t)|f(t)) = P(f(t)|f(t+\delta t))\frac{P(f(t+\delta t))}{P(f(t))}
 \end{equation}
-
 en donde $P(f(t)|f(t+\delta t))=1$ y $f(t)=A t^{-\alpha}$, con $A$ una constante de normalización. $P(f(t))$ puede calcularse de la siguiente manera:
 
 \begin{equation}
@@ -106,7 +104,6 @@ reposo (unas 2{,}8 y 27{,}8~h). El barrido minimiza la distancia
 \begin{equation}
     D = \frac{1}{2}\left[\frac{1}{N_P}\sum_{j}\frac{|P_{\rm mod}(d_j) - P(d_j)|}{\varepsilon_P(d_j)} + \frac{1}{N_M}\sum_{k}\frac{|M_{\rm mod}(\tau_k) - M(\tau_k)|}{\varepsilon_M(\tau_k)}\right],
 \end{equation}
-
 el promedio de las diferencias entre modelo y datos medidas en errores estándar, sobre los $N_P$ bines de la P(d) y los $N_M$ puntos del MSD diario con
 $\tau \le 600$~min, con el mismo peso para las dos métricas. Cada punto de la grilla se evalúa con 2000 a 3000 días simulados, los mejores se
 vuelven a evaluar con 20\,000 y las figuras se hacen con 40\,000. El ``Mejor P(d)'' es el de menor distancia en la P(d) entre los que llegan al

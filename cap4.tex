@@ -14,7 +14,7 @@ La cuantificación de los cambios estacionales en el comportamiento de los anima
 la perspectiva de la física o del análisis de datos. Por ello, en este capítulo vamos a presentar los datos obtenidos a 
 lo largo de un año con las mediciones de GPS, nombradas en el Capítulo~\ref{Capitulo_Introduccion}, para posteriormente 
 ofrecer métricas cuantitativas que caractericen los cambios en el comportamiento de esta especie. A lo largo del año se 
-observan 3 períodos de comportamiento bien diferenciados:1) brumación, durante los meses de abril a octubre; 2) reproducción, 
+observan 3 períodos de comportamiento bien diferenciados: 1) brumación, durante los meses de abril a octubre; 2) reproducción, 
 que abarca los meses cálidos de noviembre a enero; 3) la puesta de huevos, comprendida entre febrero y marzo.
 
 
@@ -27,13 +27,20 @@ se marcan con estrellas los refugios en donde los individuos pasaron las noches.
 se tienen datos. Se observa una marcada diferencia en la forma de las trayectorias en los distintos períodos.
 
 
+% Primera parte de la Figura fig:GPS (sin epígrafe): reproducción y puesta de huevos
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.4\textwidth]{Reproduccion GPS.png}
-    \includegraphics[width=0.4\textwidth]{Puesta de huevo GPS.png}
-    \includegraphics[width=0.4\textwidth]{Brumacion GPS.png}
-    \caption{Registro de las posiciones medidas de GPS separadas por períodos asociados a distintos comportamientos. Cada tortuga tiene 
-    un color, cuya intensidad que aumenta con el paso del tiempo. Las estrellas marcan las posiciones de los refugios donde pasaron la noche.
+    \includegraphics[width=0.45\textwidth]{Reproduccion GPS.png}
+    \includegraphics[width=0.45\textwidth]{Puesta de huevo GPS.png}
+\end{figure}
+
+% Segunda parte de la Figura fig:GPS: brumación, con el epígrafe de la figura completa
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{Brumacion GPS.png}
+    \caption{Registro de las posiciones medidas de GPS separadas por períodos asociados a distintos comportamientos: reproducción y
+    puesta de huevos (página anterior) y brumación. Cada tortuga tiene 
+    un color, cuya intensidad aumenta con el paso del tiempo. Las estrellas marcan las posiciones de los refugios donde pasaron la noche.
     Se descartaron las posiciones duplicadas entre dispositivos (Sección~\ref{I:filtrado}).}
     \label{fig:GPS}
 \end{figure}
@@ -61,7 +68,6 @@ Para cuantificar el espacio que abarca cada individuo, calculamos el radio de gi
 \begin{equation}
     R_g = \sqrt{\frac{1}{N}\sum_{i=1}^{N} \left|\vec{r}_i - \vec{r}_{\rm cm}\right|^2},
 \end{equation}
-
 donde $\vec{r}_{\rm cm}$ es el centro de masa de las $N$ posiciones del mes. Optamos por una escala mensual y no por época porque el radio de giro 
 es muy sensible a desplazamientos largos aislados, como el traslado hacia el refugio de invierno o desde él. 
 Consideramos el año completo comprendido entre febrero de 2022 y enero de 2023. El resultado se muestra en la Figura~\ref{fig:rog_mes}.
@@ -78,8 +84,8 @@ En los meses de reproducción, el radio de giro promedio supera los $150\,\mathr
 $18\,\mathrm{m}$. En esos meses, la mayoría de las tortugas recorre por debajo de unos $10\,\mathrm{m}$, del orden del error del GPS
 (Sección~\ref{I:ruido_noche}), y el promedio sube debido a uno o dos individuos que se desplazan. Abril y octubre aparecen como meses de transición,
 dominados por desplazamientos largos de algunos individuos. Este efecto se ve al calcular el radio de giro sobre toda la época (media $\pm$ desvío
-estándar entre tortugas): el de la brumación completa, de abril a octubre, es de $102 \pm 77\,\mathrm{m}$, más del doble que si se restringe a los
-meses de mayo a septiembre ($44 \pm 24\,\mathrm{m}$). Como referencia, en la puesta de huevos es de $144 \pm 72\,\mathrm{m}$ y en la reproducción,
+estándar entre tortugas): el de la brumación completa, de abril a octubre, es de $102 \pm 77\,\mathrm{m}$, más del doble que si se excluyen los
+meses de transición, abril y octubre ($44 \pm 24\,\mathrm{m}$ entre mayo y septiembre). Como referencia, en la puesta de huevos es de $144 \pm 72\,\mathrm{m}$ y en la reproducción,
 de $199 \pm 104\,\mathrm{m}$.
 
 
@@ -87,7 +93,7 @@ de $199 \pm 104\,\mathrm{m}$.
 
 \section{Estacionalidad de los tipos de caminata}\label{IV:Caminatas_ev}
 
-Previamente, en el Capítulo~\ref{Capitulo_SandG} definimos tres tipos de caminata: Reposo, Exploración y retorno, y Cambio de refugio. Ahora, 
+Previamente, en el Capítulo~\ref{Capitulo_Caminata} definimos tres tipos de caminata: Reposo, Exploración y retorno, y Cambio de refugio. Ahora, 
 una característica de los reptiles es que su actividad varía a lo largo del año, especialmente durante los días fríos de 
 invierno cuando su actividad se reduce entrando en brumación, símil a la hibernación de los mamíferos. Por ello, es de esperar que en esta 
 etapa del año predomine el tipo de caminata de reposo, mientras que la frecuencia de este comportamiento debiera disminuir con el incremento 
@@ -158,7 +164,6 @@ Otra forma de observar la variación estacional es a través del uso de los refu
 \begin{equation}
     R = 1 - \frac{S}{N},
 \end{equation}
-
 donde $S$ es la cantidad de refugios distintos y $N$ la cantidad de noches con refugio asignado en la época. Una noche en el mismo refugio que la 
 anterior cuenta como revisita, por lo que $R$ incluye tanto las estadías largas en un refugio como los regresos a refugios ya conocidos. Su 
 complemento, $S/N$, es la cantidad de refugios distintos por noche. Los resultados se muestran en la Figura~\ref{fig:tasa_revisita}.
@@ -214,11 +219,9 @@ pasó la noche y contamos las noches consecutivas en el mismo refugio como una s
 refugio observado y, después de $n$ visitas, la tortuga hizo $n-1$ \emph{saltos}, es decir, cambios de refugio. El tiempo
 de espera entre saltos es el tiempo que permanece en un refugio antes de cambiar a otro. En el modelo de Song et al.
 ~\cite{song2010modeling}, $S$ crece como $S \sim t^{\mu}$, con
-
 \begin{equation}
     \mu = \frac{\beta}{1+\gamma},
 \end{equation}
-
 donde $\beta$ es el exponente de la distribución de tiempos de espera entre saltos, $P(\Delta t) \sim \Delta t^{-1-\beta}$. Al contar el tiempo en 
 eventos, el tiempo entre dos eventos es siempre uno, lo que equivale a $\beta = 1$, y la predicción queda $\mu = 1/(1+\gamma) = 0.81(1)$ con el 
 $\gamma$ medido. En la Figura~\ref{fig:mu} mostramos $\langle S(n) \rangle$, promediado sobre las seis tortugas hasta $n = 64$, el número de eventos 
@@ -236,8 +239,8 @@ El ajuste da $\mu = 0.82(2)$, que no difiere significativamente con el valor de 
 sea menor que uno indica que los refugios nuevos aparecen cada vez más espaciados. Para el caso de los 
 seres humanos, medido en función del tiempo transcurrido y no del número de eventos, el valor reportado 
 es $\mu = 0.60(2)$~\cite{song2010modeling}. Estos resultados podrían sugerir que existe un mecanismo cognitivo 
-similar tanto en humanos como en tortugas para realizar los movimientos. Del ser este el caso, las 
-heterogeneidades del terreno por ejemplo, dejarían de ser un relevantes a la hora de determinar las 
+similar tanto en humanos como en tortugas para realizar los movimientos. De ser este el caso, las 
+heterogeneidades del terreno por ejemplo, dejarían de ser relevantes a la hora de determinar las 
 trayectorias de los individuos.
 
 %%% Local Variables: 

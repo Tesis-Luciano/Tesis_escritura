@@ -19,7 +19,7 @@ desplazamiento cuadrático medio diario, MSD.
 \section*{Modelo refinado}
 
 Tras el fallo del modelo anterior se propuso un modelo refinado que incorpora: el error del GPS (Sección~\ref{II:error_construccion}), 
-la hora del día en la cual el individuo comenzaba a caminar (Sección~\ref{II:hr_comienzo}), y un variabilidad de la velocidad entre días
+la hora del día en la cual el individuo comenzaba a caminar (Sección~\ref{II:hr_comienzo}), y una variabilidad de la velocidad entre días
 (Sección~\ref{II:Var_vel}). Estas incorporaciones surgen de la caracterización de las mediciones de GPS para mejorar la replicabilidad 
 de las métricas. Con estas incorporaciones, el modelo reproduce la P(d) y el MSD diario, al igual que es capaz de generar trayectorias 
 que se asemejan a las observadas en los datos. 
@@ -31,13 +31,13 @@ bien marcadas, las cuales se clasificaron en: reposo, exploración y retorno, y 
 La clase reposo se caracteriza por trayectorias que no superan los $10\,\mathrm{m}$, zona donde predomina el ruido de GPS.
 La clase de exploración y retorno se alejan del refugio a más de esa distancia y luego regresan. Finalmente, la clase de
 cambio de refugio se alejan del mismo para no regresar. Con estas descripciones se clasificaron las trayectorias diarias 
-de los datos, obteniendo un $\%$ de reposo, un $\%$ de exploración y retorno, y un $\%$ de cambio de refugio. Repitiendo
+de los datos, obteniendo un $22.6\%$ de reposo, un $32.7\%$ de exploración y retorno, y un $44.7\%$ de cambio de refugio. Repitiendo
 el análisis sobre las trayectorias simuladas, se encontró que el modelo refinado presentaba un mayor porcentaje de cambio de refugio
 a costa de los otros dos tipos de caminata, impidiendo así replicar la proporción empírica.
 
 \section*{Un modelo compuesto por submodelos}
 
-Se propuso el armado de tres submodelos~\ref{Capitulo_Caminata}, en donde cada uno
+Se propuso el armado de tres submodelos (Capítulo~\ref{Capitulo_Caminata}), en donde cada uno
 replique el comportamiento de cada tipo de caminata. El submodelo de reposo solo incorpora el error del GPS con el individuo quieto 
 en una posición, el de cambio de refugio utiliza el modelo refinado, y el de exploración y retorno utiliza el modelo refinado con
 la incorporación de memoria. Cada uno de estos modelos se ajustó a los datos propios de su categoría, logrando replicar cada una 
@@ -51,7 +51,7 @@ los cuales no pueden ser descriptos por un modelo único.
 En el modelo compuesto, se tuvieron en cuenta los porcentajes de aparición de cada tipo de caminata durante todo el año. Sin embargo,
 en el Capítulo~\ref{Capitulo_Anual} se observó que la proporción de cada tipo de caminata varía a lo largo del año, siendo el cambio de refugio
 el comportamiento predominante durante la época de reproducción, mientras que el reposo es el comportamiento predominante durante la 
-época de brumación profunda (mayo a septiembre). La aclaración de brumación profunda es importante ya que en abril y octubre, los 
+época de brumación profunda (mayo a agosto). La aclaración de brumación profunda es importante ya que en abril y octubre, los 
 individuos entran y salen de la brumación a diferentes tiempos. Además de la variación estacional de los tipos de caminata, 
 se observó que la hora de salida del refugio varía a lo largo del año, siendo más temprano durante la época de reproducción y 
 más tarde durante la época de brumación tanto para caminatas de cambio de refugio, como para las de exploración y retorno.

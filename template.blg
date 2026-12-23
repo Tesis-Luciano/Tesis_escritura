@@ -25,44 +25,44 @@ A level-1 auxiliary file: apend3.aux
 Reallocating 'name_of_file' (item size: 1) to 11 items.
 A level-1 auxiliary file: apend4.aux
 Database file #1: mibib.bib
-You've used 20 entries,
+You've used 21 entries,
             2634 wiz_defined-function locations,
-            1163 strings with 13504 characters,
-and the built_in function-call counts, 7200 in all, are:
-= -- 505
-> -- 244
-< -- 0
-+ -- 122
-- -- 61
-* -- 384
-:= -- 823
-add.period$ -- 65
-call.type$ -- 20
-change.case$ -- 25
-chr.to.int$ -- 0
-cite$ -- 20
-duplicate$ -- 702
-empty$ -- 690
-format.name$ -- 75
-if$ -- 1543
+            1168 strings with 13667 characters,
+and the built_in function-call counts, 7476 in all, are:
+= -- 525
+> -- 249
+< -- 1
++ -- 124
+- -- 62
+* -- 393
+:= -- 855
+add.period$ -- 69
+call.type$ -- 21
+change.case$ -- 27
+chr.to.int$ -- 3
+cite$ -- 21
+duplicate$ -- 727
+empty$ -- 725
+format.name$ -- 76
+if$ -- 1612
 int.to.chr$ -- 0
-int.to.str$ -- 20
-missing$ -- 204
-newline$ -- 110
-num.names$ -- 20
-pop$ -- 306
+int.to.str$ -- 21
+missing$ -- 212
+newline$ -- 115
+num.names$ -- 21
+pop$ -- 322
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 131
+skip$ -- 136
 stack$ -- 0
-substring$ -- 335
-swap$ -- 495
+substring$ -- 337
+swap$ -- 509
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 43
-width$ -- 22
-write$ -- 234
+while$ -- 45
+width$ -- 23
+write$ -- 244

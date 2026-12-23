@@ -190,12 +190,10 @@ distribuye como una $\chi^2_\nu$, es decir, como la suma de los cuadrados de $\n
 cero y varianza uno. Esta es una distribución positiva, con media $\nu$, que para $\nu=2$ se reduce a una exponencial, y que permite 
 que haya muchos pares con precisión alta y unos pocos con precisión muy baja. Con esta elección, la mezcla resulta exactamente una 
 distribución t de Student con $\nu$ grados de libertad \cite{lange1989}. Explícitamente,
-
 \begin{equation}
     \boldsymbol{\epsilon}=\frac{s\,\mathbf{z}}{\sqrt{w/\nu}}, \qquad \mathbf{z}\sim\mathcal{N}(0,I_2), \qquad w\sim\chi^2_\nu ,
     \label{eq:error_t}
 \end{equation}
-
 es decir, una gaussiana de varianza $\sigma_w^2=\nu s^2/w$ cuando se fija $w$, donde $\nu$ y $s$ describen la diferencia 
 y $d=|\boldsymbol{\epsilon}|$ es su módulo. Cabe aclarar que la forma $\chi^2_\nu$ es un supuesto de modelado y no algo que 
 medimos directamente, dado que no conocemos la distribución real de la escala de cada par, y lo que respalda el supuesto es que la t 
@@ -203,12 +201,10 @@ de Student con $\nu\approx2$ describe los datos. Se supone además que $x$ e $y$
 mala lo es en ambas coordenadas; de hecho, los tamaños de $|\Delta x|$ y $|\Delta y|$ están correlacionados 
 (coeficiente de correlación de $0.47$), cosa que no ocurriría con dos t independientes. Bajo este supuesto, la distribución de 
 la distancia $d=\sqrt{\Delta x^2+\Delta y^2}$ es
-
 \begin{equation}
     p(d)=\frac{d}{s^2}\left(1+\frac{d^2}{\nu s^2}\right)^{-(\nu/2+1)},
     \label{eq:distancia_t}
 \end{equation}
-
 cuya cola decae como $p(d)\sim d^{-(\nu+1)}$. Con $\nu\approx2$ la varianza es formalmente finita pero enorme ($\nu s^2/(\nu-2)\approx30\,s^2$) y queda dominada 
 por unos pocos valores extremos, por lo que el error queda descrito por $\nu$ y $s$.
 
@@ -255,12 +251,19 @@ en cada punto: en ambos conjuntos, la diferencia es mayor entre 90 y 240 minutos
 Con respecto al origen de estas escalas, el error de posición del GPS suele describirse como una suma de procesos con distintos tiempos de correlación, 
 por ejemplo procesos de Gauss--Markov de primer orden, y en series largas de estaciones fijas el error de las coordenadas tiene un espectro de ley de potencias \cite{mao1999}. 
 Una hipótesis es que la parte rápida se deba al multicamino, es decir, a reflexiones de la señal en el suelo, en la cueva o en la vegetación que cambian a medida 
-que se mueven los satélites, y que la parte lenta se deba a cambios en la geometría de los satélites visibles y en los retardos atmosféricos. 
+que se mueven los satélites, y que la parte lenta se deba a cambios en la geometría de los satélites visibles y en el retardo que sufre la señal al atravesar
+la ionósfera y la tropósfera. Este retardo varía a lo largo del día, y los receptores de una sola frecuencia, como el utilizado, lo corrigen
+solo en parte~\cite{novatel2015}. 
 
 Una referencia posible para estimar errores independientes son las posiciones separadas 24 horas (noches consecutivas en el mismo refugio y a la misma hora). 
 Sin embargo, estas difieren en $2.23\,\mathrm{m}$, menos que el segundo nivel, y también menos que los pares separados $24$ horas $\pm\,30$ a $120$ minutos ($2.4$ a $2.6\,\mathrm{m}$). 
 Esto es compatible con que la geometría de los satélites se repite aproximadamente cada $23$ h $56$ min, de modo que a la misma hora de noches consecutivas parte del error se repetiría \cite{choi2004}. 
 Por esta razón no usamos esa referencia como nivel de errores independientes.
+
+Todo este análisis supone que la tortuga no se mueve durante las noches ni durante la brumación profunda. Si se desplazara
+levemente dentro del refugio, ese movimiento se sumaría a las diferencias de posición, por lo que los valores obtenidos son una
+cota superior del error del dispositivo. Este efecto debería ser chico: el segundo nivel de las noches ($2.7\,\mathrm{m}$) no es
+mayor que el de la brumación profunda ($2.9\,\mathrm{m}$), cuando la tortuga está enterrada y prácticamente inmóvil.
 
 En resumen, el error del GPS queda descrito por tres elementos: la distribución t de Student de la diferencia a 15 minutos (sección anterior), una componente correlacionada 
 con una memoria de unos 30 minutos y una componente lenta que suma unos $1.3\,\mathrm{m}$ por eje en una a dos horas. En términos de una sola posición, como los
@@ -321,11 +324,9 @@ La selección de una cota inferior de 1 metro para el análisis se debe al error
 $\approx 0.21\,\text{m}$ para la latitud  y de $\approx 0.32\,\text{m}$ para la longitud.
 Se contabilizó del total de datos cuántas caían dentro de cada una de estas cajas ($h_j$) y se las normalizó por el ancho de las mismas ($W_j$) y el número total de datos ($N$), 
 según se muestra en la ecuación a continuación:
-
 \begin{equation*}
     P(d_j) = \frac{h_j}{N \, W_j}
 \end{equation*}
-
 Se excluyeron los pasos de exactamente $0\,\text{m}$ (coordenadas repetidas por el registrador, menos del $1 \%$ de los pasos). 
 $N$ es el número total de pasos, incluidos los de menos de $1\,\text{m}$, cuya fracción $P(d<1\,\text{m})$ se informa aparte.
 
@@ -342,17 +343,14 @@ posiciones supondría intervalos
 de $15\,\text{min}$ y aumentaría el MSD a $\tau$ cortos.
 
 Para el bin $b$, el MSD del día $i$ es el promedio de los desplazamientos cuadráticos de los $n_{ib}$ pares que caen en él:
-
 \begin{equation*}
     \mathrm{MSD}_i(\tau_b) = \frac{1}{n_{ib}} \sum_{(j,k)\in b} \left| \vec{r}_k - \vec{r}_j \right|^2 .
 \end{equation*}
 
 Solo se retuvo un valor por día si el bin contenía al menos 8 pares. El MSD de cada bin se calculó como el promedio entre los $K_b$ días válidos,
-
 \begin{equation*}
     \mathrm{MSD}(\tau_b) = \frac{1}{K_b} \sum_{i=1}^{K_b} \mathrm{MSD}_i(\tau_b),
 \end{equation*}
-
 y adicionalmente, se descartaron aquellos datos que aparecieron en menos de 20 días.
 
 \subsection*{Errores}
@@ -363,7 +361,6 @@ para la $P(d)$ el error estándar se estimó por días con un estimador de razó
 \begin{equation*}
     \mathrm{EE}(P_j) = \frac{1}{W_j \sum_i n_i}\sqrt{\frac{K}{K-1}\sum_{i=1}^{K}\left(h_{ij} - p_j\, n_i\right)^2}, \qquad p_j = \frac{\sum_i h_{ij}}{\sum_i n_i},
 \end{equation*}
-
 donde $h_{ij}$ son los pasos del día $i$ en el bin $j$, $n_i$ los pasos de ese día y $K$ el número de días. En las figuras se mostrarán las bandas de $\pm 2$ errores 
 estándar ($\sim 95 \%$).
 
