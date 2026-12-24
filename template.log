@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.22)  22 DEC 2026 16:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.9.22)  23 DEC 2026 23:41
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -618,13 +618,13 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 27.
 LaTeX Info: Redefining \% on input line 27.
  [10]
-LaTeX Info: Redefining \. on input line 40.
-LaTeX Info: Redefining \% on input line 40.
+LaTeX Info: Redefining \. on input line 37.
+LaTeX Info: Redefining \% on input line 37.
  [11]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 47.
-LaTeX Info: Redefining \% on input line 47.
+LaTeX Info: Redefining \. on input line 46.
+LaTeX Info: Redefining \% on input line 46.
  [12])
 \tf@lof=\write5
 \openout5 = `template.lof'.
@@ -673,11 +673,6 @@ LaTeX Info: Redefining \% on input line 38.
  (cap1.tex
 Cap\'{\i }tulo 1.
 
-Overfull \hbox (7.14047pt too wide) in paragraph at lines 20--20
-[]\T1/lmr/bx/n/17.28 La tor-tu-ga te-rres-tre ar-gen-ti-na: \T1/lmr/bx/it/17.28 Che-lo-noi-dis chi-
- []
-
-
 Underfull \vbox (badness 4242) has occurred while \output is active []
 
  [1
@@ -688,7 +683,7 @@ Underfull \vbox (badness 4242) has occurred while \output is active []
 
 
 ]
-<figs/mapa.png, id=590, 360.59718pt x 413.29407pt>
+<figs/mapa.png, id=594, 360.59718pt x 413.29407pt>
 File: figs/mapa.png Graphic file (type png)
 <use figs/mapa.png>
 Package pdftex.def Info: figs/mapa.png  used on input line 31.
@@ -696,17 +691,17 @@ Package pdftex.def Info: figs/mapa.png  used on input line 31.
 LaTeX Info: Redefining \. on input line 41.
 LaTeX Info: Redefining \% on input line 41.
  [2 <./figs/mapa.png>]
-<figs/dispositivo_navegacion.png, id=606, 348.55219pt x 227.34938pt>
+<figs/dispositivo_navegacion.png, id=610, 348.55219pt x 227.34938pt>
 File: figs/dispositivo_navegacion.png Graphic file (type png)
 <use figs/dispositivo_navegacion.png>
 Package pdftex.def Info: figs/dispositivo_navegacion.png  used on input line 63.
 (pdftex.def)             Requested size: 308.71104pt x 201.37244pt.
-<figs/distribucion_actividad_T405.png, id=609, 570.2103pt x 426.393pt>
+<figs/distribucion_actividad_T405.png, id=613, 570.2103pt x 426.393pt>
 File: figs/distribucion_actividad_T405.png Graphic file (type png)
 <use figs/distribucion_actividad_T405.png>
 Package pdftex.def Info: figs/distribucion_actividad_T405.png  used on input line 79.
 (pdftex.def)             Requested size: 198.45662pt x 148.40048pt.
-<figs/distribucion_quietud_T405.png, id=610, 570.2103pt x 426.393pt>
+<figs/distribucion_quietud_T405.png, id=614, 570.2103pt x 426.393pt>
 File: figs/distribucion_quietud_T405.png Graphic file (type png)
 <use figs/distribucion_quietud_T405.png>
 Package pdftex.def Info: figs/distribucion_quietud_T405.png  used on input line 80.
@@ -717,7 +712,7 @@ LaTeX Info: Redefining \% on input line 83.
 LaTeX Info: Redefining \. on input line 96.
 LaTeX Info: Redefining \% on input line 96.
  [4 <./figs/dispositivo_navegacion.png> <./figs/distribucion_actividad_T405.png> <./figs/distribucion_quietud_T405.png>]
-<figs/IgotU.png, id=629, 501.875pt x 440.64626pt>
+<figs/IgotU.png, id=633, 501.875pt x 440.64626pt>
 File: figs/IgotU.png Graphic file (type png)
 <use figs/IgotU.png>
 Package pdftex.def Info: figs/IgotU.png  used on input line 99.
@@ -728,50 +723,49 @@ LaTeX Info: Redefining \% on input line 144.
 LaTeX Info: Redefining \. on input line 164.
 LaTeX Info: Redefining \% on input line 164.
  [6]
-<figs/Ruido noche.png, id=651, 860.013pt x 303.534pt>
+<figs/Ruido noche.png, id=655, 860.013pt x 303.534pt>
 File: figs/Ruido noche.png Graphic file (type png)
 <use figs/Ruido noche.png>
 Package pdftex.def Info: figs/Ruido noche.png  used on input line 167.
 (pdftex.def)             Requested size: 441.01772pt x 155.65248pt.
-LaTeX Info: Redefining \. on input line 193.
-LaTeX Info: Redefining \% on input line 193.
+LaTeX Info: Redefining \. on input line 196.
+LaTeX Info: Redefining \% on input line 196.
  [7 <./figs/Ruido noche.png>]
-LaTeX Info: Redefining \. on input line 223.
-LaTeX Info: Redefining \% on input line 223.
+LaTeX Info: Redefining \. on input line 225.
+LaTeX Info: Redefining \% on input line 225.
  [8{C:/Program Files/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
-<figs/memoria_error_GPS_es.png, id=675, 1957.3125pt x 1229.59375pt>
+<figs/memoria_error_GPS_es.png, id=679, 1957.3125pt x 1229.59375pt>
 File: figs/memoria_error_GPS_es.png Graphic file (type png)
 <use figs/memoria_error_GPS_es.png>
-Package pdftex.def Info: figs/memoria_error_GPS_es.png  used on input line 233.
+Package pdftex.def Info: figs/memoria_error_GPS_es.png  used on input line 236.
 (pdftex.def)             Requested size: 352.8155pt x 221.63628pt.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 236.
+(Font)              <10> on input line 239.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 236.
+(Font)              <7> on input line 239.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 236.
-LaTeX Info: Redefining \. on input line 250.
-LaTeX Info: Redefining \% on input line 250.
+(Font)              <5> on input line 239.
+LaTeX Info: Redefining \. on input line 247.
+LaTeX Info: Redefining \% on input line 247.
  [9 <./figs/memoria_error_GPS_es.png (PNG copy)>]
-LaTeX Info: Redefining \. on input line 283.
-LaTeX Info: Redefining \% on input line 283.
+LaTeX Info: Redefining \. on input line 275.
+LaTeX Info: Redefining \% on input line 275.
  [10]
-<figs/burrow_criteria_es.png, id=695, 750.6444pt x 486.8589pt>
+<figs/burrow_criteria_es.png, id=699, 750.6444pt x 486.8589pt>
 File: figs/burrow_criteria_es.png Graphic file (type png)
 <use figs/burrow_criteria_es.png>
-Package pdftex.def Info: figs/burrow_criteria_es.png  used on input line 300.
+Package pdftex.def Info: figs/burrow_criteria_es.png  used on input line 303.
 (pdftex.def)             Requested size: 441.01772pt x 286.04079pt.
-
+LaTeX Info: Redefining \. on input line 312.
+LaTeX Info: Redefining \% on input line 312.
+ [11]
+LaTeX Info: Redefining \. on input line 330.
+LaTeX Info: Redefining \% on input line 330.
+ [12 <./figs/burrow_criteria_es.png>]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 315.
-LaTeX Info: Redefining \% on input line 315.
- [11]
-LaTeX Info: Redefining \. on input line 327.
-LaTeX Info: Redefining \% on input line 327.
- [12 <./figs/burrow_criteria_es.png>]
-LaTeX Info: Redefining \. on input line 361.
-LaTeX Info: Redefining \% on input line 361.
+LaTeX Info: Redefining \. on input line 363.
+LaTeX Info: Redefining \% on input line 363.
  [13])
 LaTeX Info: Redefining \. on input line 78.
 LaTeX Info: Redefining \% on input line 78.
@@ -786,94 +780,95 @@ Cap\'{\i }tulo 2.
 
 
 ]
-<figs/Correlated_Random_Walk.png, id=736, 201.8742pt x 206.2104pt>
+<figs/Correlated_Random_Walk.png, id=741, 201.8742pt x 206.2104pt>
 File: figs/Correlated_Random_Walk.png Graphic file (type png)
 <use figs/Correlated_Random_Walk.png>
 Package pdftex.def Info: figs/Correlated_Random_Walk.png  used on input line 45.
 (pdftex.def)             Requested size: 132.30666pt x 135.15532pt.
-LaTeX Info: Redefining \. on input line 53.
-LaTeX Info: Redefining \% on input line 53.
- [16 <./figs/Correlated_Random_Walk.png>]
-<figs/Exponents.png, id=747, 553.5882pt x 368.0952pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 50.
+LaTeX Info: Redefining \% on input line 50.
+ [16]
+LaTeX Info: Redefining \. on input line 77.
+LaTeX Info: Redefining \% on input line 77.
+ [17 <./figs/Correlated_Random_Walk.png>]
+<figs/Exponents.png, id=758, 553.5882pt x 368.0952pt>
 File: figs/Exponents.png Graphic file (type png)
 <use figs/Exponents.png>
 Package pdftex.def Info: figs/Exponents.png  used on input line 80.
 (pdftex.def)             Requested size: 352.8155pt x 234.60281pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 87.
-LaTeX Info: Redefining \% on input line 87.
- [17]
-<figs/Resultados_Modelo_Base.png, id=756, 2609.75pt x 1043.9pt>
+<figs/Resultados_Modelo_Base.png, id=760, 2609.75pt x 1043.9pt>
 File: figs/Resultados_Modelo_Base.png Graphic file (type png)
 <use figs/Resultados_Modelo_Base.png>
 Package pdftex.def Info: figs/Resultados_Modelo_Base.png  used on input line 97.
 (pdftex.def)             Requested size: 441.01772pt x 176.39343pt.
-LaTeX Info: Redefining \. on input line 105.
-LaTeX Info: Redefining \% on input line 105.
- [18 <./figs/Exponents.png> <./figs/Resultados_Modelo_Base.png>]
-LaTeX Info: Redefining \. on input line 138.
-LaTeX Info: Redefining \% on input line 138.
- [19]
-<figs/GPS_error_drift.png, id=779, 614.295pt x 383.031pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 102.
+LaTeX Info: Redefining \% on input line 102.
+ [18 <./figs/Exponents.png>]
+Underfull \vbox (badness 2564) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 126.
+LaTeX Info: Redefining \% on input line 126.
+ [19 <./figs/Resultados_Modelo_Base.png>]
+LaTeX Info: Redefining \. on input line 164.
+LaTeX Info: Redefining \% on input line 164.
+ [20]
+<figs/GPS_error_drift.png, id=793, 614.295pt x 383.031pt>
 File: figs/GPS_error_drift.png Graphic file (type png)
 <use figs/GPS_error_drift.png>
 Package pdftex.def Info: figs/GPS_error_drift.png  used on input line 178.
 (pdftex.def)             Requested size: 352.8155pt x 219.98979pt.
-LaTeX Info: Redefining \. on input line 183.
-LaTeX Info: Redefining \% on input line 183.
- [20]
-<figs/Modelo_err_aw_emp.png, id=795, 2609.75pt x 1043.9pt>
+LaTeX Info: Redefining \. on input line 205.
+LaTeX Info: Redefining \% on input line 205.
+ [21 <./figs/GPS_error_drift.png>]
+<figs/Modelo_err_aw_emp.png, id=805, 2609.75pt x 1043.9pt>
 File: figs/Modelo_err_aw_emp.png Graphic file (type png)
 <use figs/Modelo_err_aw_emp.png>
 Package pdftex.def Info: figs/Modelo_err_aw_emp.png  used on input line 216.
 (pdftex.def)             Requested size: 441.01772pt x 176.39343pt.
-LaTeX Info: Redefining \. on input line 222.
-LaTeX Info: Redefining \% on input line 222.
- [21 <./figs/GPS_error_drift.png>]
-LaTeX Info: Redefining \. on input line 243.
-LaTeX Info: Redefining \% on input line 243.
+LaTeX Info: Redefining \. on input line 229.
+LaTeX Info: Redefining \% on input line 229.
  [22 <./figs/Modelo_err_aw_emp.png>]
-<figs/Motivación hora de salida.png, id=808, 2609.75pt x 963.6pt>
+<figs/Motivación hora de salida.png, id=813, 2609.75pt x 963.6pt>
 File: figs/Motivación hora de salida.png Graphic file (type png)
 <use figs/Motivación hora de salida.png>
 Package pdftex.def Info: figs/Motivación hora de salida.png  used on input line 246.
 (pdftex.def)             Requested size: 441.01772pt x 162.8247pt.
-LaTeX Info: Redefining \. on input line 273.
-LaTeX Info: Redefining \% on input line 273.
+LaTeX Info: Redefining \. on input line 260.
+LaTeX Info: Redefining \% on input line 260.
  [23 <./figs/Motivación hora de salida.png>]
-<figs/Resultados_Modelo_Salida.png, id=818, 831.105pt x 664.884pt>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 300.
+LaTeX Info: Redefining \% on input line 300.
+ [24]
+<figs/Resultados_Modelo_Salida.png, id=829, 831.105pt x 664.884pt>
 File: figs/Resultados_Modelo_Salida.png Graphic file (type png)
 <use figs/Resultados_Modelo_Salida.png>
 Package pdftex.def Info: figs/Resultados_Modelo_Salida.png  used on input line 303.
 (pdftex.def)             Requested size: 374.86774pt x 299.89507pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 308.
-LaTeX Info: Redefining \% on input line 308.
- [24]
-LaTeX Info: Redefining \. on input line 325.
-LaTeX Info: Redefining \% on input line 325.
+LaTeX Info: Redefining \. on input line 317.
+LaTeX Info: Redefining \% on input line 317.
  [25 <./figs/Resultados_Modelo_Salida.png>]
-<figs/Resultados_Modelo_SoloVelVar.png, id=833, 2609.75pt x 1124.2pt>
+<figs/Resultados_Modelo_SoloVelVar.png, id=837, 2609.75pt x 1124.2pt>
 File: figs/Resultados_Modelo_SoloVelVar.png Graphic file (type png)
 <use figs/Resultados_Modelo_SoloVelVar.png>
 Package pdftex.def Info: figs/Resultados_Modelo_SoloVelVar.png  used on input line 335.
 (pdftex.def)             Requested size: 441.01772pt x 189.96216pt.
-<figs/Resultados_Modelo_VelVar.png, id=835, 831.105pt x 664.884pt>
+<figs/Resultados_Modelo_VelVar.png, id=839, 831.105pt x 664.884pt>
 File: figs/Resultados_Modelo_VelVar.png Graphic file (type png)
 <use figs/Resultados_Modelo_VelVar.png>
 Package pdftex.def Info: figs/Resultados_Modelo_VelVar.png  used on input line 346.
 (pdftex.def)             Requested size: 352.8155pt x 282.25238pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 LaTeX Info: Redefining \. on input line 351.
 LaTeX Info: Redefining \% on input line 351.
  [26 <./figs/Resultados_Modelo_SoloVelVar.png>]
-<figs/hora_salida_sigmoide_adelantada.png, id=842, 2609.75pt x 1003.75pt>
+<figs/hora_salida_sigmoide_adelantada.png, id=847, 2609.75pt x 1003.75pt>
 File: figs/hora_salida_sigmoide_adelantada.png Graphic file (type png)
 <use figs/hora_salida_sigmoide_adelantada.png>
 Package pdftex.def Info: figs/hora_salida_sigmoide_adelantada.png  used on input line 364.
@@ -884,7 +879,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 369.
 LaTeX Info: Redefining \% on input line 369.
  [27 <./figs/Resultados_Modelo_VelVar.png>]
-<figs/Ejemplo de trayectorias comparación con modelo.png, id=851, 809.424pt x 505.89pt>
+<figs/Ejemplo de trayectorias comparación con modelo.png, id=856, 809.424pt x 505.89pt>
 File: figs/Ejemplo de trayectorias comparación con modelo.png Graphic file (type png)
 <use figs/Ejemplo de trayectorias comparación con modelo.png>
 Package pdftex.def Info: figs/Ejemplo de trayectorias comparación con modelo.png  used on input line 376.
@@ -897,7 +892,7 @@ LaTeX Info: Redefining \% on input line 79.
 
  (cap3.tex
 Cap\'{\i }tulo 3.
-<figs/Ejemplo de trayectorias.png, id=862, 700.362pt x 678.024pt>
+<figs/Ejemplo de trayectorias.png, id=867, 700.362pt x 678.024pt>
 File: figs/Ejemplo de trayectorias.png Graphic file (type png)
 <use figs/Ejemplo de trayectorias.png>
 Package pdftex.def Info: figs/Ejemplo de trayectorias.png  used on input line 19.
@@ -916,7 +911,7 @@ Underfull \vbox (badness 1132) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 36.
 LaTeX Info: Redefining \% on input line 36.
  [30 <./figs/Ejemplo de trayectorias.png>]
-<figs/P(d) por trayectoria anual.png, id=886, 826.08624pt x 606.265pt>
+<figs/P(d) por trayectoria anual.png, id=891, 826.08624pt x 606.265pt>
 File: figs/P(d) por trayectoria anual.png Graphic file (type png)
 <use figs/P(d) por trayectoria anual.png>
 Package pdftex.def Info: figs/P(d) por trayectoria anual.png  used on input line 78.
@@ -924,120 +919,133 @@ Package pdftex.def Info: figs/P(d) por trayectoria anual.png  used on input line
 LaTeX Info: Redefining \. on input line 84.
 LaTeX Info: Redefining \% on input line 84.
  [31]
-<figs/MSD por tipo de trayectoria.png, id=892, 527.571pt x 375.804pt>
+<figs/MSD por tipo de trayectoria.png, id=897, 527.571pt x 375.804pt>
 File: figs/MSD por tipo de trayectoria.png Graphic file (type png)
 <use figs/MSD por tipo de trayectoria.png>
 Package pdftex.def Info: figs/MSD por tipo de trayectoria.png  used on input line 93.
 (pdftex.def)             Requested size: 308.71104pt x 219.90466pt.
-LaTeX Info: Redefining \. on input line 106.
-LaTeX Info: Redefining \% on input line 106.
- [32 <./figs/P(d) por trayectoria anual.png> <./figs/MSD por tipo de trayectoria.png>]
-<figs/ejemplos_reposo_vs_datos.png, id=902, 626.19829pt x 440.42188pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 97.
+LaTeX Info: Redefining \% on input line 97.
+ [32 <./figs/P(d) por trayectoria anual.png>]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 119.
+LaTeX Info: Redefining \% on input line 119.
+ [33 <./figs/MSD por tipo de trayectoria.png>]
+<figs/ejemplos_reposo_vs_datos.png, id=913, 626.19829pt x 440.42188pt>
 File: figs/ejemplos_reposo_vs_datos.png Graphic file (type png)
 <use figs/ejemplos_reposo_vs_datos.png>
 Package pdftex.def Info: figs/ejemplos_reposo_vs_datos.png  used on input line 129.
 (pdftex.def)             Requested size: 441.01772pt x 310.18161pt.
-
-Underfull \vbox (badness 4181) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 135.
-LaTeX Info: Redefining \% on input line 135.
- [33]
-<figs/Chequeo metricas de reposo.png, id=908, 630.55576pt x 524.31885pt>
+LaTeX Info: Redefining \. on input line 139.
+LaTeX Info: Redefining \% on input line 139.
+ [34 <./figs/ejemplos_reposo_vs_datos.png>]
+<figs/Chequeo metricas de reposo.png, id=920, 630.55576pt x 524.31885pt>
 File: figs/Chequeo metricas de reposo.png Graphic file (type png)
 <use figs/Chequeo metricas de reposo.png>
 Package pdftex.def Info: figs/Chequeo metricas de reposo.png  used on input line 143.
 (pdftex.def)             Requested size: 352.8155pt x 293.37653pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-LaTeX Info: Redefining \. on input line 148.
-LaTeX Info: Redefining \% on input line 148.
- [34 <./figs/ejemplos_reposo_vs_datos.png>]
-LaTeX Info: Redefining \. on input line 175.
-LaTeX Info: Redefining \% on input line 175.
+LaTeX Info: Redefining \. on input line 174.
+LaTeX Info: Redefining \% on input line 174.
  [35 <./figs/Chequeo metricas de reposo.png>]
-<figs/Chequeo metricas de cambio de refugio.png, id=925, 939.51pt x 375.804pt>
+<figs/Chequeo metricas de cambio de refugio.png, id=932, 939.51pt x 375.804pt>
 File: figs/Chequeo metricas de cambio de refugio.png Graphic file (type png)
 <use figs/Chequeo metricas de cambio de refugio.png>
 Package pdftex.def Info: figs/Chequeo metricas de cambio de refugio.png  used on input line 186.
 (pdftex.def)             Requested size: 441.01772pt x 176.40427pt.
-<figs/salida_cambio_de_refugio.png, id=928, 939.51pt x 346.896pt>
+LaTeX Info: Redefining \. on input line 198.
+LaTeX Info: Redefining \% on input line 198.
+ [36 <./figs/Chequeo metricas de cambio de refugio.png>]
+<figs/salida_cambio_de_refugio.png, id=940, 939.51pt x 346.896pt>
 File: figs/salida_cambio_de_refugio.png Graphic file (type png)
 <use figs/salida_cambio_de_refugio.png>
 Package pdftex.def Info: figs/salida_cambio_de_refugio.png  used on input line 201.
 (pdftex.def)             Requested size: 396.91324pt x 146.55281pt.
-LaTeX Info: Redefining \. on input line 205.
-LaTeX Info: Redefining \% on input line 205.
- [36 <./figs/Chequeo metricas de cambio de refugio.png>]
-<figs/Tiempo de exploración.png, id=935, 939.51pt x 346.896pt>
+<figs/Tiempo de exploración.png, id=942, 939.51pt x 346.896pt>
 File: figs/Tiempo de exploración.png Graphic file (type png)
 <use figs/Tiempo de exploración.png>
 Package pdftex.def Info: figs/Tiempo de exploración.png  used on input line 221.
 (pdftex.def)             Requested size: 396.91324pt x 146.55281pt.
-LaTeX Info: Redefining \. on input line 231.
-LaTeX Info: Redefining \% on input line 231.
- [37 <./figs/salida_cambio_de_refugio.png> <./figs/Tiempo de exploración.png>]
-<figs/Chequeo metricas de exploracion y retorno.png, id=943, 831.105pt x 664.884pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 225.
+LaTeX Info: Redefining \% on input line 225.
+ [37 <./figs/salida_cambio_de_refugio.png>]
+<figs/Chequeo metricas de exploracion y retorno.png, id=949, 831.105pt x 664.884pt>
 File: figs/Chequeo metricas de exploracion y retorno.png Graphic file (type png)
 <use figs/Chequeo metricas de exploracion y retorno.png>
 Package pdftex.def Info: figs/Chequeo metricas de exploracion y retorno.png  used on input line 237.
 (pdftex.def)             Requested size: 352.8155pt x 282.25238pt.
-<figs/salida_exploracion_y_retorno.png, id=945, 939.51pt x 346.896pt>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 242.
+LaTeX Info: Redefining \% on input line 242.
+ [38 <./figs/Tiempo de exploración.png>]
+<figs/salida_exploracion_y_retorno.png, id=956, 939.51pt x 346.896pt>
 File: figs/salida_exploracion_y_retorno.png Graphic file (type png)
 <use figs/salida_exploracion_y_retorno.png>
 Package pdftex.def Info: figs/salida_exploracion_y_retorno.png  used on input line 250.
 (pdftex.def)             Requested size: 441.01772pt x 162.8347pt.
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 5388) has occurred while \output is active []
 
-LaTeX Info: Redefining \. on input line 254.
-LaTeX Info: Redefining \% on input line 254.
- [38 <./figs/Chequeo metricas de exploracion y retorno.png>]
-LaTeX Info: Redefining \. on input line 289.
-LaTeX Info: Redefining \% on input line 289.
- [39 <./figs/salida_exploracion_y_retorno.png>]
-<figs/Resultado_semifinal.png, id=961, 2609.75pt x 2007.5pt>
+LaTeX Info: Redefining \. on input line 263.
+LaTeX Info: Redefining \% on input line 263.
+ [39 <./figs/Chequeo metricas de exploracion y retorno.png> <./figs/salida_exploracion_y_retorno.png>]
+<figs/Resultado_semifinal.png, id=968, 2609.75pt x 2007.5pt>
 File: figs/Resultado_semifinal.png Graphic file (type png)
 <use figs/Resultado_semifinal.png>
 Package pdftex.def Info: figs/Resultado_semifinal.png  used on input line 299.
 (pdftex.def)             Requested size: 441.01772pt x 339.21814pt.
-LaTeX Info: Redefining \. on input line 311.
-LaTeX Info: Redefining \% on input line 311.
- [40 <./figs/Resultado_semifinal.png>]
-<figs/Fraccion distancia max.png, id=970, 297.36093pt x 251.43938pt>
+
+Underfull \vbox (badness 2376) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 303.
+LaTeX Info: Redefining \% on input line 303.
+ [40]
+<figs/Fraccion distancia max.png, id=976, 297.36093pt x 251.43938pt>
 File: figs/Fraccion distancia max.png Graphic file (type png)
 <use figs/Fraccion distancia max.png>
 Package pdftex.def Info: figs/Fraccion distancia max.png  used on input line 314.
 (pdftex.def)             Requested size: 264.61331pt x 223.76114pt.
-)
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+LaTeX Info: Redefining \. on input line 320.
+LaTeX Info: Redefining \% on input line 320.
+ [41 <./figs/Resultado_semifinal.png>])
 LaTeX Info: Redefining \. on input line 80.
 LaTeX Info: Redefining \% on input line 80.
- [41 <./figs/Fraccion distancia max.png>]
+ [42 <./figs/Fraccion distancia max.png>]
 \openout2 = `cap4.aux'.
 
- (cap4.tex [42
+ (cap4.tex
+Cap\'{\i }tulo 4.
+
+Underfull \vbox (badness 1097) has occurred while \output is active []
+
+ [43
 
 
 
 
 ]
-Cap\'{\i }tulo 4.
-
-Underfull \vbox (badness 1097) has occurred while \output is active []
-
- [43]
-<figs/Reproduccion GPS.png, id=987, 378.6948pt x 573.1011pt>
+<figs/Reproduccion GPS.png, id=994, 378.6948pt x 573.1011pt>
 File: figs/Reproduccion GPS.png Graphic file (type png)
 <use figs/Reproduccion GPS.png>
 Package pdftex.def Info: figs/Reproduccion GPS.png  used on input line 33.
 (pdftex.def)             Requested size: 198.45662pt x 300.34041pt.
-<figs/Puesta de huevo GPS.png, id=988, 376.5267pt x 572.3784pt>
+<figs/Puesta de huevo GPS.png, id=995, 376.5267pt x 572.3784pt>
 File: figs/Puesta de huevo GPS.png Graphic file (type png)
 <use figs/Puesta de huevo GPS.png>
 Package pdftex.def Info: figs/Puesta de huevo GPS.png  used on input line 34.
 (pdftex.def)             Requested size: 198.45662pt x 301.69095pt.
-<figs/Brumacion GPS.png, id=989, 472.6458pt x 572.3784pt>
+<figs/Brumacion GPS.png, id=996, 472.6458pt x 572.3784pt>
 File: figs/Brumacion GPS.png Graphic file (type png)
 <use figs/Brumacion GPS.png>
 Package pdftex.def Info: figs/Brumacion GPS.png  used on input line 40.
@@ -1048,7 +1056,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 47.
 LaTeX Info: Redefining \% on input line 47.
  [44 <./figs/Reproduccion GPS.png> <./figs/Puesta de huevo GPS.png>]
-<figs/Satelite reproduccion.png, id=1000, 461.44395pt x 682.2288pt>
+<figs/Satelite reproduccion.png, id=1007, 461.44395pt x 682.2288pt>
 File: figs/Satelite reproduccion.png Graphic file (type png)
 <use figs/Satelite reproduccion.png>
 Package pdftex.def Info: figs/Satelite reproduccion.png  used on input line 58.
@@ -1059,7 +1067,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 64.
 LaTeX Info: Redefining \% on input line 64.
  [45 <./figs/Brumacion GPS.png>]
-<figs/Radio de giro mensual.png, id=1007, 1181.6145pt x 573.46245pt>
+<figs/Radio de giro mensual.png, id=1014, 1181.6145pt x 573.46245pt>
 File: figs/Radio de giro mensual.png Graphic file (type png)
 <use figs/Radio de giro mensual.png>
 Package pdftex.def Info: figs/Radio de giro mensual.png  used on input line 77.
@@ -1070,12 +1078,12 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 82.
 LaTeX Info: Redefining \% on input line 82.
  [46 <./figs/Satelite reproduccion.png>]
-<figs/Evolucion mensual del tipo de caminata a lo largo del año.png, id=1018, 718.6047pt x 347.8596pt>
+<figs/Evolucion mensual del tipo de caminata a lo largo del año.png, id=1025, 718.6047pt x 347.8596pt>
 File: figs/Evolucion mensual del tipo de caminata a lo largo del año.png Graphic file (type png)
 <use figs/Evolucion mensual del tipo de caminata a lo largo del año.png>
 Package pdftex.def Info: figs/Evolucion mensual del tipo de caminata a lo largo del año.png  used on input line 107.
 (pdftex.def)             Requested size: 441.01772pt x 213.48386pt.
-<figs/Evolucion del tipo de caminata a lo largo del año.png, id=1019, 721.7364pt x 277.7577pt>
+<figs/Evolucion del tipo de caminata a lo largo del año.png, id=1026, 721.7364pt x 277.7577pt>
 File: figs/Evolucion del tipo de caminata a lo largo del año.png Graphic file (type png)
 <use figs/Evolucion del tipo de caminata a lo largo del año.png>
 Package pdftex.def Info: figs/Evolucion del tipo de caminata a lo largo del año.png  used on input line 108.
@@ -1086,12 +1094,12 @@ LaTeX Info: Redefining \% on input line 113.
 LaTeX Info: Redefining \. on input line 131.
 LaTeX Info: Redefining \% on input line 131.
  [48 <./figs/Evolucion mensual del tipo de caminata a lo largo del año.png> <./figs/Evolucion del tipo de caminata a lo largo del año.png>]
-<figs/pd_mixture_by_period_es.png, id=1034, 1001.9031pt x 360.6273pt>
+<figs/pd_mixture_by_period_es.png, id=1041, 1001.9031pt x 360.6273pt>
 File: figs/pd_mixture_by_period_es.png Graphic file (type png)
 <use figs/pd_mixture_by_period_es.png>
 Package pdftex.def Info: figs/pd_mixture_by_period_es.png  used on input line 137.
 (pdftex.def)             Requested size: 441.01772pt x 158.74252pt.
-<figs/salida_hist_por_epoca.png, id=1038, 1156.32pt x 621.522pt>
+<figs/salida_hist_por_epoca.png, id=1045, 1156.32pt x 621.522pt>
 File: figs/salida_hist_por_epoca.png Graphic file (type png)
 <use figs/salida_hist_por_epoca.png>
 Package pdftex.def Info: figs/salida_hist_por_epoca.png  used on input line 149.
@@ -1102,7 +1110,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 155.
 LaTeX Info: Redefining \% on input line 155.
  [49 <./figs/pd_mixture_by_period_es.png>]
-<figs/Tasa de revisita.png, id=1045, 966.9726pt x 675.7245pt>
+<figs/Tasa de revisita.png, id=1052, 966.9726pt x 675.7245pt>
 File: figs/Tasa de revisita.png Graphic file (type png)
 <use figs/Tasa de revisita.png>
 Package pdftex.def Info: figs/Tasa de revisita.png  used on input line 173.
@@ -1113,7 +1121,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 178.
 LaTeX Info: Redefining \% on input line 178.
  [50 <./figs/salida_hist_por_epoca.png>]
-<figs/Probabilidad de revisita.png, id=1057, 578.8827pt x 448.074pt>
+<figs/Probabilidad de revisita.png, id=1064, 578.8827pt x 448.074pt>
 File: figs/Probabilidad de revisita.png Graphic file (type png)
 <use figs/Probabilidad de revisita.png>
 Package pdftex.def Info: figs/Probabilidad de revisita.png  used on input line 194.
@@ -1124,7 +1132,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 198.
 LaTeX Info: Redefining \% on input line 198.
  [51 <./figs/Tasa de revisita.png>]
-<figs/Probabilidad de nuevo refugio.png, id=1065, 586.1097pt x 441.5697pt>
+<figs/Probabilidad de nuevo refugio.png, id=1072, 586.1097pt x 441.5697pt>
 File: figs/Probabilidad de nuevo refugio.png Graphic file (type png)
 <use figs/Probabilidad de nuevo refugio.png>
 Package pdftex.def Info: figs/Probabilidad de nuevo refugio.png  used on input line 207.
@@ -1135,7 +1143,7 @@ Underfull \vbox (badness 1024) has occurred while \output is active []
 LaTeX Info: Redefining \. on input line 215.
 LaTeX Info: Redefining \% on input line 215.
  [52 <./figs/Probabilidad de revisita.png> <./figs/Probabilidad de nuevo refugio.png>]
-<figs/mu.png, id=1075, 562.9833pt x 441.5697pt>
+<figs/mu.png, id=1082, 562.9833pt x 441.5697pt>
 File: figs/mu.png Graphic file (type png)
 <use figs/mu.png>
 Package pdftex.def Info: figs/mu.png  used on input line 232.
@@ -1208,7 +1216,7 @@ LaTeX Info: Redefining \% on input line 86.
 
  (apend1.tex
 Ap\'{e}ndice A.
-<figs/t10_junio.png, id=1168, 839.5365pt x 346.6551pt>
+<figs/t10_junio.png, id=1175, 839.5365pt x 346.6551pt>
 File: figs/t10_junio.png Graphic file (type png)
 <use figs/t10_junio.png>
 Package pdftex.def Info: figs/t10_junio.png  used on input line 9.
@@ -1239,7 +1247,7 @@ LaTeX Info: Redefining \% on input line 98.
 Ap\'{e}ndice C.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <17.28> on input line 7.
-<figs/CteW.png, id=1223, 3589.41pt x 2469.225pt>
+<figs/CteW.png, id=1230, 3589.41pt x 2469.225pt>
 File: figs/CteW.png Graphic file (type png)
 <use figs/CteW.png>
 Package pdftex.def Info: figs/CteW.png  used on input line 15.
@@ -1253,7 +1261,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 ]
-<figs/CteS.png, id=1232, 3589.41pt x 2469.225pt>
+<figs/CteS.png, id=1239, 3589.41pt x 2469.225pt>
 File: figs/CteS.png Graphic file (type png)
 <use figs/CteS.png>
 Package pdftex.def Info: figs/CteS.png  used on input line 29.
@@ -1273,7 +1281,7 @@ LaTeX Info: Redefining \% on input line 33.
 
 ]
 Ap\'{e}ndice D.
-<figs/comparacion_umbral_10_11_13.png, id=1251, 939.51pt x 664.884pt>
+<figs/comparacion_umbral_10_11_13.png, id=1258, 939.51pt x 664.884pt>
 File: figs/comparacion_umbral_10_11_13.png Graphic file (type png)
 <use figs/comparacion_umbral_10_11_13.png>
 Package pdftex.def Info: figs/comparacion_umbral_10_11_13.png  used on input line 23.
@@ -1331,20 +1339,20 @@ L3 programming layer <2026-08-10>
 Package rerunfilecheck Info: File `template.out' has not changed.
 (rerunfilecheck)             Checksum: 6520325EDB0BDB7567EC350FF69A1435;10276.
 Package rerunfilecheck Info: File `template.brf' has not changed.
-(rerunfilecheck)             Checksum: 11197063E8EEF80F9AED2523AC5CDF5F;2307.
+(rerunfilecheck)             Checksum: 19F88FE5E97CF42E13667E786E913E8E;2307.
  ) 
 Here is how much of TeX's memory you used:
  17345 strings out of 467441
  290237 string characters out of 5417700
- 721961 words of memory out of 5000000
+ 723853 words of memory out of 5000000
  46020 multiletter control sequences out of 15000+600000
  741900 words of font info for 112 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  104i,13n,107p,756b,1059s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmbx8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmbxi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmmi12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmmi8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmri12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmsy6.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/lm/lmtt12.pfb>
-Output written on template.pdf (100 pages, 12887518 bytes).
+Output written on template.pdf (100 pages, 12891231 bytes).
 PDF statistics:
- 1483 PDF objects out of 1728 (max. 8388607)
+ 1490 PDF objects out of 1728 (max. 8388607)
  282 named destinations out of 1000 (max. 500000)
  641 words of extra memory for PDF output out of 10000 (max. 10000000)
 

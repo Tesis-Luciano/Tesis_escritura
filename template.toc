@@ -25,24 +25,24 @@
 \contentsline {section}{\numberline {2.1}Introducción}{15}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Un modelo para todo el año}{16}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Modelo Stop and Go con error}{19}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Construcción del error}{19}{subsection.2.3.1}%
-\contentsline {paragraph}{Tamaño del error.}{19}{section*.27}%
+\contentsline {subsection}{\numberline {2.3.1}Construcción del error}{20}{subsection.2.3.1}%
+\contentsline {paragraph}{Tamaño del error.}{20}{section*.27}%
 \contentsline {paragraph}{Memoria rápida.}{20}{section*.28}%
 \contentsline {paragraph}{Memoria lenta.}{20}{section*.29}%
-\contentsline {paragraph}{Calibración de la deriva.}{20}{section*.30}%
-\contentsline {subsection}{\numberline {2.3.2}Resultados}{21}{subsection.2.3.2}%
-\contentsline {section}{\numberline {2.4}Hora de empezar a caminar}{22}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Incorporación al modelo}{23}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Resultados}{24}{subsection.2.4.2}%
-\contentsline {section}{\numberline {2.5}Variabilidad en las velocidades}{25}{section.2.5}%
+\contentsline {paragraph}{Calibración de la deriva.}{21}{section*.30}%
+\contentsline {subsection}{\numberline {2.3.2}Resultados}{22}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2.4}Hora de empezar a caminar}{23}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Incorporación al modelo}{24}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Resultados}{25}{subsection.2.4.2}%
+\contentsline {section}{\numberline {2.5}Variabilidad en las velocidades}{26}{section.2.5}%
 \contentsline {chapter}{\numberline {3}Estilo de caminata, clasificación y modelado}{29}{chapter.3}%
 \contentsline {section}{\numberline {3.1}Clasificación de trayectorias de GPS}{29}{section.3.1}%
 \contentsline {subsection}{\numberline {3.1.1}Caracterizando movimientos}{31}{subsection.3.1.1}%
-\contentsline {section}{\numberline {3.2}Modelando el comportamiento de reposo}{33}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Simulación, clasificación y comparación con los datos}{33}{subsection.3.2.1}%
+\contentsline {section}{\numberline {3.2}Modelando el comportamiento de reposo}{34}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Simulación, clasificación y comparación con los datos}{34}{subsection.3.2.1}%
 \contentsline {section}{\numberline {3.3}Modelando el comportamiento de cambio de refugio}{36}{section.3.3}%
 \contentsline {section}{\numberline {3.4}Modelando el comportamiento de exploración y retorno}{37}{section.3.4}%
-\contentsline {section}{\numberline {3.5}Combinando los tipos de caminata}{39}{section.3.5}%
+\contentsline {section}{\numberline {3.5}Combinando los tipos de caminata}{40}{section.3.5}%
 \contentsline {chapter}{\numberline {4}Comportamiento a lo largo del año}{43}{chapter.4}%
 \contentsline {section}{\numberline {4.1}Introducción}{43}{section.4.1}%
 \contentsline {section}{\numberline {4.2}Trayectorias a lo largo del año}{44}{section.4.2}%
