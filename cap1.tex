@@ -17,7 +17,7 @@ de movimiento y su interacción con el entorno que las rodea. Para ello, dispone
 que permiten registrar la posición de los animales a lo largo del tiempo. Además, disponemos de la clasificación de los patrones de movimiento de
 tortugas en cautiverio y en su hábitat natural~\cite{callenbach2025}.
 
-\section{La tortuga terrestre argentina: \textit{Chelonoidis chilensis}}\label{I:tortuga}
+\section[La tortuga terrestre argentina: \textit{Chelonoidis chilensis}]{La tortuga terrestre argentina:\\ \textit{Chelonoidis chilensis}}\label{I:tortuga}
 
 El objeto de estudio de esta tesis es la tortuga terrestre argentina, \textit{Chelonoidis chilensis}, una especie categorizada como ``Vulnerable'' 
 en la lista roja de la \textit{International Union for Conservation of Nature} (IUCN) y propuesta como ``En Peligro'' en su evaluación más reciente, 
@@ -36,7 +36,7 @@ el sur de Bolivia y el norte de Paraguay, como se observa en la Figura~\ref{fig:
 La especie estudiada se caracteriza por su larga esperanza de vida y su dieta principalmente herbívora. Adicionalmente, al igual que cualquier reptil, es ectoterma,
 dependiendo de la temperatura ambiental para mantener su metabolismo activo. 
 Esta necesidad de depender del entorno para regular la temperatura hace que los individuos deban refugiarse en sombras provistas por la vegetación
-cuando la temperatura es alta y reducir su actividad en condiciones de baja temperatura. Estas temperaturas se dan entre abril y octubre,
+cuando la temperatura es alta y reducir su actividad cuando es baja. Las temperaturas bajas se dan entre abril y octubre,
 período en el que entran en brumación, resguardándose en refugios excavados en el suelo.
 
 Parte de esta tesis se basa en datos obtenidos sobre una de las poblaciones más australes de la especie, ubicada a unos 20 km al norte 
@@ -101,7 +101,7 @@ para cada dato adquirido, siendo accesible mediante conexión USB.
     \label{fig:igotU}
 \end{figure}
 
-Durante esta campaña se disponía de 12 dispositivos, los cuales se utilizaron para medir a 6 individuos distintos, intercambiando 
+Durante esta campaña se disponía de 12 dispositivos, los cuales se utilizaron para medir a 6 individuos distintos, cuatro hembras (T6, T12, T30 y T79) y dos machos (T10 y T54), intercambiando 
 los i-gotU a cada uno después de 7 días de adquisición. De esta manera se mantuvo una adquisición continua de cada una de las tortugas. Se programaron los dispositivos con una frecuencia de adquisición de un dato cada
 15 minutos entre las 6 y las 21 h y de 1 a 2 h, con el objetivo de determinar la posición de los refugios
 nocturnos y de cuantificar el error del GPS. La base de datos
@@ -174,8 +174,11 @@ Se puede ver de la figura de la izquierda que no basta con un ajuste gaussiano p
 colas más pesadas de las que puede replicar la función. Por ello se ajustaron otras distribuciones, como la de Cauchy, la t de Student y una mezcla de 
 dos gaussianas, que se muestran como opciones relativamente factibles viendo dicho gráfico. Sin embargo, la figura de la derecha, que muestra la 
 probabilidad de un desplazamiento $d$ en 15 minutos, permite ver que la distribución t de Student, con $\nu=2.07$ y $s=1.06\,\mathrm{m}$, es la que 
-mejor ajusta a los datos. Esto se confirma con el criterio de información de Akaike~\cite{akaike1974}: tomando como referencia a la t de Student, 
-la mezcla de dos gaussianas, la Cauchy y la gaussiana tienen una diferencia de $205$, $301$ y $2391$, respectivamente.
+mejor ajusta a los datos. Esto se confirma con el criterio de información de Akaike~\cite{akaike1974}, $\mathrm{AIC} = 2k - 2\ln\hat{L}$, 
+donde $k$ es la cantidad de parámetros de la distribución y $\hat{L}$ el máximo de su verosimilitud. El primer término penaliza a las 
+distribuciones con más parámetros, de modo que una distribución más flexible solo se prefiere si mejora el ajuste lo suficiente, y entre 
+varias se elige la de menor AIC. Tomando como referencia a la t de Student, la mezcla de dos gaussianas, la Cauchy y la gaussiana tienen 
+un AIC mayor en $205$, $301$ y $2391$, respectivamente.
 
 Esta distribución tiene una justificación natural en el contexto de un GPS. La calidad de cada medición no es siempre la misma, 
 ya que depende de la cantidad y la geometría de los satélites visibles y de las reflexiones de la señal en la vegetación y el terreno. 
